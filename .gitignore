@@ -1,0 +1,21 @@
+# Secrets: never commit API keys
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Data: regenerate locally with `python run_all.py --refresh-fred` (see README).
+# Excluded because it's Fiserv-sourced/derived and terms-of-use with Fiserv
+# hasn't been confirmed yet, and to keep the repo small.
+data/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

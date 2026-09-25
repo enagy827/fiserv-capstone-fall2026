@@ -1,0 +1,6 @@
+requests
+pandas
+numpy
+openpyxl        # reads the FSBI Data Dictionary.xlsx
+scikit-learn    # src/preprocess.py (scaling and imputation fitted on training rows)
+pyarrow         # optional: Parquet output

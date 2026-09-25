@@ -1,0 +1,89 @@
+# Fiserv capstone: Phase 1 dataset (data collection and preprocessing)
+
+Integrated, cleaned and documented data for forecasting monthly PCE and CPI inflation with the Fiserv Small Business Index (FSBI) plus public macro data. Everything is rebuilt from the raw files by scripts; nothing was edited by hand.
+
+## Quick start (Windows, Anaconda)
+
+```
+pip install -r requirements.txt
+python run_all.py                    # rebuild everything from the raw files in data/
+python run_all.py --refresh-fred     # first pull fresh FRED data (needs a key, see below)
+```
+
+Then read `docs/quality_report.md`. The run stops at the first failing step. A full rebuild takes about a minute; most of the time is the granular panel and its features.
+
+**FRED key.** Request a free key at fred.stlouisfed.org and set it in the terminal window only, never in a file in this folder:
+PowerShell `$env:FRED_API_KEY="your_key"`, Anaconda Prompt `set FRED_API_KEY=your_key`. `.env` is git-ignored as a second safeguard.
+
+**FSBI data.** The download is manual: fsbi.fiservapps.com/download-data, full date range, both files, saved as `data/FSBI_<from>_to_<to>/Inflation Adjusted.csv` and `Non Inflation Adjusted.csv`. Download the complete range each time, because seasonal adjustment rewrites history. Also keep `data/FSBI Data Dictionary.xlsx`. The newest folders are picked up automatically.
+
+**If scikit-learn or scipy will not load** ("An Application Control policy has blocked this file", seen on a Windows laptop), Windows is blocking scipy's compiled files. What worked: a fresh conda environment with older versions,
+`conda create -n capstone python=3.11 numpy=1.26 scipy=1.11 scikit-learn=1.4 pandas pyarrow openpyxl requests -c conda-forge -y`, then `conda activate capstone` (and select it as the interpreter in Cursor). Phase 1 scripts themselves need only pandas, numpy and openpyxl; only `src/preprocess.py` needs scikit-learn.
+
+## What you get
+
+| File | What it is |
+|---|---|
+| `data/processed/features_cpi_day05.csv` | One row per target month t. Forecast made on the 5th of the next month. Targets: CPI, core CPI. |
+| `data/processed/features_pce_day19.csv` | Same, forecast made on the 19th of the next month. Targets: PCE, PCEPI, core PCE. |
+| `data/processed/feature_dictionary.csv` | Every column: family, meaning, timing rule, leakage flag, seasonal-adjustment flag, share of months filled. |
+| `data/interim/monthly_national.csv` | US-level FSBI plus 14 monthly FRED series, 92 months (Jan 2019 to Aug 2026). |
+| `data/interim/fsbi_panel.csv.gz` | Cleaned long panel: 2,016 geography x sector series, with catalog and dimension tables. |
+| `data/interim/fsbi_panel_features.csv.gz` | The FSBI feature set for every series in the panel. |
+| `data/interim/release_calendar.csv` | When each month's value of each series became public. |
+| `data/interim/data_quality_log.csv` | Every blank and placeholder, with the reason. |
+| `data/fred_raw/<date>/` | Untouched FRED downloads plus full revision histories (`*_vintages.csv`) and `manifest.csv`. |
+| `docs/data_dictionary.md`, `docs/quality_report.md`, `docs/scaling_note.md` | Documentation. |
+| `data/processed/validation_report.csv`, `spot_check_sample.csv`, `feature_correlation_pairs.csv` | Outputs of `src/validate.py`. |
+
+Parquet copies are written next to the CSVs when `pyarrow` is installed.
+
+## The two ideas that matter
+
+**1. Every feature uses only what was public on the forecast date.** CPI for a month is out about 12 days after the month ends and PCE about 29 days after, so one forecast date cannot serve both. The CPI table forecasts on day 5 (CPI for the target month is not out yet); the PCE table forecasts on day 19 (CPI is out, PCE is not). PCE, CPI, unemployment, retail sales and GDP features are read from their revision histories as published on that date, not as revised later. `release_calendar.csv` is the proof, and `validate.py` checks it.
+
+**2. Some FSBI features can leak CPI.** FSBI's real (inflation-adjusted) sales index is deflated with CPI: the implied price index (nominal / real) tracks CPI within 0.15 pp. In the day-5 table the real-sales and implied-price features for month t therefore contain a number that is not public yet; they are flagged `leakage_risk = high` and `use_in_baseline = no`. Confirm the real index's timing with Fiserv.
+
+Other cautions: FSBI history is restated (a December 2025 rebuild) and seasonally adjusted series are rewritten over time, so backtests on SA features can look too good (NSA YoY features are provided as a check); about 75 usable months against 130-145 candidate features, so the feature set must be cut inside cross-validation.
+
+## Using it in Phase 3
+
+```python
+import sys; sys.path.insert(0, "src")
+from preprocess import load_table, feature_columns, walk_forward_splits, make_preprocessor
+
+df = load_table("cpi")                                  # or "pce"
+cols = feature_columns("cpi", baseline_only=True)       # drops leakage-flagged features; sa="nsa_only" for the robustness set
+y = df["y_cpiaucsl_mom_first"]                          # first-release target; "_latest" = today's revised value
+for train, test in walk_forward_splits(df.index, min_train=36):
+    pre = make_preprocessor().fit(df.iloc[train][cols])   # impute + scale on training rows only
+    ...
+```
+
+The saved data is neither scaled nor imputed, on purpose: see `docs/scaling_note.md`. Compare any model against the naive forecast (last month's value); prior teams found it hard to beat, and honest negative results are worth reporting.
+
+## Folder layout
+
+```
+run_all.py                 one-command rebuild
+requirements.txt
+data/FSBI_<range>/         raw FSBI files (never edited)
+data/FSBI Data Dictionary.xlsx
+data/fred_raw/<date>/      raw FRED pulls, dated, never overwritten
+data/interim/              cleaned and aligned tables
+data/processed/            feature tables, dictionary, validation outputs
+docs/                      data dictionary, quality report, scaling note
+src/acquire_fred.py        FRED pull (series + revision histories)
+src/build_monthly_national.py   release calendar and national monthly table
+src/build_panel.py         granular panel cleaning and encoding
+src/build_features.py      the two feature tables and the dictionary
+src/validate.py            automated checks
+src/preprocess.py          feature selection and train-only scaling helpers
+src/export_parquet.py, src/build_docs.py
+```
+
+## Open items
+
+- Confirm with Fiserv: real-index deflator and publication timing, latest month and usual publication day, SpendTrend access, terms of use, full NAICS 6 history. Assumed lags remain for FSBI (3 days), consumer sentiment, fed funds and the 10-year yield.
+- The manual web spot check of 5 values per series (`data/processed/spot_check_sample.csv`) is still to be done by a person.
+- Deferred to Phase 2/3: feature-set size, sales-weighted state breadth, mapping FSBI sectors to PCE categories.
