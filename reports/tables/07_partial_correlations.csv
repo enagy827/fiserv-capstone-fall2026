@@ -1,0 +1,73 @@
+date,target,FSBI,controls,r,lo90,hi90,n
+day19,PCE spending MoM,sales MoM SA,none,0.254,-0.104,0.415,62
+day19,PCE spending MoM,sales MoM SA,AR,0.069,-0.136,0.228,55
+day19,PCE spending MoM,sales MoM SA,AR + public,-0.218,-0.509,0.041,52
+day19,PCE spending MoM,txn MoM SA,none,0.313,-0.087,0.52,62
+day19,PCE spending MoM,txn MoM SA,AR,0.122,-0.118,0.346,55
+day19,PCE spending MoM,txn MoM SA,AR + public,-0.083,-0.306,0.129,52
+day19,PCE spending MoM,sales YoY NSA,none,0.021,-0.209,0.285,51
+day19,PCE spending MoM,sales YoY NSA,AR,0.001,-0.15,0.328,47
+day19,PCE spending MoM,sales YoY NSA,AR + public,0.064,-0.168,0.247,44
+day19,PCEPI MoM,sales MoM SA,none,0.033,-0.134,0.226,62
+day19,PCEPI MoM,sales MoM SA,AR,-0.009,-0.163,0.202,55
+day19,PCEPI MoM,sales MoM SA,AR + public,-0.058,-0.196,0.064,52
+day19,PCEPI MoM,txn MoM SA,none,-0.017,-0.29,0.227,62
+day19,PCEPI MoM,txn MoM SA,AR,-0.039,-0.301,0.24,55
+day19,PCEPI MoM,txn MoM SA,AR + public,-0.084,-0.293,0.067,52
+day19,PCEPI MoM,sales YoY NSA,none,-0.044,-0.212,0.307,51
+day19,PCEPI MoM,sales YoY NSA,AR,-0.033,-0.239,0.347,47
+day19,PCEPI MoM,sales YoY NSA,AR + public,0.029,-0.184,0.253,44
+day19,Core PCEPI MoM,sales MoM SA,none,-0.0,-0.224,0.234,62
+day19,Core PCEPI MoM,sales MoM SA,AR,0.051,-0.248,0.308,55
+day19,Core PCEPI MoM,sales MoM SA,AR + public,-0.125,-0.266,0.012,52
+day19,Core PCEPI MoM,txn MoM SA,none,-0.071,-0.339,0.189,62
+day19,Core PCEPI MoM,txn MoM SA,AR,0.006,-0.32,0.283,55
+day19,Core PCEPI MoM,txn MoM SA,AR + public,-0.184,-0.416,-0.0,52
+day19,Core PCEPI MoM,sales YoY NSA,none,0.189,-0.21,0.488,51
+day19,Core PCEPI MoM,sales YoY NSA,AR,0.194,-0.288,0.466,47
+day19,Core PCEPI MoM,sales YoY NSA,AR + public,0.008,-0.257,0.302,44
+day5,PCE spending MoM,sales MoM SA,none,0.254,-0.104,0.415,62
+day5,PCE spending MoM,sales MoM SA,AR,0.058,-0.157,0.218,53
+day5,PCE spending MoM,sales MoM SA,AR + public,0.043,-0.17,0.208,53
+day5,PCE spending MoM,txn MoM SA,none,0.313,-0.087,0.52,62
+day5,PCE spending MoM,txn MoM SA,AR,0.117,-0.139,0.334,53
+day5,PCE spending MoM,txn MoM SA,AR + public,0.108,-0.141,0.342,53
+day5,PCE spending MoM,sales YoY NSA,none,0.021,-0.209,0.285,51
+day5,PCE spending MoM,sales YoY NSA,AR,0.028,-0.124,0.334,45
+day5,PCE spending MoM,sales YoY NSA,AR + public,-0.047,-0.166,0.285,45
+day5,PCEPI MoM,sales MoM SA,none,0.033,-0.134,0.226,62
+day5,PCEPI MoM,sales MoM SA,AR,-0.044,-0.222,0.188,53
+day5,PCEPI MoM,sales MoM SA,AR + public,-0.079,-0.208,0.123,53
+day5,PCEPI MoM,txn MoM SA,none,-0.017,-0.29,0.227,62
+day5,PCEPI MoM,txn MoM SA,AR,-0.068,-0.366,0.218,53
+day5,PCEPI MoM,txn MoM SA,AR + public,-0.117,-0.309,0.135,53
+day5,PCEPI MoM,sales YoY NSA,none,-0.044,-0.212,0.307,51
+day5,PCEPI MoM,sales YoY NSA,AR,0.037,-0.192,0.404,45
+day5,PCEPI MoM,sales YoY NSA,AR + public,-0.012,-0.106,0.323,45
+day5,Core PCEPI MoM,sales MoM SA,none,-0.0,-0.224,0.234,62
+day5,Core PCEPI MoM,sales MoM SA,AR,0.051,-0.272,0.335,53
+day5,Core PCEPI MoM,sales MoM SA,AR + public,-0.02,-0.221,0.218,53
+day5,Core PCEPI MoM,txn MoM SA,none,-0.071,-0.339,0.189,62
+day5,Core PCEPI MoM,txn MoM SA,AR,0.009,-0.344,0.288,53
+day5,Core PCEPI MoM,txn MoM SA,AR + public,-0.088,-0.272,0.107,53
+day5,Core PCEPI MoM,sales YoY NSA,none,0.189,-0.21,0.488,51
+day5,Core PCEPI MoM,sales YoY NSA,AR,0.245,-0.232,0.509,45
+day5,Core PCEPI MoM,sales YoY NSA,AR + public,0.167,-0.005,0.425,45
+day5,CPI MoM,sales MoM SA,none,0.05,-0.073,0.203,61
+day5,CPI MoM,sales MoM SA,AR,-0.012,-0.122,0.163,55
+day5,CPI MoM,sales MoM SA,AR + public,0.006,-0.094,0.201,55
+day5,CPI MoM,txn MoM SA,none,0.026,-0.126,0.187,61
+day5,CPI MoM,txn MoM SA,AR,-0.034,-0.212,0.16,55
+day5,CPI MoM,txn MoM SA,AR + public,-0.015,-0.155,0.198,55
+day5,CPI MoM,sales YoY NSA,none,-0.08,-0.177,0.236,50
+day5,CPI MoM,sales YoY NSA,AR,0.015,-0.134,0.337,47
+day5,CPI MoM,sales YoY NSA,AR + public,-0.037,-0.14,0.262,47
+day5,Core CPI MoM,sales MoM SA,none,0.019,-0.123,0.186,61
+day5,Core CPI MoM,sales MoM SA,AR,0.016,-0.105,0.197,55
+day5,Core CPI MoM,sales MoM SA,AR + public,0.046,-0.071,0.225,55
+day5,Core CPI MoM,txn MoM SA,none,-0.001,-0.129,0.129,61
+day5,Core CPI MoM,txn MoM SA,AR,0.022,-0.085,0.159,55
+day5,Core CPI MoM,txn MoM SA,AR + public,0.066,-0.044,0.192,55
+day5,Core CPI MoM,sales YoY NSA,none,0.356,0.099,0.521,50
+day5,Core CPI MoM,sales YoY NSA,AR,0.261,0.138,0.418,47
+day5,Core CPI MoM,sales YoY NSA,AR + public,0.228,0.124,0.409,47

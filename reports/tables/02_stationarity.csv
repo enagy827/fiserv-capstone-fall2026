@@ -1,0 +1,16 @@
+series,form,n,ADF p,KPSS p,stationary?
+FSBI sales index (SA),level,92,0.523,0.01,no
+FSBI txn index (SA),level,92,0.004,0.01,mixed
+PCE spending level,level,91,0.969,0.01,no
+PCEPI level,level,91,0.873,0.01,no
+CPI level,level,91,0.835,0.01,no
+FSBI sales MoM (SA),growth,91,0.0,0.1,yes
+FSBI txn MoM (SA),growth,91,0.005,0.1,yes
+FSBI sales YoY (SA),growth,80,0.615,0.024,no
+FSBI sales YoY (NSA),growth,80,0.58,0.025,no
+PCE spending MoM,growth,90,0.0,0.1,yes
+PCEPI MoM,growth,90,0.401,0.1,mixed
+Core PCEPI MoM,growth,90,0.0,0.1,yes
+CPI MoM,growth,89,0.006,0.1,yes
+PCEPI YoY,growth,79,0.046,0.1,yes
+CPI YoY,growth,79,0.328,0.1,mixed

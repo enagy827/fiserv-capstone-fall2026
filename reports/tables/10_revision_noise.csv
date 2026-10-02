@@ -1,0 +1,11 @@
+target,std first release,std revision,noise ratio,"corr(first, latest)",n
+PCE spending MoM,0.313,0.168,0.536,0.86,62
+PCEPI MoM,0.151,0.054,0.357,0.935,62
+Core PCEPI MoM,0.116,0.052,0.448,0.901,62
+CPI MoM,0.202,0.061,0.302,0.953,61
+Core CPI MoM,0.115,0.043,0.377,0.927,61
+PCE spending YoY,1.049,0.34,0.324,0.957,51
+PCEPI YoY,1.22,0.144,0.118,0.996,51
+Core PCEPI YoY,0.866,0.163,0.188,0.99,51
+CPI YoY,1.693,0.024,0.014,1.0,51
+Core CPI YoY,1.251,0.014,0.011,1.0,51

@@ -62,6 +62,10 @@ for train, test in walk_forward_splits(df.index, min_train=36):
 
 The saved data is neither scaled nor imputed, on purpose: see `docs/scaling_note.md`. Compare any model against the naive forecast (last month's value); prior teams found it hard to beat, and honest negative results are worth reporting.
 
+## Phase 2: exploratory analysis
+
+`notebooks/02_eda.ipynb` (source `notebooks/02_eda.py`, kept in sync with jupytext) runs top to bottom after `python run_all.py` in about 90 seconds. It writes figures to `reports/figures/` and tables to `reports/tables/`. The write-up, with the Phase 3 recommendations, is `reports/eda_report.md`. Shared helpers (walk-forward forecasts with train-only fitting, Diebold-Mariano test, block-bootstrap correlations, Chow test) are in `src/eda_helpers.py`, for reuse in Phase 3.
+
 ## Folder layout
 
 ```
@@ -80,6 +84,9 @@ src/build_features.py      the two feature tables and the dictionary
 src/validate.py            automated checks
 src/preprocess.py          feature selection and train-only scaling helpers
 src/export_parquet.py, src/build_docs.py
+src/eda_helpers.py        Phase 2/3 helpers: walk-forward forecasts, DM test, bootstrap correlations
+notebooks/02_eda.py/.ipynb Phase 2 EDA
+reports/                   EDA report, figures, tables
 ```
 
 ## Open items

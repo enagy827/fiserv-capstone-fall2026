@@ -1,0 +1,49 @@
+date,target,family added to AR+public,n cols,RMSE,change vs AR+public %,DM p,n
+day19,PCE spending MoM,FSBI core (3 cols),3,0.1659,2.7806,0.5559,36
+day19,PCE spending MoM,FSBI headline (SA),8,0.1788,10.7733,0.4399,36
+day19,PCE spending MoM,FSBI NSA only,12,0.1911,18.3814,0.1337,36
+day19,PCE spending MoM,FSBI lags/MA/changes (SA),36,0.228,41.2309,0.0466,36
+day19,PCE spending MoM,FSBI state breadth,6,0.1745,8.1241,0.1247,36
+day19,PCE spending MoM,FSBI sectors,26,0.199,23.2744,0.291,36
+day19,PCEPI MoM,FSBI core (3 cols),3,0.0944,4.1056,0.2122,36
+day19,PCEPI MoM,FSBI headline (SA),8,0.0849,-6.3598,0.1942,36
+day19,PCEPI MoM,FSBI NSA only,12,0.102,12.4499,0.1331,36
+day19,PCEPI MoM,FSBI lags/MA/changes (SA),36,0.1115,22.9938,0.0342,36
+day19,PCEPI MoM,FSBI state breadth,6,0.0901,-0.5757,0.9369,36
+day19,PCEPI MoM,FSBI sectors,26,0.1302,43.5959,0.0544,36
+day19,Core PCEPI MoM,FSBI core (3 cols),3,0.1022,3.1412,0.4409,36
+day19,Core PCEPI MoM,FSBI headline (SA),8,0.0962,-2.931,0.6597,36
+day19,Core PCEPI MoM,FSBI NSA only,12,0.1031,4.0211,0.6887,36
+day19,Core PCEPI MoM,FSBI lags/MA/changes (SA),36,0.1133,14.2729,0.1484,36
+day19,Core PCEPI MoM,FSBI state breadth,6,0.0932,-5.9691,0.4242,36
+day19,Core PCEPI MoM,FSBI sectors,26,0.1326,33.7921,0.2063,36
+day5,PCE spending MoM,FSBI core (3 cols),3,0.267,0.1887,0.9686,36
+day5,PCE spending MoM,FSBI headline (SA),4,0.2657,-0.3198,0.95,36
+day5,PCE spending MoM,FSBI NSA only,12,0.2788,4.6023,0.5647,36
+day5,PCE spending MoM,FSBI lags/MA/changes (SA),30,0.302,13.3178,0.4212,36
+day5,PCE spending MoM,FSBI state breadth,6,0.2802,5.1447,0.4717,36
+day5,PCE spending MoM,FSBI sectors,26,0.3478,30.4975,0.2254,36
+day5,PCEPI MoM,FSBI core (3 cols),3,0.1603,-0.0249,0.9411,36
+day5,PCEPI MoM,FSBI headline (SA),4,0.1604,0.0654,0.8549,36
+day5,PCEPI MoM,FSBI NSA only,12,0.1616,0.7964,0.219,36
+day5,PCEPI MoM,FSBI lags/MA/changes (SA),30,0.1616,0.7875,0.3402,36
+day5,PCEPI MoM,FSBI state breadth,6,0.1603,0.0086,0.9864,36
+day5,PCEPI MoM,FSBI sectors,26,0.1768,10.297,0.1171,36
+day5,Core PCEPI MoM,FSBI core (3 cols),3,0.0947,0.9121,0.4873,36
+day5,Core PCEPI MoM,FSBI headline (SA),4,0.0922,-1.7555,0.3403,36
+day5,Core PCEPI MoM,FSBI NSA only,12,0.0936,-0.166,0.9538,36
+day5,Core PCEPI MoM,FSBI lags/MA/changes (SA),30,0.0993,5.8966,0.199,36
+day5,Core PCEPI MoM,FSBI state breadth,6,0.0936,-0.2623,0.8926,36
+day5,Core PCEPI MoM,FSBI sectors,26,0.1194,27.3302,0.1251,36
+day5,CPI MoM,FSBI core (3 cols),3,0.2353,0.9577,0.4133,35
+day5,CPI MoM,FSBI headline (SA),4,0.2338,0.278,0.9031,35
+day5,CPI MoM,FSBI NSA only,12,0.2342,0.4777,0.8575,35
+day5,CPI MoM,FSBI lags/MA/changes (SA),30,0.2346,0.6505,0.8265,35
+day5,CPI MoM,FSBI state breadth,6,0.243,4.2507,0.2088,35
+day5,CPI MoM,FSBI sectors,26,0.237,1.6877,0.5182,35
+day5,Core CPI MoM,FSBI core (3 cols),3,0.1024,0.6032,0.7575,35
+day5,Core CPI MoM,FSBI headline (SA),4,0.1014,-0.416,0.7856,35
+day5,Core CPI MoM,FSBI NSA only,12,0.1047,2.7953,0.6357,35
+day5,Core CPI MoM,FSBI lags/MA/changes (SA),30,0.1317,29.3484,0.1556,35
+day5,Core CPI MoM,FSBI state breadth,6,0.1084,6.4705,0.2721,35
+day5,Core CPI MoM,FSBI sectors,26,0.1024,0.5885,0.8519,35

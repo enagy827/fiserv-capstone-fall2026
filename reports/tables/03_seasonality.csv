@@ -1,0 +1,6 @@
+series,seasonal strength (0-1),highest month,lowest month,peak-to-trough %,F,p,value
+FSBI sales NSA,0.59,5.0,2.0,16.7,,,
+FSBI transactions NSA,0.66,8.0,2.0,18.3,,,
+FSBI sales SA MoM: residual seasonality ANOVA,,,,,0.4,0.951,
+FSBI transactions SA MoM: residual seasonality ANOVA,,,,,0.39,0.954,
+"corr(sales YoY SA, sales YoY NSA), ex-pandemic",,,,,,,0.928
