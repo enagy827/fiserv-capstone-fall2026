@@ -13,7 +13,7 @@ On the evidence so far, the FSBI is **not** a useful leading predictor of monthl
 - **Out of sample, adding FSBI never helps.** Adding FSBI to the best model without it never lowers the error. It is slightly worse for all 8 target and date combinations. None of the differences is a significant improvement, and two are significantly *worse* (day-5 PCEPI and CPI). (Table 08, figure 07)
 - **The one surviving lead fails out of sample.** It is worse than the AR model in both test windows we tried. (Table 09b)
 - **The strong YoY correlations are a shared trend, not a lead.** FSBI sales YoY correlates 0.6 to 0.9 with every YoY target, but the correlation stays flat whether FSBI is lagged 0 or 6 months. That flat profile is what a common slow trend looks like, and the trend here is the 2022 to 2024 disinflation. FSBI YoY also fails a stationarity test in this sample. (Tables 02 and 06, figure 05)
-- **The monthly relationship has faded.** The rolling 24-month correlation between FSBI sales MoM and PCE spending MoM fell from about 0.33 in mid-2023 to 0.04 in the latest window. Against CPI MoM it went from 0.33 to −0.22. (Figure 04)
+- **The monthly relationship has faded.** Across fully post-pandemic 24-month windows, the correlation between FSBI sales MoM and PCE spending MoM fell from 0.31 (window ending Jun 2024) to 0.04 (Aug 2026). Against CPI MoM it went from 0.17 to −0.22. (Figure 04)
 
 This is the kind of rigorous negative result the handoff notes say is acceptable. It also tells Phase 3 where to look, which is section 6.
 
