@@ -1,0 +1,13 @@
+target,FSBI regressor,break,F,p,n before,n after
+PCE spending MoM,fsbi_sales_mom_sa,2020-03,0.502,0.607,13,77
+PCE spending MoM,fsbi_sales_mom_sa,2022-07,1.692,0.19,41,49
+PCE spending MoM,fsbi_sales_mom_sa,2026-01,0.135,0.874,42,7
+PCE spending YoY,fsbi_sales_yoy_sa,2020-03,,,2,77
+PCE spending YoY,fsbi_sales_yoy_sa,2022-07,18.486,0.0,30,49
+PCE spending YoY,fsbi_sales_yoy_sa,2026-01,8.909,0.001,42,7
+PCEPI MoM,fsbi_sales_mom_sa,2020-03,2.165,0.121,13,77
+PCEPI MoM,fsbi_sales_mom_sa,2022-07,0.923,0.401,41,49
+PCEPI MoM,fsbi_sales_mom_sa,2026-01,1.789,0.179,42,7
+CPI MoM,fsbi_sales_mom_sa,2020-03,1.278,0.284,13,76
+CPI MoM,fsbi_sales_mom_sa,2022-07,1.735,0.183,41,48
+CPI MoM,fsbi_sales_mom_sa,2026-01,0.937,0.399,40,8

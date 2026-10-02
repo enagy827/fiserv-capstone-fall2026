@@ -4,3 +4,11 @@ numpy
 openpyxl        # reads the FSBI Data Dictionary.xlsx
 scikit-learn    # src/preprocess.py (scaling and imputation fitted on training rows)
 pyarrow         # optional: Parquet output
+
+# Phase 2 (notebooks/02_eda.ipynb)
+scipy
+statsmodels
+ruptures       # data-driven structural-break search
+matplotlib
+jupyter
+jupytext       # notebooks/02_eda.py is the source; `jupytext --to ipynb` rebuilds the notebook
