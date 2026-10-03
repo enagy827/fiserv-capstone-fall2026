@@ -1,0 +1,7 @@
+date,base,target,final_model,final_set,final_training,uses_FSBI,holdout_RMSE,holdout_RMSE_training_mean,n_holdout,beats_training_mean_on_holdout,DM_stat_vs_mean_holdout,DM_p_vs_mean_holdout,reason
+day19,pce,PCE spending MoM,RandomForest,AR+public,exclude,False,0.2038,0.2387,24,True,-1.0948,0.2849,no evidence FSBI helps
+day19,pcepi,PCEPI MoM,SARIMAX,AR+public,dummy,False,0.0768,0.1602,24,True,-2.0216,0.055,no evidence FSBI helps
+day19,pcepilfe,Core PCEPI MoM,GradientBoosting,AR+public,dummy,False,0.0909,0.0875,24,False,0.4404,0.6637,no evidence FSBI helps
+day5,pce,PCE spending MoM,Ridge,WIDE-noFSBI,dummy,False,0.2431,0.2387,24,False,0.3665,0.7173,no evidence FSBI helps
+day5,pcepi,PCEPI MoM,SARIMAX,AR+public,dummy,False,0.1619,0.1602,24,False,0.2619,0.7957,no evidence FSBI helps
+day5,pcepilfe,Core PCEPI MoM,GradientBoosting,AR+public,dummy,False,0.1163,0.0875,24,False,1.1165,0.2757,no evidence FSBI helps

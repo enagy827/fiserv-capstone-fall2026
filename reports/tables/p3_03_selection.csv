@@ -1,0 +1,7 @@
+date,target,n_select,n_holdout,best_nonFSBI_picked_on_selection,nonFSBI_RMSE_select,nonFSBI_RMSE_holdout,best_FSBI_picked_on_selection,FSBI_RMSE_select,FSBI_RMSE_holdout,mean_RMSE_holdout,DM_stat_holdout,DM_p_holdout,nonFSBI_vs_mean_DM_stat_holdout,nonFSBI_vs_mean_DM_p_holdout,FSBI_vs_mean_DM_stat_holdout,FSBI_vs_mean_DM_p_holdout,verdict
+day19,PCE spending MoM,12,24,RandomForest | AR+public | exclude,0.1573,0.2038,GradientBoosting | AR+public+FSBI | dummy,0.1299,0.2135,0.2387,0.3438,0.7341,-1.0948,0.2849,-0.5722,0.5728,no evidence FSBI helps
+day19,PCEPI MoM,12,24,SARIMAX | AR+public | dummy,0.0767,0.0768,SARIMAX | AR+public+FSBI | dummy,0.0764,0.0776,0.1602,0.4131,0.6833,-2.0216,0.055,-1.9997,0.0575,no evidence FSBI helps
+day19,Core PCEPI MoM,12,24,GradientBoosting | AR+public | dummy,0.0541,0.0909,GradientBoosting | AR+public+FSBI | dummy,0.0555,0.0929,0.0875,0.5432,0.5922,0.4404,0.6637,0.5702,0.574,no evidence FSBI helps
+day5,PCE spending MoM,12,24,Ridge | WIDE-noFSBI | dummy,0.2491,0.2431,Lasso | AR+public+FSBI(NSA) | dummy,0.2578,0.2383,0.2387,-0.4906,0.6284,0.3665,0.7173,-0.1705,0.8661,no evidence FSBI helps
+day5,PCEPI MoM,12,24,SARIMAX | AR+public | dummy,0.1544,0.1619,XGBoost | AR+public+FSBI | exclude,0.1556,0.1576,0.1602,-0.5672,0.5761,0.2619,0.7957,-0.3808,0.7069,no evidence FSBI helps
+day5,Core PCEPI MoM,12,24,GradientBoosting | AR+public | dummy,0.0813,0.1163,RandomForest | AR+public+FSBI | exclude,0.0892,0.0867,0.0875,-1.259,0.2207,1.1165,0.2757,-0.0743,0.9414,no evidence FSBI helps
