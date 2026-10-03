@@ -1,0 +1,31 @@
+date,target,model,n_holdout,RMSE_holdout,OOS_R2_vs_mean,DM_p_vs_mean
+day19,PCE spending MoM,final model,25,0.2003,0.2673,0.2914
+day19,PCE spending MoM,Lasso | AR+public | exclude,25,0.1342,0.6708,0.034
+day19,PCE spending MoM,Ridge | AR+public | exclude,25,0.146,0.6104,0.0643
+day19,PCE spending MoM,mean | - | exclude,25,0.2339,0.0,
+day19,PCE spending MoM,AR-Ridge | AR | exclude,25,0.2357,-0.0153,0.9377
+day19,PCEPI MoM,final model,25,0.0781,0.763,0.047
+day19,PCEPI MoM,Lasso | AR+public | exclude,25,0.0788,0.7588,0.0419
+day19,PCEPI MoM,Ridge | AR+public | exclude,25,0.0873,0.7035,0.0557
+day19,PCEPI MoM,mean | - | exclude,25,0.1604,0.0,
+day19,PCEPI MoM,AR-Ridge | AR | exclude,25,0.1609,-0.0072,0.0636
+day19,Core PCEPI MoM,final model,25,0.0956,-0.1262,0.475
+day19,Core PCEPI MoM,Lasso | AR+public | exclude,25,0.0846,0.1176,0.4204
+day19,Core PCEPI MoM,Ridge | AR+public | exclude,25,0.085,0.1104,0.5492
+day19,Core PCEPI MoM,mean | - | exclude,25,0.0901,0.0,
+day19,Core PCEPI MoM,AR-Ridge | AR | exclude,25,0.0902,-0.0023,0.6454
+day5,PCE spending MoM,final model,25,0.2383,-0.0375,0.7108
+day5,PCE spending MoM,Lasso | AR+public | exclude,25,0.2774,-0.406,0.2688
+day5,PCE spending MoM,Ridge | AR+public | exclude,25,0.2779,-0.4109,0.2812
+day5,PCE spending MoM,mean | - | exclude,25,0.2339,0.0,
+day5,PCE spending MoM,AR-Ridge | AR | exclude,25,0.2349,-0.0084,0.9659
+day5,PCEPI MoM,final model,25,0.1618,-0.0177,0.8254
+day5,PCEPI MoM,Lasso | AR+public | exclude,25,0.1604,0.0,
+day5,PCEPI MoM,Ridge | AR+public | exclude,25,0.1611,-0.0096,0.1692
+day5,PCEPI MoM,mean | - | exclude,25,0.1604,0.0,
+day5,PCEPI MoM,AR-Ridge | AR | exclude,25,0.1609,-0.0061,0.1268
+day5,Core PCEPI MoM,final model,25,0.1203,-0.7841,0.2222
+day5,Core PCEPI MoM,Lasso | AR+public | exclude,25,0.0901,0.0,
+day5,Core PCEPI MoM,Ridge | AR+public | exclude,25,0.0899,0.0034,0.5893
+day5,Core PCEPI MoM,mean | - | exclude,25,0.0901,0.0,
+day5,Core PCEPI MoM,AR-Ridge | AR | exclude,25,0.0903,-0.0048,0.3048

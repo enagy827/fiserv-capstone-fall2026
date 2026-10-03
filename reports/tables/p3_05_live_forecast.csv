@@ -1,0 +1,7 @@
+date,target,target_month,forecast,model,set,training,uses_FSBI,last_published_target_month
+day19,PCE spending MoM,2026-08-01,0.8921,RandomForest,AR+public,exclude,False,2026-07-01
+day19,PCEPI MoM,2026-08-01,0.3143,SARIMAX,AR+public,dummy,False,2026-07-01
+day19,Core PCEPI MoM,2026-08-01,0.2102,GradientBoosting,AR+public,dummy,False,2026-07-01
+day5,PCE spending MoM,2026-08-01,0.5384,Ridge,WIDE-noFSBI,dummy,False,2026-07-01
+day5,PCEPI MoM,2026-08-01,0.1616,SARIMAX,AR+public,dummy,False,2026-07-01
+day5,Core PCEPI MoM,2026-08-01,0.1989,GradientBoosting,AR+public,dummy,False,2026-07-01

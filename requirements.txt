@@ -12,3 +12,8 @@ ruptures       # data-driven structural-break search
 matplotlib
 jupyter
 jupytext       # notebooks/02_eda.py is the source; `jupytext --to ipynb` rebuilds the notebook
+
+# Phase 3 (src/run_phase3.py)
+joblib         # parallel runs (installed with scikit-learn)
+xgboost        # optional: the run skips XGBoost with a warning if it will not import
+prophet        # optional: needs a working cmdstan; the run skips Prophet with a warning if it will not import

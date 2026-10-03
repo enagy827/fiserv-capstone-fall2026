@@ -1,0 +1,7 @@
+date,target,n_rows,n_candidates,n_kept,FSBI_columns_kept,top_columns
+day19,Core PCEPI MoM,62,73,1,none,cpilfesl_mom_l0 (+0.015)
+day19,PCE spending MoM,62,73,9,none,rsafs_mom_l0 (+0.205); cpiaucsl_mom_l0 (+0.068); pcend_mom_l1 (-0.024); pce_mom_l3 (+0.013); pcepilfe_yoy_l2 (+0.007)
+day19,PCEPI MoM,62,73,5,fsbi_implied_mom_sa; state_sales_yoy_sa_pos_share,cpiaucsl_mom_l0 (+0.094); fsbi_implied_mom_sa (+0.020); umcsent_l1 (-0.007); umcsent_chg1_l1 (+0.004); state_sales_yoy_sa_pos_share (-0.002)
+day5,Core PCEPI MoM,62,65,0,none,
+day5,PCE spending MoM,62,65,0,none,
+day5,PCEPI MoM,62,65,0,none,

@@ -66,6 +66,25 @@ The saved data is neither scaled nor imputed, on purpose: see `docs/scaling_note
 
 `notebooks/02_eda.ipynb` (source `notebooks/02_eda.py`, kept in sync with jupytext) runs top to bottom after `python run_all.py` in about 90 seconds. It writes figures to `reports/figures/` and tables to `reports/tables/`. The write-up, with the Phase 3 recommendations, is `reports/eda_report.md`. Shared helpers (walk-forward forecasts with train-only fitting, Diebold-Mariano test, block-bootstrap correlations, Chow test) are in `src/eda_helpers.py`, for reuse in Phase 3.
 
+## Phase 3: PCE forecasting models
+
+`src/run_phase3.py` runs the model bake-off and the FSBI ablation; `src/validate_phase3.py` checks the results against the CLAUDE.md rules. The shared code is `src/modeling.py`. Phase 3 is scripts rather than a notebook because a full run fits a few thousand models.
+
+```
+python run_all.py                       # Phase 1 data first
+python src/run_phase3.py --quick        # fast check of the setup: Ridge, Lasso, GBM, SARIMAX, exclude-pandemic training only
+python src/run_phase3.py --jobs 4       # full run: every model, both pandemic variants, robustness sets (about 35 minutes on 2 cores)
+python src/p3_extras.py                 # three descriptive tables cited in the report
+python src/validate_phase3.py           # automated checks, same style as src/validate.py (38 checks)
+python src/run_phase3.py --evaluate-only  # rebuild tables and figures from p3_predictions.csv, no refitting
+```
+
+Outputs (all under `reports/`): `tables/p3_predictions.csv` (every out-of-sample forecast), `p3_01_metrics`, `p3_02_ablation`, `p3_03_selection`, `p3_04_final_models`, `p3_05_live_forecast`, `p3_06_coverage`, `p3_07_reference_models`, `p3_08_pandemic_variant`, `p3_09_lasso_selected`, three figures `p3_0*.png`, and `p3_results_summary.md` (the same tables in markdown). The write-up is `reports/modeling_report.md`.
+
+**To reproduce the committed numbers exactly, install `xgboost` and `prophet`** (`pip install xgboost prophet`). Without them the run still works, skips those two families with a warning and runs 420 of the 480 configurations, but the model choice and final-model table can then differ. Results are deterministic (fixed seeds): re-running eight sampled configurations, including Random Forest, XGBoost, Prophet and SARIMAX, reproduced the saved forecasts to about 1e-16.
+
+No real data? `python tests/make_synthetic_root.py /tmp/fake_root`, then add `--root /tmp/fake_root` to either script. The synthetic data is random numbers with the real column names; it only proves the code runs.
+
 ## Folder layout
 
 ```
@@ -86,7 +105,12 @@ src/preprocess.py          feature selection and train-only scaling helpers
 src/export_parquet.py, src/build_docs.py
 src/eda_helpers.py        Phase 2/3 helpers: walk-forward forecasts, DM test, bootstrap correlations
 notebooks/02_eda.py/.ipynb Phase 2 EDA
-reports/                   EDA report, figures, tables
+src/modeling.py            Phase 3: walk-forward models (OLS, Ridge, Lasso, RF, GBM, XGBoost, SARIMAX, Prophet)
+src/run_phase3.py          Phase 3: bake-off, ablation, selection, live forecast
+src/p3_extras.py           Phase 3: reference models, pandemic variant, Lasso selection tables
+src/validate_phase3.py     Phase 3: automated checks
+tests/make_synthetic_root.py   fake data with the real schema, for smoke tests only
+reports/                   EDA and modeling reports, figures, tables
 ```
 
 ## Open items
