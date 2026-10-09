@@ -1,0 +1,158 @@
+# Phase 4 spec: trading strategy design and simulation
+
+Oct 8, 2026. Sections 1 to 3 and 6 to 10 were written before any trading result was seen. The Kalshi data rules (section 4) and the exact Strategy 3 rules (section 5) were added the same day, after inspecting the data and before running those backtests; section 5 says what had been seen by then. Items marked **(team)** need a decision; items marked **(assumption)** need checking. Results: `reports/trading_report.md`.
+
+Phase 4 deliverable (Fiserv outline): a trading simulation framework and preliminary performance results. Phase 5 does the full performance and sensitivity analysis.
+
+## 1. The question Phase 4 answers
+
+Phase 3 found that FSBI does not improve a PCE forecast (`p3_03`, DM p 0.22 to 0.73). So Phase 4 asks: **does any of our PCE forecasts have a tradeable edge over what the market already knows on the trade date?** FSBI stays in as one comparison arm, so goal 1 carries through to P&L.
+
+A forecast that beats the training mean is not an edge. On day 19, CPI and retail sales are public, and the market prices them. An edge only counts against an *informed* market.
+
+## 2. Signals (input: `reports/tables/p3_predictions.csv`, first-release vintage)
+
+| Arm | Model | Role |
+|---|---|---|
+| main | final model per target and date | the strategy |
+| FSBI | best FSBI model picked on Jul 2023 to Jun 2024 (`p3_03`) | goal 1 in P&L terms |
+| mean | walk-forward training mean | no-skill benchmark |
+| oracle | the actual value | upper bound only; never in the headline table |
+
+**Model-choice rule (team).** The main arm defaults to Phase 3's rule (`p3_04`). `--rule fixed` uses Lasso on history plus public data for day-19 PCE spending and PCEPI, and the training mean otherwise. The team picks one *on forecast grounds*, before looking at P&L.
+
+**Forecast uncertainty.** Each forecast becomes a predictive distribution: a Student-t centred on the forecast. Its scale is the root mean squared error of that model's own past walk-forward errors, and its degrees of freedom are (number of errors − 1).
+- Only errors for months published before the trade date are used.
+- Without the release calendar, the rule is months up to t − 2. This is conservative: the 2025 shutdown delayed some BEA releases.
+- At least 12 errors are needed before trading.
+
+## 3. Strategy 1: ForecastEx-style binary contracts
+
+The contract asks: "Will the first-release MoM value, as reported (rounded to 0.1 pp), be above k%?" YES pays $1.
+
+- **Trade date:** day 19 or day 5 of the month after the target month, using that date's forecast.
+- **Settlement:** the first-release value, rounded to 0.1 (assumption). Our `y` is computed from index levels; BEA's rounded percent can differ at a boundary. Check against BEA tables and Kalshi rules.
+- **Strikes:** 0.1 pp grid for PCEPI and core PCEPI, 0.2 pp for PCE spending. Only strikes the market prices between 5¢ and 95¢ are traded, since those are the liquid ones.
+- **Prices:** a bid/ask spread of ±1¢ around the market's fair price.
+- **Fee (assumption):** Kalshi-style taker fee, 0.07 × contracts × P × (1 − P), rounded up to the cent. Check the current Kalshi and ForecastEx fee schedules.
+- **Entry rule:** compute edge = model probability − ask (YES) or bid − model probability (NO), net of fees. Take the single best strike per event if its edge is at least 2¢. That's one position per event.
+- **Sizing:**
+  - quarter-Kelly
+  - capped at 5% of equity per event
+  - capped at 500 contracts per event (liquidity)
+  - starting bankroll $10,000
+- **Risk rule:** if equity falls 20% below its peak, halve all sizes until a new peak.
+- **Stop-loss:** not used. Positions are held to settlement and the maximum loss is the premium paid. Stop-losses and trailing stops apply to Strategy 3.
+
+## 4. The market side
+
+| Market proxy | What it knows | Status |
+|---|---|---|
+| **Kalshi prices** (core PCE, `KXPCECORE`) | real prices | **pulled Oct 8** (151 contracts, 7,078 daily quotes; 21 trade months, Nov 2024 to Jul 2026) |
+| **Cleveland Fed nowcast as of the trade date** | real public nowcast | needs the team's export (schema in `market_data.py`) |
+| **Public-data market:** Lasso on history + public data, from `p3_predictions` | everything public on the trade date, priced with its own past errors | available now. Stand-in for an informed market |
+| **Uninformed market:** training mean | nothing | available now. **Strawman: P&L against it is not evidence of edge** |
+
+The headline result is the main arm against the best informed market available: Kalshi, then the nowcast, then the public-data market.
+
+**Kalshi data rules.** These were set on Oct 8 after inspecting the data and before running the backtest.
+- **Settlement.** Kalshi's rules settle on the single-decimal MoM value, strictly above the strike, which confirms section 3. Our rule matches Kalshi's recorded result on 105 of 107 settled contracts. The two exceptions are both in Nov 2024: our first release is 0.115, but Kalshi settled "above 0.1" and "above 0.2" as YES. Trades are paid on **Kalshi's recorded result** where one exists, because that is what a trader received; the trade log's `settled_by` column records which rule applied.
+- **Quotes.** The real bid and ask are used: the latest daily quote on or before the trade date, and no older than 5 days. No month in the window was dropped by this rule.
+- **Strikes** are read from the ticker. Kalshi's `floor_strike` field is blank for Dec 2024 and wrong for one 2022 contract.
+- **Market forecast.** The market-implied forecast is the expected value of the strike ladder's mid prices (`implied_mean`). Its RMSE is reported as `market_rmse`.
+
+## 5. Strategies 2 and 3
+
+- **Strategy 2, release-day ETF trades.**
+  - Signal: our forecast minus the market/nowcast forecast.
+  - Instruments: IEF/TLT for price prints, XLY − XLP for spending.
+  - Hold from the close before the release to the close on release day. Costs 5 bps per leg.
+  - Release dates come from `data/interim/release_calendar.csv`. In the end, the Kalshi market close times were used.
+  - **Outcome (Oct 8): not built past a feasibility check** (`src/release_check.py`). The check found:
+    - ETFs do not move with the true core PCE surprise on release days.
+    - Release days are quieter than normal days.
+    - Our signal does not predict the surprise.
+
+    With nothing to trade, a full backtest would only measure noise.
+- **Strategy 3, monthly sector tilt.**
+  - Predicted PCE spending above its training mean → long XLY/XRT, short XLP. Hold to the next signal.
+  - Risk controls: vol targeting, a stop-loss and a trailing stop.
+  - **Exact rules (fixed Oct 8, before the full build).** A quick diagnostic of the sign rule had already been seen: about +42% over Aug 2024 to Jul 2026, beating random timing 90% of the time. The rules below were fixed after that and not tuned.
+    - **Signal:** forecast of PCE spending MoM for month t, minus the walk-forward training mean. The trade date is day 19 of month t+1, or the next trading day.
+    - **Position:** long XLY and short XLP if the signal is positive, the reverse if negative, dollar-neutral. XRT − XLP is a secondary variant. The position is held at the close of each trade date until the next one.
+    - **Vol targeting:** 10% annualised on the spread, using the past 63 trading days up to the entry close. Leverage per leg is capped at 2.
+    - **Stop-loss:** exit to cash for the rest of the month if the position loses 5% since entry. **Trailing stop:** exit if it falls 7% from its peak since entry.
+    - **Costs:** 5 bps per leg on all turnover.
+    - **Arms:** the final model, the FSBI model, the public-data Lasso, and the oracle (actual spending) as an upper bound only. **Benchmarks:** always long XLY − XLP at the same vol target, and SPY buy-and-hold.
+    - **Windows:** headline target months Aug 2024 to Jul 2026 (24 rebalances). Robustness: Jul 2023 to Jun 2024.
+    - **Monte Carlo:**
+      - random timing: 5,000 shuffles of the long/short signs, keeping the same number of longs, the vol weights and the stops
+      - a moving-block bootstrap (block 3) of monthly returns
+      - the result with stops off
+    - **Counts as an edge only if all five hold:**
+      1. net return > 0
+      2. beats always-long
+      3. bootstrap P(loss) < 20%
+      4. at least 10 rebalances
+      5. random-timing percentile ≥ 95
+- **Sector FSBI → sector assets (suggestion, from the Oct 2 Fiserv call).** Fix a short list before testing:
+  - restaurants and grocery → staples / agricultural commodities
+  - building materials → XHB/ITB
+
+## 6. Monte Carlo
+
+1. **Sampling uncertainty:** moving-block bootstrap (block 3) of per-event returns, giving the distribution of total return, Sharpe, max drawdown and P(loss).
+2. **Forecast skill dial:** pred_λ = y + λ(pred − y) for λ from 0 (oracle) to 1.5, with the market held fixed. This gives P&L as a function of forecast RMSE: "how much more profit with a better prediction" (Fiserv brief). It feeds Phase 5.
+3. **Market noise:** add N(0, τ) to market prices to test how much of the P&L depends on exact prices.
+
+## 7. Windows
+
+- **Headline: Jul 2024 onward**, about 25 events. Phase 3 chose models on Jul 2023 to Jun 2024.
+- Jul 2023 onward is reported as well, labelled as overlapping the model choice.
+- Events start once the 12-error minimum is met. Forecasts start Jul 2023 and errors lag two months, so **in practice the first event is Aug 2024**, giving 24 events through Jul 2026. The Jul 2023 onward window adds nothing at this setting.
+- On day 5, Lasso keeps no columns for PCEPI or core PCEPI, so the public-data proxy equals the training mean there. The runner drops it for those two, and only the strawman market remains.
+
+## 8. Pass/fail criteria (fixed before results)
+
+A strategy **counts as having an edge** only if all of these hold on the headline window:
+
+1. Net P&L after fees and spread is positive against the best informed market available.
+2. It beats the same strategy run on the mean arm.
+3. In the bootstrap, P(net P&L ≤ 0) < 20%.
+4. At least 10 trades.
+
+**Failure is a valid result.** If no arm passes, the deliverable says so plainly, as Team 3 did, and the skill dial shows how much better the forecast would need to be.
+
+## 9. Rules carried over from CLAUDE.md
+
+- No look-ahead. Every price, nowcast and error used for event t must be dated on or before the trade date.
+- The oracle toggle is off by default.
+- Every arm is scored on the same events.
+- No P&L is called final until the two Phase 3 team decisions are made: the model-choice rule and the primary target.
+
+## 10. Checks (`src/validate_phase4.py`, 21 pass)
+
+- **Scramble test:** changing actual values for months ≥ t − 1 doesn't change any position for event t, and the same test catches a deliberately leaky scale.
+- The oracle doesn't appear in the headline table.
+- Every arm covers the same events.
+- Each trade's P&L reconciles to contracts × (payoff − price) − fee, and the fee follows the formula.
+- Sizes respect the Kelly fraction, the per-event cap and the contract cap.
+- No trade happens below the edge threshold.
+- The headline window starts Jul 2024.
+- Trade forecasts equal the values in `p3_predictions.csv`.
+- Settlement rounding and the probability formula agree with a simulation.
+- The mean arm makes no trades against the mean-priced market.
+- The bootstrap is reproducible with a fixed seed.
+- Strategy 3: each side equals the sign of the walk-forward signal; weights stay within the leverage cap; total return equals the product of monthly returns; position size ignores prices after entry; entry dates follow the day-19 rule.
+- Strategy 2: every release has a Kalshi expectation from before the release.
+
+## 11. Data
+
+Pulled Oct 8 into `data/market/2026-10-08/` (team Drive, not in git):
+- Kalshi `KXPCECORE` market list and daily quotes (151 contracts, 7,078 quotes).
+- ETF daily prices for 12 tickers, Jan 2019 to Oct 8, 2026, all from Yahoo.
+
+Still needed:
+- Cleveland Fed nowcast for PCE and core PCE MoM, **as of each trade date**. It has to be the value on the 19th (and the 5th), not the final nowcast.
+- ForecastEx PCE contract history, if IBKR provides it (ask Fiserv).
+- Whether Kalshi lists headline PCE or PCE spending markets. None turned up in this pull.

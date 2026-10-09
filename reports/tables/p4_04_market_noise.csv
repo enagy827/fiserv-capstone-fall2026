@@ -1,0 +1,13 @@
+date,target,market,model,tau,sims,mean_return_pct,p_loss,ret_p5,ret_p95
+day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,0.0,1,-12.0886,1.0,-12.0886,-12.0886
+day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,0.02,300,-11.788,1.0,-19.3613,-5.5971
+day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,0.05,300,-8.6374,0.9367,-19.1903,0.5869
+day19,PCE spending MoM,public,RandomForest | AR+public | exclude,0.0,1,-7.4688,1.0,-7.4688,-7.4688
+day19,PCE spending MoM,public,RandomForest | AR+public | exclude,0.02,300,-7.0642,0.9733,-12.8313,-1.369
+day19,PCE spending MoM,public,RandomForest | AR+public | exclude,0.05,300,-4.6003,0.84,-11.7039,2.6178
+day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,0.0,1,4.4257,0.0,4.4257,4.4257
+day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,0.02,300,2.5959,0.26,-4.3751,9.9924
+day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,0.05,300,7.4133,0.0933,-3.2718,17.2578
+day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,0.0,1,6.4677,0.0,6.4677,6.4677
+day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,0.02,300,8.4531,0.0167,1.6175,15.8443
+day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,0.05,300,12.6776,0.0067,3.3022,21.8995

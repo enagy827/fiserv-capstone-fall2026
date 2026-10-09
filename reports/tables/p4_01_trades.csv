@@ -1,0 +1,591 @@
+date,target,market,arm,model,t,strike,side,price,model_prob,market_fair_yes,edge,contracts,cost,fee,won,pnl,equity_after,actual,forecast,scale,settled_by
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-08-01,0.2,NO,0.62,0.9479,0.395,0.3114,500,310.0,8.25,1,181.75,10181.75,0.1304,0.1541,0.0541,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-09-01,0.2,NO,0.63,0.829,0.3861,0.1827,500,315.0,8.16,0,-323.16,9858.59,0.2538,0.1985,0.052,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-10-01,0.2,NO,0.64,0.9073,0.3766,0.2511,500,320.0,8.07,0,-328.07,9530.52,0.2727,0.1794,0.0505,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-11-01,0.2,NO,0.64,0.7745,0.3762,0.1183,500,320.0,8.07,1,171.93,9702.45,0.1149,0.2106,0.0509,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-12-01,0.2,NO,0.64,0.8865,0.3786,0.2304,500,320.0,8.07,1,171.93,9874.38,0.156,0.1814,0.0545,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-01-01,0.3,YES,0.1,0.7105,0.0883,0.6042,500,50.0,3.15,0,-53.15,9821.23,0.2847,0.3827,0.0577,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-02-01,0.2,NO,0.65,0.9149,0.3616,0.249,500,325.0,7.97,0,-332.97,9488.26,0.3651,0.1692,0.0564,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-03-01,0.2,NO,0.65,0.9325,0.3661,0.2665,500,325.0,7.97,1,167.03,9655.29,0.028,0.1572,0.0593,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-04-01,0.2,NO,0.63,0.7049,0.3839,0.0586,500,315.0,8.16,1,176.84,9832.13,0.1159,0.2103,0.0726,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-05-01,0.2,NO,0.64,0.8104,0.3756,0.1543,500,320.0,8.07,1,171.93,10004.06,0.1788,0.1815,0.0762,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-06-01,0.2,NO,0.65,0.8275,0.3679,0.1616,500,325.0,7.97,0,-332.97,9671.09,0.2563,0.1755,0.0771,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-07-01,0.2,YES,0.38,0.6922,0.3625,0.2957,500,190.0,8.25,1,301.75,9972.84,0.2732,0.2884,0.0754,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-08-01,0.2,YES,0.38,0.7364,0.3634,0.3399,500,190.0,8.25,0,-198.25,9774.59,0.227,0.2986,0.0757,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-09-01,0.2,NO,0.65,0.7876,0.366,0.1217,500,325.0,7.97,1,167.03,9941.62,0.1981,0.1897,0.0742,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-10-01,0.2,NO,0.65,0.784,0.3643,0.1181,500,325.0,7.97,1,167.03,10108.65,0.2079,0.1908,0.0741,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-11-01,0.2,NO,0.65,0.7803,0.3604,0.1144,500,325.0,7.97,1,167.03,10275.68,0.1604,0.1929,0.0727,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-12-01,0.2,NO,0.66,0.8248,0.3573,0.1491,500,330.0,7.86,0,-337.86,9937.82,0.3554,0.1821,0.0715,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-01-01,0.2,NO,0.66,0.8113,0.3515,0.1356,500,330.0,7.86,0,-337.86,9599.96,0.3635,0.1867,0.0705,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-02-01,0.2,NO,0.65,0.7257,0.3648,0.0598,500,325.0,7.97,0,-332.97,9266.99,0.3669,0.2037,0.0762,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-03-01,0.2,NO,0.64,0.7147,0.3783,0.0586,500,320.0,8.07,0,-328.07,8938.92,0.2932,0.2033,0.0814,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-04-01,0.2,YES,0.41,0.8067,0.3909,0.3797,500,205.0,8.47,0,-213.47,8725.45,0.2389,0.3248,0.0852,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-06-01,0.1,NO,0.23,0.7705,0.7814,0.5281,500,115.0,6.2,1,378.8,9104.25,0.1322,0.0861,0.0853,rule
+day19,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-07-01,0.2,NO,0.61,0.7978,0.4009,0.1711,500,305.0,8.33,1,186.67,9290.92,0.2455,0.1777,0.0857,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-08-01,0.2,NO,0.62,0.9357,0.395,0.2992,500,310.0,8.25,1,181.75,10181.75,0.1304,0.1588,0.0555,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-09-01,0.2,NO,0.63,0.8044,0.3861,0.1581,500,315.0,8.16,0,-323.16,9858.59,0.2538,0.2025,0.0534,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-10-01,0.2,NO,0.64,0.911,0.3766,0.2548,500,320.0,8.07,0,-328.07,9530.52,0.2727,0.176,0.052,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-11-01,0.1,YES,0.78,0.8836,0.7639,0.0916,500,390.0,6.01,0,-396.01,9134.51,0.1149,0.2148,0.0519,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-12-01,0.2,NO,0.64,0.8776,0.3786,0.2215,500,320.0,8.07,1,171.93,9306.44,0.156,0.1824,0.0558,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-01-01,0.3,YES,0.1,0.8775,0.0883,0.7712,500,50.0,3.15,0,-53.15,9253.29,0.2847,0.4216,0.0593,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-02-01,0.2,NO,0.65,0.9381,0.3616,0.2722,500,325.0,7.97,0,-332.97,8920.32,0.3651,0.1561,0.058,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-03-01,0.2,NO,0.65,0.9324,0.3661,0.2664,500,325.0,7.97,1,167.03,9087.35,0.028,0.149,0.0646,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-04-01,0.1,NO,0.24,0.5312,0.7721,0.2785,500,120.0,6.39,1,373.61,9460.96,0.1159,0.1438,0.0784,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-05-01,0.2,NO,0.64,0.8091,0.3756,0.1529,500,320.0,8.07,1,171.93,9632.89,0.1788,0.1776,0.0809,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-06-01,0.2,NO,0.65,0.7102,0.3679,0.0443,479,311.35,7.63,0,-318.98,9313.91,0.2563,0.2054,0.0793,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-07-01,0.2,YES,0.38,0.6472,0.3625,0.2507,500,190.0,8.25,1,301.75,9615.66,0.2732,0.2797,0.0776,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-08-01,0.2,YES,0.38,0.6555,0.3634,0.259,500,190.0,8.25,0,-198.25,9417.41,0.227,0.2811,0.0766,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-09-01,0.2,NO,0.65,0.8047,0.366,0.1388,500,325.0,7.97,1,167.03,9584.44,0.1981,0.1843,0.0751,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-10-01,0.2,NO,0.65,0.8209,0.3643,0.1549,500,325.0,7.97,1,167.03,9751.47,0.2079,0.1804,0.0744,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-11-01,0.2,NO,0.65,0.7535,0.3604,0.0875,500,325.0,7.97,1,167.03,9918.5,0.1604,0.1992,0.073,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-12-01,0.2,NO,0.66,0.8308,0.3573,0.1551,500,330.0,7.86,0,-337.86,9580.64,0.3554,0.1799,0.0719,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-01-01,0.2,NO,0.66,0.8069,0.3515,0.1312,500,330.0,7.86,0,-337.86,9242.78,0.3635,0.1875,0.071,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-02-01,0.2,NO,0.65,0.7842,0.3648,0.1182,500,325.0,7.97,0,-332.97,8909.81,0.3669,0.1887,0.0768,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-03-01,0.2,NO,0.64,0.757,0.3783,0.1009,500,320.0,8.07,0,-328.07,8581.74,0.2932,0.1922,0.0819,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-04-01,0.2,YES,0.41,0.7477,0.3909,0.3208,500,205.0,8.47,0,-213.47,8368.27,0.2389,0.3085,0.0866,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-05-01,0.2,NO,0.62,0.6748,0.395,0.0383,345,213.9,5.69,0,-219.59,8148.68,0.3201,0.2102,0.0871,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-06-01,0.1,NO,0.23,0.8214,0.7814,0.579,500,115.0,6.2,1,378.8,8527.48,0.1322,0.0692,0.0866,rule
+day19,Core PCEPI MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-07-01,0.2,NO,0.61,0.7801,0.4009,0.1534,500,305.0,8.33,1,186.67,8714.15,0.2455,0.1817,0.0873,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2024-08-01,0.2,NO,0.62,0.9479,0.3934,0.3114,500,310.0,8.25,1,181.75,10181.75,0.1304,0.1541,0.0541,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2024-09-01,0.2,NO,0.53,0.829,0.4818,0.2816,500,265.0,8.72,0,-273.72,9908.03,0.2538,0.1985,0.052,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2024-10-01,0.2,NO,0.64,0.9073,0.3775,0.2511,500,320.0,8.07,0,-328.07,9579.96,0.2727,0.1794,0.0505,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2024-11-01,0.2,NO,0.56,0.7745,0.4562,0.1972,500,280.0,8.63,1,211.37,9791.33,0.1149,0.2106,0.0509,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2024-12-01,0.2,NO,0.78,0.8865,0.2319,0.0945,500,390.0,6.01,1,103.99,9895.32,0.156,0.1814,0.0545,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-01-01,0.3,YES,0.23,0.7105,0.2139,0.4681,500,115.0,6.2,0,-121.2,9774.12,0.2847,0.3827,0.0577,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-02-01,0.2,NO,0.75,0.9149,0.2656,0.1518,500,375.0,6.57,0,-381.57,9392.55,0.3651,0.1692,0.0564,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-03-01,0.1,YES,0.45,0.5474,0.4389,0.08,500,225.0,8.67,0,-233.67,9158.88,0.028,0.1572,0.0593,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-05-01,0.1,YES,0.59,0.6579,0.573,0.051,489,288.51,8.29,1,192.2,9351.08,0.1788,0.1815,0.0762,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-06-01,0.2,NO,0.73,0.8275,0.2824,0.0837,500,365.0,6.9,0,-371.9,8979.18,0.2563,0.1755,0.0771,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-07-01,0.2,YES,0.44,0.6922,0.4265,0.235,500,220.0,8.63,1,271.37,9250.55,0.2732,0.2884,0.0754,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-08-01,0.2,YES,0.48,0.7364,0.4678,0.239,500,240.0,8.74,0,-248.74,9001.81,0.227,0.2986,0.0757,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-09-01,0.2,NO,0.66,0.7876,0.3545,0.1119,500,330.0,7.86,1,162.14,9163.95,0.1981,0.1897,0.0742,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-10-01,0.2,NO,0.66,0.784,0.3555,0.1083,500,330.0,7.86,1,162.14,9326.09,0.2079,0.1908,0.0741,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-11-01,0.2,NO,0.66,0.7803,0.3509,0.1046,500,330.0,7.86,1,162.14,9488.23,0.1604,0.1929,0.0727,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2025-12-01,0.2,NO,0.73,0.8248,0.288,0.081,500,365.0,6.9,0,-371.9,9116.33,0.3554,0.1821,0.0715,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2026-01-01,0.2,NO,0.65,0.8113,0.3664,0.1454,500,325.0,7.97,0,-332.97,8783.36,0.3635,0.1867,0.0705,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2026-04-01,0.2,YES,0.54,0.8067,0.5253,0.2493,500,270.0,8.7,0,-278.7,8504.66,0.2389,0.3248,0.0852,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2026-05-01,0.2,YES,0.33,0.3767,0.3133,0.0312,293,96.69,4.54,1,191.77,8696.43,0.3201,0.223,0.0853,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2026-06-01,0.1,NO,0.53,0.7705,0.4802,0.223,500,265.0,8.72,1,226.28,8922.71,0.1322,0.0861,0.0853,rule
+day19,Core PCEPI MoM,public,main,GradientBoosting | AR+public | dummy,2026-07-01,0.1,NO,0.25,0.3744,0.7627,0.1113,500,125.0,6.57,0,-131.57,8791.14,0.2455,0.1777,0.0857,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-08-01,0.2,NO,0.62,0.9357,0.3934,0.2992,500,310.0,8.25,1,181.75,10181.75,0.1304,0.1588,0.0555,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-09-01,0.2,NO,0.53,0.8044,0.4818,0.2569,500,265.0,8.72,0,-273.72,9908.03,0.2538,0.2025,0.0534,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-10-01,0.2,NO,0.64,0.911,0.3775,0.2548,500,320.0,8.07,0,-328.07,9579.96,0.2727,0.176,0.052,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-11-01,0.2,NO,0.56,0.7455,0.4562,0.1683,500,280.0,8.63,1,211.37,9791.33,0.1149,0.2148,0.0519,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-12-01,0.2,NO,0.78,0.8776,0.2319,0.0856,500,390.0,6.01,1,103.99,9895.32,0.156,0.1824,0.0558,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-01-01,0.3,YES,0.23,0.8775,0.2139,0.6351,500,115.0,6.2,0,-121.2,9774.12,0.2847,0.4216,0.0593,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-02-01,0.2,NO,0.75,0.9381,0.2656,0.175,500,375.0,6.57,0,-381.57,9392.55,0.3651,0.1561,0.058,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-03-01,0.0,YES,0.88,0.9287,0.8669,0.0413,500,440.0,3.7,0,-443.7,8948.85,0.028,0.149,0.0646,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-04-01,0.1,NO,0.26,0.5312,0.7537,0.2578,500,130.0,6.74,1,363.26,9312.11,0.1159,0.1438,0.0784,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-05-01,0.1,YES,0.59,0.6318,0.573,0.0249,242,142.78,4.1,1,95.12,9407.23,0.1788,0.1776,0.0809,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-07-01,0.2,YES,0.44,0.6472,0.4265,0.1899,500,220.0,8.63,1,271.37,9678.6,0.2732,0.2797,0.0776,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-08-01,0.2,YES,0.48,0.6555,0.4678,0.158,500,240.0,8.74,0,-248.74,9429.86,0.227,0.2811,0.0766,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-09-01,0.2,NO,0.66,0.8047,0.3545,0.129,500,330.0,7.86,1,162.14,9592.0,0.1981,0.1843,0.0751,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-10-01,0.2,NO,0.66,0.8209,0.3555,0.1452,500,330.0,7.86,1,162.14,9754.14,0.2079,0.1804,0.0744,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-11-01,0.2,NO,0.66,0.7535,0.3509,0.0778,500,330.0,7.86,1,162.14,9916.28,0.1604,0.1992,0.073,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-12-01,0.2,NO,0.73,0.8308,0.288,0.0871,500,365.0,6.9,0,-371.9,9544.38,0.3554,0.1799,0.0719,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-01-01,0.2,NO,0.65,0.8069,0.3664,0.141,500,325.0,7.97,0,-332.97,9211.41,0.3635,0.1875,0.071,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-02-01,0.2,NO,0.74,0.7842,0.2732,0.0307,380,281.2,5.12,0,-286.32,8925.09,0.3669,0.1887,0.0768,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-04-01,0.2,YES,0.54,0.7477,0.5253,0.1904,500,270.0,8.7,0,-278.7,8646.39,0.2389,0.3085,0.0866,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-06-01,0.1,NO,0.53,0.8214,0.4802,0.2739,500,265.0,8.72,1,226.28,8872.67,0.1322,0.0692,0.0866,rule
+day19,Core PCEPI MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-07-01,0.1,NO,0.25,0.3593,0.7627,0.0961,500,125.0,6.57,0,-131.57,8741.1,0.2455,0.1817,0.0873,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2024-08-01,0.1,NO,0.2,0.241,0.8132,0.0298,446,89.2,5.0,1,351.8,10351.8,0.1304,0.2227,0.0999,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2024-09-01,0.1,NO,0.14,0.2401,0.8744,0.0916,500,70.0,4.22,0,-74.22,10277.58,0.2538,0.2211,0.0976,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2024-10-01,0.1,NO,0.2,0.2459,0.8112,0.0347,500,100.0,5.6,0,-105.6,10171.98,0.2727,0.2188,0.0972,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2024-11-01,0.1,NO,0.15,0.2361,0.8678,0.0772,500,75.0,4.47,1,420.53,10592.51,0.1149,0.2197,0.0943,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2024-12-01,0.2,YES,0.25,0.3786,0.2319,0.1155,500,125.0,6.57,0,-131.57,10460.94,0.156,0.2209,0.0923,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-01-01,0.2,NO,0.35,0.6306,0.6622,0.2647,500,175.0,7.97,0,-182.97,10277.97,0.2847,0.2184,0.0931,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-02-01,0.2,YES,0.28,0.3616,0.2656,0.0675,500,140.0,7.06,1,352.94,10630.91,0.3651,0.217,0.0917,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-03-01,0.1,YES,0.45,0.7704,0.4389,0.3031,500,225.0,8.67,0,-233.67,10397.24,0.028,0.2185,0.0906,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-04-01,0.2,YES,0.33,0.3839,0.3119,0.0385,442,145.86,6.85,0,-152.71,10244.53,0.1159,0.2218,0.0943,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-05-01,0.2,YES,0.18,0.3756,0.1667,0.1853,500,90.0,5.17,0,-95.17,10149.36,0.1788,0.2176,0.101,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-06-01,0.2,YES,0.3,0.3679,0.2824,0.0532,500,150.0,7.35,1,342.65,10492.01,0.2563,0.2154,0.1012,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-07-01,0.1,NO,0.18,0.2609,0.8385,0.0706,500,90.0,5.17,0,-95.17,10396.84,0.2732,0.2146,0.0993,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-08-01,0.1,NO,0.15,0.2544,0.8651,0.0955,500,75.0,4.47,0,-79.47,10317.37,0.227,0.2155,0.0976,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-10-01,0.1,NO,0.21,0.2429,0.8065,0.0213,318,66.78,3.7,0,-70.48,10246.89,0.2079,0.2168,0.0945,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2025-12-01,0.2,YES,0.3,0.3573,0.288,0.0426,500,150.0,7.35,1,342.65,10589.54,0.3554,0.2163,0.0911,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2026-01-01,0.1,NO,0.19,0.2374,0.8285,0.0367,500,95.0,5.39,0,-100.39,10489.15,0.3635,0.2153,0.0901,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2026-02-01,0.2,YES,0.29,0.3648,0.2732,0.0604,500,145.0,7.21,1,347.79,10836.94,0.3669,0.2178,0.0922,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2026-03-01,0.2,YES,0.28,0.3783,0.2635,0.0842,500,140.0,7.06,1,352.94,11189.88,0.2932,0.2204,0.0945,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2026-04-01,0.2,NO,0.49,0.6091,0.5253,0.1016,500,245.0,8.75,1,246.25,11436.13,0.2389,0.223,0.0967,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2026-05-01,0.2,YES,0.33,0.395,0.3133,0.0495,500,165.0,7.74,1,327.26,11763.39,0.3201,0.2242,0.096,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2026-06-01,0.1,YES,0.5,0.7814,0.4802,0.2639,500,250.0,8.75,0,-258.75,11504.64,0.1322,0.2245,0.0947,rule
+day19,Core PCEPI MoM,public,mean,mean | - | exclude,2026-07-01,0.2,YES,0.35,0.4009,0.3328,0.035,434,151.9,6.92,0,-158.82,11345.82,0.2455,0.2261,0.0947,rule
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2024-11-01,0.1,YES,0.6,0.8733,0.57,0.2565,500,300.0,8.4,1,191.6,10191.6,0.1149,0.2106,0.0509,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-01-01,0.2,YES,0.83,0.9823,0.815,0.1425,500,415.0,4.94,1,80.06,10271.66,0.2847,0.3827,0.0577,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-02-01,0.3,NO,0.5,0.9974,0.53,0.4799,500,250.0,8.75,0,-258.75,10012.91,0.3651,0.1692,0.0564,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-03-01,0.1,YES,0.17,0.5474,0.145,0.3675,500,85.0,4.94,0,-89.94,9922.97,0.028,0.1572,0.0593,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-04-01,0.1,YES,0.49,0.7917,0.46,0.2842,500,245.0,8.75,0,-253.75,9669.22,0.1159,0.2103,0.0726,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-05-01,0.1,YES,0.5,0.6579,0.47,0.1404,500,250.0,8.75,1,241.25,9910.47,0.1788,0.1815,0.0762,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-06-01,0.2,NO,0.27,0.8275,0.75,0.5437,500,135.0,6.9,0,-141.9,9768.57,0.2563,0.1755,0.0771,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-07-01,0.3,YES,0.07,0.2115,0.06,0.137,500,35.0,2.28,0,-37.28,9731.29,0.2732,0.2884,0.0754,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-08-01,0.2,YES,0.3,0.7364,0.28,0.4217,500,150.0,7.35,0,-157.35,9573.94,0.227,0.2986,0.0757,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-09-01,0.2,NO,0.44,0.7876,0.595,0.3304,500,220.0,8.63,1,271.37,9845.31,0.1981,0.1897,0.0742,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-10-01,0.2,NO,0.53,0.784,0.48,0.2366,500,265.0,8.72,1,226.28,10071.59,0.2079,0.1908,0.0741,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-11-01,0.1,YES,0.5,0.7198,0.25,0.2023,500,250.0,8.75,1,241.25,10312.84,0.1604,0.1929,0.0727,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-12-01,0.3,NO,0.49,0.9868,0.615,0.4793,500,245.0,8.75,0,-253.75,10059.09,0.3554,0.1821,0.0715,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-01-01,0.2,NO,0.15,0.8113,0.9,0.6524,500,75.0,4.47,0,-79.47,9979.62,0.3635,0.1867,0.0705,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-02-01,0.3,NO,0.38,0.9676,0.625,0.5711,500,190.0,8.25,0,-198.25,9781.37,0.3669,0.2037,0.0762,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-03-01,0.2,NO,0.33,0.7147,0.695,0.3692,500,165.0,7.74,0,-172.74,9608.63,0.2932,0.2033,0.0814,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-04-01,0.3,YES,0.09,0.3845,0.085,0.2888,500,45.0,2.87,0,-47.87,9560.76,0.2389,0.3248,0.0852,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-05-01,0.3,NO,0.64,0.9269,0.365,0.2707,500,320.0,8.07,1,171.93,9732.69,0.3201,0.223,0.0853,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-06-01,0.1,NO,0.36,0.7705,0.665,0.3943,500,180.0,8.07,1,311.93,10044.62,0.1322,0.0861,0.0853,exchange
+day19,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-07-01,0.1,NO,0.18,0.3744,0.87,0.184,500,90.0,5.17,0,-95.17,9949.45,0.2455,0.1777,0.0857,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-11-01,0.1,YES,0.6,0.8836,0.57,0.2668,500,300.0,8.4,1,191.6,10191.6,0.1149,0.2148,0.0519,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-01-01,0.2,YES,0.83,0.9947,0.815,0.1548,500,415.0,4.94,1,80.06,10271.66,0.2847,0.4216,0.0593,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-02-01,0.3,NO,0.5,0.9981,0.53,0.4806,500,250.0,8.75,0,-258.75,10012.91,0.3651,0.1561,0.058,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-03-01,0.1,YES,0.17,0.4941,0.145,0.3142,500,85.0,4.94,0,-89.94,9922.97,0.028,0.149,0.0646,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-05-01,0.1,YES,0.5,0.6318,0.47,0.1143,500,250.0,8.75,1,241.25,10164.22,0.1788,0.1776,0.0809,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-06-01,0.2,NO,0.27,0.7102,0.75,0.4264,500,135.0,6.9,0,-141.9,10022.32,0.2563,0.2054,0.0793,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-07-01,0.3,YES,0.07,0.1872,0.06,0.1126,500,35.0,2.28,0,-37.28,9985.04,0.2732,0.2797,0.0776,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-08-01,0.2,YES,0.3,0.6555,0.28,0.3408,500,150.0,7.35,0,-157.35,9827.69,0.227,0.2811,0.0766,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-09-01,0.2,NO,0.44,0.8047,0.595,0.3475,500,220.0,8.63,1,271.37,10099.06,0.1981,0.1843,0.0751,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-10-01,0.2,NO,0.53,0.8209,0.48,0.2734,500,265.0,8.72,1,226.28,10325.34,0.2079,0.1804,0.0744,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-11-01,0.1,YES,0.5,0.7468,0.25,0.2293,500,250.0,8.75,1,241.25,10566.59,0.1604,0.1992,0.073,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-12-01,0.3,NO,0.49,0.9873,0.615,0.4798,500,245.0,8.75,0,-253.75,10312.84,0.3554,0.1799,0.0719,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-01-01,0.2,NO,0.15,0.8069,0.9,0.648,500,75.0,4.47,0,-79.47,10233.37,0.3635,0.1875,0.071,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-02-01,0.3,NO,0.38,0.9777,0.625,0.5812,500,190.0,8.25,0,-198.25,10035.12,0.3669,0.1887,0.0768,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-03-01,0.2,NO,0.33,0.757,0.695,0.4116,500,165.0,7.74,0,-172.74,9862.38,0.2932,0.1922,0.0819,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-04-01,0.3,YES,0.09,0.3174,0.085,0.2216,500,45.0,2.87,0,-47.87,9814.51,0.2389,0.3085,0.0866,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-05-01,0.3,NO,0.64,0.941,0.365,0.2848,500,320.0,8.07,1,171.93,9986.44,0.3201,0.2102,0.0871,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-06-01,0.1,NO,0.36,0.8214,0.665,0.4452,500,180.0,8.07,1,311.93,10298.37,0.1322,0.0692,0.0866,exchange
+day19,Core PCEPI MoM,kalshi,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-07-01,0.1,NO,0.18,0.3593,0.87,0.1689,500,90.0,5.17,0,-95.17,10203.2,0.2455,0.1817,0.0873,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2024-11-01,0.2,YES,0.09,0.3762,0.075,0.2804,500,45.0,2.87,1,452.13,10452.13,0.1149,0.2197,0.0943,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2024-12-01,0.2,YES,0.14,0.3786,0.105,0.2302,500,70.0,4.22,0,-74.22,10377.91,0.156,0.2209,0.0923,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-01-01,0.2,NO,0.2,0.6306,0.815,0.4194,500,100.0,5.6,0,-105.6,10272.31,0.2847,0.2184,0.0931,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-02-01,0.3,NO,0.5,0.9174,0.53,0.3999,500,250.0,8.75,0,-258.75,10013.56,0.3651,0.217,0.0917,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-03-01,0.1,YES,0.17,0.7704,0.145,0.5905,500,85.0,4.94,0,-89.94,9923.62,0.028,0.2185,0.0906,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-04-01,0.2,YES,0.11,0.3839,0.08,0.2671,500,55.0,3.43,0,-58.43,9865.19,0.1159,0.2218,0.0943,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-05-01,0.1,YES,0.5,0.7445,0.47,0.227,500,250.0,8.75,1,241.25,10106.44,0.1788,0.2176,0.101,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-06-01,0.2,NO,0.27,0.6321,0.75,0.3483,500,135.0,6.9,0,-141.9,9964.54,0.2563,0.2154,0.1012,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-07-01,0.2,NO,0.27,0.6375,0.755,0.3537,500,135.0,6.9,0,-141.9,9822.64,0.2732,0.2146,0.0993,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-08-01,0.1,NO,0.11,0.2544,0.92,0.1376,500,55.0,3.43,0,-58.43,9764.21,0.227,0.2155,0.0976,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-09-01,0.2,NO,0.44,0.634,0.595,0.1767,500,220.0,8.63,1,271.37,10035.58,0.1981,0.2166,0.0963,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-10-01,0.2,NO,0.53,0.6357,0.48,0.0883,500,265.0,8.72,1,226.28,10261.86,0.2079,0.2168,0.0945,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-11-01,0.1,YES,0.5,0.76,0.25,0.2425,500,250.0,8.75,1,241.25,10503.11,0.1604,0.2165,0.0928,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-12-01,0.3,NO,0.49,0.9231,0.615,0.4156,500,245.0,8.75,0,-253.75,10249.36,0.3554,0.2163,0.0911,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-01-01,0.2,NO,0.15,0.6485,0.9,0.4896,500,75.0,4.47,0,-79.47,10169.89,0.3635,0.2153,0.0901,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-02-01,0.3,NO,0.38,0.9188,0.625,0.5223,500,190.0,8.25,0,-198.25,9971.64,0.3669,0.2178,0.0922,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-03-01,0.2,NO,0.33,0.6217,0.695,0.2762,500,165.0,7.74,0,-172.74,9798.9,0.2932,0.2204,0.0945,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-04-01,0.2,NO,0.27,0.6091,0.75,0.3253,500,135.0,6.9,1,358.1,10157.0,0.2389,0.223,0.0967,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-05-01,0.3,NO,0.64,0.9002,0.365,0.2441,500,320.0,8.07,1,171.93,10328.93,0.3201,0.2242,0.096,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-06-01,0.2,YES,0.08,0.3945,0.075,0.3093,500,40.0,2.58,0,-42.58,10286.35,0.1322,0.2245,0.0947,exchange
+day19,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-07-01,0.2,YES,0.31,0.4009,0.3,0.076,500,155.0,7.49,0,-162.49,10123.86,0.2455,0.2261,0.0947,exchange
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2024-08-01,0.4,NO,0.57,0.8529,0.4497,0.2657,500,285.0,8.58,1,206.42,10206.42,0.2378,0.2768,0.1573,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2024-09-01,0.2,YES,0.75,0.8676,0.7342,0.1044,500,375.0,6.57,1,118.43,10324.85,0.5317,0.4459,0.1675,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2024-10-01,0.2,YES,0.75,0.876,0.7329,0.1129,500,375.0,6.57,1,118.43,10443.28,0.361,0.4457,0.1618,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2024-11-01,0.4,YES,0.46,0.8944,0.4475,0.417,500,230.0,8.7,0,-238.7,10204.58,0.4042,0.6568,0.1578,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2024-12-01,0.4,YES,0.46,0.8487,0.4436,0.3713,500,230.0,8.7,1,261.3,10465.88,0.6596,0.6147,0.1543,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-01-01,0.4,NO,0.57,0.699,0.4414,0.1119,500,285.0,8.58,1,206.42,10672.3,-0.1504,0.3639,0.1617,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-02-01,0.4,NO,0.56,0.6946,0.4509,0.1173,500,280.0,8.63,1,211.37,10883.67,0.4314,0.3683,0.1575,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-03-01,0.6,YES,0.2,0.8486,0.1843,0.6374,500,100.0,5.6,1,394.4,11278.07,0.655,0.8553,0.1935,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-04-01,0.4,NO,0.58,0.8369,0.436,0.2399,500,290.0,8.53,1,201.47,11479.54,0.2313,0.2594,0.1891,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-05-01,0.2,NO,0.28,0.8527,0.735,0.5586,500,140.0,7.06,1,352.94,11832.48,-0.1421,0.0459,0.1896,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-06-01,0.4,YES,0.45,0.8726,0.4373,0.4053,500,225.0,8.67,0,-233.67,11598.81,0.3396,0.667,0.1854,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-07-01,0.4,YES,0.44,0.7165,0.4255,0.2593,500,220.0,8.63,1,271.37,11870.18,0.5263,0.5578,0.1855,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-08-01,0.4,YES,0.44,0.8866,0.4223,0.4294,500,220.0,8.63,1,271.37,12141.55,0.6157,0.6903,0.1935,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-09-01,0.4,NO,0.59,0.813,0.4248,0.2061,500,295.0,8.47,1,196.53,12338.08,0.3087,0.2782,0.1897,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-10-01,0.4,NO,0.58,0.6975,0.4306,0.1005,500,290.0,8.53,0,-298.53,12039.55,0.465,0.3522,0.1866,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-11-01,0.4,NO,0.59,0.7237,0.4267,0.1168,500,295.0,8.47,0,-303.47,11736.08,0.5103,0.3398,0.1832,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2025-12-01,0.4,NO,0.59,0.7058,0.4273,0.0989,500,295.0,8.47,1,196.53,11932.61,0.4256,0.3508,0.1812,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2026-01-01,0.4,NO,0.59,0.845,0.4293,0.2381,500,295.0,8.47,1,196.53,12129.14,0.378,0.2631,0.1808,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2026-02-01,0.6,NO,0.85,0.9107,0.1637,0.0518,500,425.0,4.47,1,70.53,12199.67,0.4802,0.4042,0.1783,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2026-03-01,0.6,NO,0.86,0.9122,0.1592,0.0438,500,430.0,4.22,0,-434.22,11765.45,0.9019,0.405,0.1766,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2026-04-01,0.6,YES,0.17,0.7143,0.157,0.5344,500,85.0,4.94,0,-89.94,11675.51,0.508,0.7497,0.1743,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2026-05-01,0.6,YES,0.19,0.8303,0.1769,0.6296,500,95.0,5.39,1,399.61,12075.12,0.7127,0.8365,0.1922,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2026-06-01,0.4,NO,0.57,0.8765,0.4463,0.2893,500,285.0,8.58,1,206.42,12281.54,0.2948,0.2215,0.1939,rule
+day19,PCE spending MoM,uninformed,main,RandomForest | AR+public | exclude,2026-07-01,0.2,NO,0.26,0.7238,0.7525,0.4504,500,130.0,6.74,1,363.26,12644.8,0.163,0.1346,0.1922,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-08-01,0.4,NO,0.57,0.8588,0.4497,0.2716,500,285.0,8.58,1,206.42,10206.42,0.2378,0.3032,0.1299,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-09-01,0.2,YES,0.75,0.9252,0.7342,0.1621,500,375.0,6.57,1,118.43,10324.85,0.5317,0.4948,0.159,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-10-01,0.2,YES,0.75,0.9122,0.7329,0.1491,500,375.0,6.57,1,118.43,10443.28,0.361,0.4709,0.1542,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-11-01,0.4,YES,0.46,0.8959,0.4475,0.4185,500,230.0,8.7,0,-238.7,10204.58,0.4042,0.647,0.1493,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-12-01,0.2,YES,0.76,0.9476,0.7477,0.1748,500,380.0,6.39,1,113.61,10318.19,0.6596,0.5039,0.1471,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-01-01,0.2,NO,0.26,0.832,0.7541,0.5585,500,130.0,6.74,1,363.26,10681.45,-0.1504,0.0968,0.1544,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-02-01,0.4,NO,0.56,0.8228,0.4509,0.2456,500,280.0,8.63,1,211.37,10892.82,0.4314,0.3029,0.1545,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-03-01,0.8,YES,0.07,0.9242,0.0548,0.8497,500,35.0,2.28,0,-37.28,10855.54,0.655,1.0907,0.1607,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-04-01,0.4,NO,0.58,0.8871,0.436,0.2901,500,290.0,8.53,1,201.47,11057.01,0.2313,0.2506,0.1592,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-05-01,0.2,NO,0.28,0.8974,0.735,0.6033,500,140.0,7.06,1,352.94,11409.95,-0.1421,0.0114,0.1822,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-06-01,0.4,YES,0.45,0.9247,0.4373,0.4574,500,225.0,8.67,0,-233.67,11176.28,0.3396,0.7156,0.178,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-07-01,0.4,YES,0.44,0.8736,0.4255,0.4163,500,220.0,8.63,1,271.37,11447.65,0.5263,0.6579,0.177,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-08-01,0.4,YES,0.44,0.8327,0.4223,0.3755,500,220.0,8.63,1,271.37,11719.02,0.6157,0.6368,0.1896,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-09-01,0.4,NO,0.59,0.7727,0.4248,0.1658,500,295.0,8.47,1,196.53,11915.55,0.3087,0.3074,0.1876,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-10-01,0.4,NO,0.58,0.7685,0.4306,0.1715,500,290.0,8.53,0,-298.53,11617.02,0.465,0.3128,0.184,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-11-01,0.4,NO,0.59,0.7747,0.4267,0.1678,500,295.0,8.47,0,-303.47,11313.55,0.5103,0.3117,0.1805,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-12-01,0.4,NO,0.59,0.7612,0.4273,0.1543,500,295.0,8.47,1,196.53,11510.08,0.4256,0.3206,0.1796,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-01-01,0.4,NO,0.59,0.7035,0.4293,0.0965,500,295.0,8.47,1,196.53,11706.61,0.378,0.3525,0.1803,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-02-01,0.4,NO,0.59,0.7229,0.4287,0.116,500,295.0,8.47,0,-303.47,11403.14,0.4802,0.3433,0.1783,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-03-01,0.4,NO,0.59,0.7268,0.4267,0.1198,500,295.0,8.47,0,-303.47,11099.67,0.9019,0.343,0.1755,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-04-01,0.4,YES,0.44,0.867,0.4278,0.4098,500,220.0,8.63,1,271.37,11371.04,0.508,0.6476,0.1744,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-05-01,0.4,YES,0.46,0.8799,0.4445,0.4025,500,230.0,8.7,1,261.3,11632.34,0.7127,0.6862,0.1974,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-06-01,0.4,NO,0.57,0.8158,0.4463,0.2286,500,285.0,8.58,1,206.42,11838.76,0.2948,0.2713,0.1959,rule
+day19,PCE spending MoM,uninformed,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-07-01,0.2,NO,0.26,0.7224,0.7525,0.449,500,130.0,6.74,1,363.26,12202.02,0.163,0.1349,0.1931,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2024-08-01,0.4,NO,0.75,0.8529,0.2608,0.0897,500,375.0,6.57,1,118.43,10118.43,0.2378,0.2768,0.1573,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2024-10-01,0.4,NO,0.46,0.5105,0.5533,0.0331,335,154.1,5.83,1,175.07,10293.5,0.361,0.4457,0.1618,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2024-11-01,0.6,YES,0.38,0.5169,0.3679,0.1204,500,190.0,8.25,0,-198.25,10095.25,0.4042,0.6568,0.1578,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-01-01,0.2,YES,0.42,0.7544,0.4095,0.3173,500,210.0,8.53,0,-218.53,9876.72,-0.1504,0.3639,0.1617,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-02-01,0.4,NO,0.48,0.6946,0.5334,0.1971,500,240.0,8.74,1,251.26,10127.98,0.4314,0.3683,0.1575,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-03-01,0.8,YES,0.19,0.5107,0.179,0.31,500,95.0,5.39,0,-100.39,10027.59,0.655,0.8553,0.1935,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-05-01,0.0,YES,0.27,0.4915,0.2586,0.2077,500,135.0,6.9,0,-141.9,9885.69,-0.1421,0.0459,0.1896,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-06-01,0.8,YES,0.13,0.1675,0.116,0.0295,500,65.0,3.96,0,-68.96,9816.73,0.3396,0.667,0.1854,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-07-01,0.6,YES,0.16,0.3121,0.1406,0.1427,500,80.0,4.71,0,-84.71,9732.02,0.5263,0.5578,0.1855,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-08-01,0.6,YES,0.3,0.5817,0.2868,0.267,500,150.0,7.35,0,-157.35,9574.67,0.6157,0.6903,0.1935,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-09-01,0.2,NO,0.21,0.4416,0.8047,0.22,500,105.0,5.81,0,-110.81,9463.86,0.3087,0.2782,0.1897,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-10-01,0.2,NO,0.16,0.2943,0.8561,0.1249,500,80.0,4.71,0,-84.71,9379.15,0.465,0.3522,0.1866,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-11-01,0.2,NO,0.16,0.3141,0.8502,0.1447,500,80.0,4.71,0,-84.71,9294.44,0.5103,0.3398,0.1832,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2025-12-01,0.4,NO,0.53,0.7058,0.4852,0.1584,500,265.0,8.72,1,226.28,9520.72,0.4256,0.3508,0.1812,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2026-01-01,0.2,NO,0.19,0.4715,0.8275,0.2707,500,95.0,5.39,0,-100.39,9420.33,0.378,0.2631,0.1808,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2026-02-01,0.2,NO,0.15,0.1971,0.864,0.0381,500,75.0,4.47,0,-79.47,9340.86,0.4802,0.4042,0.1783,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2026-03-01,0.4,NO,0.1,0.5997,0.9108,0.4934,500,50.0,3.15,0,-53.15,9287.71,0.9019,0.405,0.1766,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2026-04-01,0.6,YES,0.45,0.7143,0.4313,0.2469,500,225.0,8.67,0,-233.67,9054.04,0.508,0.7497,0.1743,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2026-05-01,0.8,YES,0.25,0.4722,0.2374,0.209,500,125.0,6.57,0,-131.57,8922.47,0.7127,0.8365,0.1922,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2026-06-01,0.2,YES,0.19,0.442,0.1717,0.2413,500,95.0,5.39,1,399.61,9322.08,0.2948,0.2215,0.1939,rule
+day19,PCE spending MoM,public,main,RandomForest | AR+public | exclude,2026-07-01,0.2,YES,0.13,0.2762,0.1196,0.1382,500,65.0,3.96,0,-68.96,9253.12,0.163,0.1346,0.1922,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-08-01,0.4,NO,0.75,0.8588,0.2608,0.0956,500,375.0,6.57,1,118.43,10118.43,0.2378,0.3032,0.1299,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-09-01,0.4,YES,0.52,0.6085,0.5086,0.0711,500,260.0,8.74,1,231.26,10349.69,0.5317,0.4948,0.159,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-11-01,0.6,YES,0.38,0.4921,0.3679,0.0956,500,190.0,8.25,0,-198.25,10151.44,0.4042,0.647,0.1493,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2024-12-01,0.6,NO,0.65,0.8317,0.3628,0.1658,500,325.0,7.97,0,-332.97,9818.47,0.6596,0.5039,0.1471,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-01-01,0.2,NO,0.61,0.832,0.4095,0.2054,500,305.0,8.33,1,186.67,10005.14,-0.1504,0.0968,0.1544,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-02-01,0.4,NO,0.48,0.8228,0.5334,0.3254,500,240.0,8.74,1,251.26,10256.4,0.4314,0.3029,0.1545,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-03-01,0.8,YES,0.19,0.9242,0.179,0.7235,500,95.0,5.39,0,-100.39,10156.01,0.655,1.0907,0.1607,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-05-01,0.0,YES,0.27,0.4171,0.2586,0.1333,500,135.0,6.9,0,-141.9,10014.11,-0.1421,0.0114,0.1822,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-06-01,0.6,YES,0.51,0.642,0.4964,0.1145,500,255.0,8.75,0,-263.75,9750.36,0.3396,0.7156,0.178,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-07-01,0.6,YES,0.16,0.5176,0.1406,0.3482,500,80.0,4.71,0,-84.71,9665.65,0.5263,0.6579,0.177,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-08-01,0.6,YES,0.3,0.4726,0.2868,0.1579,500,150.0,7.35,0,-157.35,9508.3,0.6157,0.6368,0.1896,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-09-01,0.2,NO,0.21,0.3811,0.8047,0.1595,500,105.0,5.81,0,-110.81,9397.49,0.3087,0.3074,0.1876,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-10-01,0.2,NO,0.16,0.3678,0.8561,0.1984,500,80.0,4.71,0,-84.71,9312.78,0.465,0.3128,0.184,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-11-01,0.2,NO,0.16,0.3676,0.8502,0.1982,500,80.0,4.71,0,-84.71,9228.07,0.5103,0.3117,0.1805,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2025-12-01,0.4,NO,0.53,0.7612,0.4852,0.2138,500,265.0,8.72,1,226.28,9454.35,0.4256,0.3206,0.1796,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-01-01,0.2,NO,0.19,0.2871,0.8275,0.0863,500,95.0,5.39,0,-100.39,9353.96,0.378,0.3525,0.1803,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-02-01,0.2,NO,0.15,0.3024,0.864,0.1435,500,75.0,4.47,0,-79.47,9274.49,0.4802,0.3433,0.1783,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-03-01,0.4,NO,0.1,0.7268,0.9108,0.6205,500,50.0,3.15,0,-53.15,9221.34,0.9019,0.343,0.1755,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-04-01,0.8,YES,0.09,0.1273,0.0708,0.0315,500,45.0,2.87,0,-47.87,9173.47,0.508,0.6476,0.1744,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-05-01,0.6,NO,0.3,0.4279,0.7167,0.1132,500,150.0,7.35,0,-157.35,9016.12,0.7127,0.6862,0.1974,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-06-01,0.2,YES,0.19,0.543,0.1717,0.3423,500,95.0,5.39,1,399.61,9415.73,0.2948,0.2713,0.1959,rule
+day19,PCE spending MoM,public,FSBI,GradientBoosting | AR+public+FSBI | dummy,2026-07-01,0.2,YES,0.13,0.2776,0.1196,0.1397,500,65.0,3.96,0,-68.96,9346.77,0.163,0.1349,0.1931,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2024-08-01,0.4,YES,0.28,0.4497,0.2608,0.1555,500,140.0,7.06,0,-147.06,9852.94,0.2378,0.4151,0.2698,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2024-09-01,0.2,NO,0.15,0.2658,0.8696,0.1069,500,75.0,4.47,0,-79.47,9773.47,0.5317,0.4182,0.2611,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2024-10-01,0.2,NO,0.12,0.2671,0.896,0.1397,500,60.0,3.7,0,-63.7,9709.77,0.361,0.4135,0.2561,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2024-11-01,0.4,NO,0.21,0.5525,0.8023,0.3309,500,105.0,5.81,1,389.19,10098.96,0.4042,0.4165,0.2491,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2024-12-01,0.4,NO,0.21,0.5564,0.8047,0.3348,500,105.0,5.81,0,-110.81,9988.15,0.6596,0.4151,0.2416,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-01-01,0.4,YES,0.1,0.4414,0.0817,0.3351,500,50.0,3.15,0,-53.15,9935.0,-0.1504,0.4149,0.2344,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-02-01,0.2,NO,0.11,0.2388,0.9014,0.122,500,55.0,3.43,0,-58.43,9876.57,0.4314,0.4206,0.2349,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-03-01,0.4,NO,0.11,0.5632,0.9003,0.4463,500,55.0,3.43,0,-58.43,9818.14,0.655,0.4076,0.2629,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-04-01,0.4,YES,0.15,0.436,0.1383,0.277,500,75.0,4.47,0,-79.47,9738.67,0.2313,0.4081,0.2562,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-05-01,0.0,YES,0.27,0.9146,0.2586,0.6308,500,135.0,6.9,0,-141.9,9596.77,-0.1421,0.4135,0.2558,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-06-01,0.4,NO,0.13,0.5627,0.8806,0.4248,500,65.0,3.96,1,431.04,10027.81,0.3396,0.4096,0.2528,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-07-01,0.2,NO,0.11,0.2964,0.9092,0.1796,500,55.0,3.43,0,-58.43,9969.38,0.5263,0.3981,0.273,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-08-01,0.4,NO,0.29,0.5777,0.7251,0.2733,500,145.0,7.21,0,-152.21,9817.17,0.6157,0.3969,0.2676,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-09-01,0.6,YES,0.09,0.1756,0.0701,0.0799,500,45.0,2.87,0,-47.87,9769.3,0.3087,0.3995,0.2635,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-10-01,0.2,NO,0.16,0.2812,0.8561,0.1118,500,80.0,4.71,0,-84.71,9684.59,0.465,0.4038,0.2619,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-11-01,0.2,NO,0.16,0.2802,0.8502,0.1108,500,80.0,4.71,0,-84.71,9599.88,0.5103,0.4019,0.2576,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2025-12-01,0.2,NO,0.13,0.2752,0.8836,0.1373,500,65.0,3.96,0,-68.96,9530.92,0.4256,0.4031,0.2532,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2026-01-01,0.6,YES,0.08,0.1675,0.062,0.0823,500,40.0,2.58,0,-42.58,9488.34,0.378,0.4051,0.2496,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2026-02-01,0.2,NO,0.15,0.2657,0.864,0.1068,500,75.0,4.47,0,-79.47,9408.87,0.4802,0.4055,0.2455,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2026-03-01,0.4,NO,0.1,0.5733,0.9108,0.467,500,50.0,3.15,0,-53.15,9355.72,0.9019,0.405,0.2415,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2026-04-01,0.4,NO,0.14,0.5722,0.8724,0.4238,500,70.0,4.22,0,-74.22,9281.5,0.508,0.4063,0.2381,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2026-05-01,0.6,NO,0.3,0.8231,0.7167,0.5084,500,150.0,7.35,0,-157.35,9124.15,0.7127,0.4149,0.2499,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2026-06-01,0.2,YES,0.19,0.7476,0.1717,0.5468,500,95.0,5.39,1,399.61,9523.76,0.2948,0.4164,0.2468,rule
+day19,PCE spending MoM,public,mean,mean | - | exclude,2026-07-01,0.2,YES,0.13,0.7525,0.1196,0.6146,500,65.0,3.96,0,-68.96,9454.8,0.163,0.4214,0.2484,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2024-08-01,0.2,NO,0.66,0.8643,0.3546,0.1886,500,330.0,7.86,1,162.14,10162.14,0.0906,0.1611,0.0767,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2024-09-01,0.2,NO,0.67,0.8526,0.3468,0.1672,500,335.0,7.74,1,157.26,10319.4,0.1754,0.1692,0.0737,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2024-10-01,0.1,YES,0.61,0.7765,0.5955,0.1499,500,305.0,8.33,1,186.67,10506.07,0.238,0.2076,0.0735,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2024-11-01,0.1,YES,0.61,0.9028,0.5982,0.2761,500,305.0,8.33,0,-313.33,10192.74,0.128,0.2468,0.071,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2024-12-01,0.2,YES,0.34,0.7692,0.3297,0.4135,500,170.0,7.86,1,322.14,10514.88,0.2557,0.3023,0.0692,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-01-01,0.2,YES,0.34,0.9094,0.3219,0.5537,500,170.0,7.86,1,322.14,10837.02,0.3254,0.3521,0.073,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-02-01,0.2,NO,0.69,0.8313,0.3224,0.1263,500,345.0,7.49,0,-352.49,10484.53,0.3283,0.1791,0.0718,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-03-01,0.1,NO,0.4,0.9597,0.6187,0.5429,500,200.0,8.4,1,291.6,10776.13,-0.0445,0.0201,0.0702,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-04-01,0.2,NO,0.68,0.8289,0.3395,0.1337,500,340.0,7.62,1,152.38,10928.51,0.1002,0.1758,0.0761,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-05-01,0.1,NO,0.41,0.718,0.6074,0.2911,500,205.0,8.47,1,286.53,11215.04,0.1358,0.1056,0.0756,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-06-01,0.1,YES,0.62,0.8422,0.6037,0.2057,500,310.0,8.25,1,181.75,11396.79,0.2805,0.2277,0.0756,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-07-01,0.2,NO,0.69,0.8523,0.3203,0.1473,500,345.0,7.49,1,147.51,11544.3,0.1976,0.1705,0.0742,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-08-01,0.2,YES,0.34,0.7066,0.3234,0.3509,500,170.0,7.86,1,322.14,11866.44,0.2647,0.2905,0.0734,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-09-01,0.1,YES,0.63,0.8785,0.6121,0.2322,500,315.0,8.16,1,176.84,12043.28,0.2687,0.2364,0.0722,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-10-01,0.1,YES,0.63,0.8999,0.6179,0.2535,500,315.0,8.16,1,176.84,12220.12,0.1591,0.2433,0.0709,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-11-01,0.1,YES,0.64,0.89,0.6238,0.2339,500,320.0,8.07,1,171.93,12392.05,0.2073,0.2379,0.0699,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-12-01,0.1,YES,0.64,0.9209,0.6241,0.2648,500,320.0,8.07,1,171.93,12563.98,0.3558,0.2523,0.0705,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-01-01,0.2,NO,0.7,0.9093,0.3179,0.1946,500,350.0,7.35,0,-357.35,12206.63,0.2752,0.1548,0.0695,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-02-01,0.1,YES,0.65,0.829,0.6346,0.163,500,325.0,7.97,1,167.03,12373.66,0.3753,0.2185,0.0709,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-03-01,0.3,YES,0.13,0.9992,0.1116,0.8613,500,65.0,3.96,1,431.04,12804.7,0.6642,0.6024,0.073,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-04-01,0.3,YES,0.14,0.9251,0.12,0.7766,500,70.0,4.22,1,425.78,13230.48,0.3996,0.4637,0.077,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-05-01,0.2,YES,0.4,0.9238,0.3856,0.507,500,200.0,8.4,1,291.6,13522.08,0.4498,0.3623,0.0766,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-06-01,0.0,NO,0.16,0.9994,0.851,0.83,500,80.0,4.71,1,415.29,13937.37,-0.1087,-0.2207,0.0762,rule
+day19,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-07-01,0.1,NO,0.36,0.8013,0.6585,0.4252,500,180.0,8.07,0,-188.07,13749.3,0.1559,0.0844,0.0766,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2024-08-01,0.2,NO,0.66,0.8833,0.3546,0.2076,500,330.0,7.86,1,162.14,10162.14,0.0906,0.1536,0.0764,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2024-09-01,0.2,NO,0.67,0.8708,0.3468,0.1853,500,335.0,7.74,1,157.26,10319.4,0.1754,0.1629,0.0734,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2024-10-01,0.0,YES,0.83,0.9703,0.8135,0.1304,500,415.0,4.94,1,80.06,10399.46,0.238,0.2003,0.0727,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2024-11-01,0.1,YES,0.61,0.8893,0.5982,0.2627,500,305.0,8.33,0,-313.33,10086.13,0.128,0.24,0.0703,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2024-12-01,0.2,YES,0.34,0.7581,0.3297,0.4023,500,170.0,7.86,1,322.14,10408.27,0.2557,0.2994,0.0688,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-01-01,0.2,YES,0.34,0.8844,0.3219,0.5287,500,170.0,7.86,1,322.14,10730.41,0.3254,0.3397,0.072,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-02-01,0.2,NO,0.69,0.8861,0.3224,0.1811,500,345.0,7.49,0,-352.49,10377.92,0.3283,0.1615,0.0708,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-03-01,0.1,NO,0.4,0.9549,0.6187,0.5381,500,200.0,8.4,1,291.6,10669.52,-0.0445,0.0266,0.069,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-04-01,0.2,NO,0.68,0.8324,0.3395,0.1372,500,340.0,7.62,1,152.38,10821.9,0.1002,0.174,0.0769,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-05-01,0.1,NO,0.41,0.7369,0.6074,0.3099,500,205.0,8.47,1,286.53,11108.43,0.1358,0.1006,0.0766,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-06-01,0.1,YES,0.62,0.8386,0.6037,0.2022,500,310.0,8.25,1,181.75,11290.18,0.2805,0.2275,0.0765,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-07-01,0.2,NO,0.69,0.8704,0.3203,0.1655,500,345.0,7.49,1,147.51,11437.69,0.1976,0.1629,0.0752,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-08-01,0.1,YES,0.62,0.9538,0.6093,0.3173,500,310.0,8.25,1,181.75,11619.44,0.2647,0.2806,0.0744,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-09-01,0.1,YES,0.63,0.8659,0.6121,0.2196,500,315.0,8.16,1,176.84,11796.28,0.2687,0.233,0.0732,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-10-01,0.1,YES,0.63,0.8795,0.6179,0.2332,500,315.0,8.16,1,176.84,11973.12,0.1591,0.2363,0.0718,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-11-01,0.1,YES,0.64,0.8613,0.6238,0.2052,500,320.0,8.07,1,171.93,12145.05,0.2073,0.2286,0.0708,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-12-01,0.1,YES,0.64,0.9073,0.6241,0.2511,500,320.0,8.07,1,171.93,12316.98,0.3558,0.2466,0.0711,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-01-01,0.2,NO,0.7,0.9276,0.3179,0.2129,500,350.0,7.35,0,-357.35,11959.63,0.2752,0.1451,0.0699,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-02-01,0.1,YES,0.65,0.8142,0.6346,0.1483,500,325.0,7.97,1,167.03,12126.66,0.3753,0.215,0.0716,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-03-01,0.3,YES,0.13,0.9991,0.1116,0.8612,500,65.0,3.96,1,431.04,12557.7,0.6642,0.6041,0.0742,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-04-01,0.3,YES,0.14,0.9133,0.12,0.7649,500,70.0,4.22,1,425.78,12983.48,0.3996,0.4592,0.0783,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-05-01,0.2,YES,0.4,0.9153,0.3856,0.4985,500,200.0,8.4,1,291.6,13275.08,0.4498,0.3594,0.0779,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-06-01,0.0,NO,0.16,0.9991,0.851,0.8297,500,80.0,4.71,1,415.29,13690.37,-0.1087,-0.2126,0.0774,rule
+day19,PCEPI MoM,uninformed,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-07-01,0.1,NO,0.36,0.7696,0.6585,0.3935,500,180.0,8.07,0,-188.07,13502.3,0.1559,0.092,0.0778,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2024-08-01,0.2,NO,0.83,0.8643,0.1893,0.0244,453,375.99,4.48,1,72.53,10072.53,0.0906,0.1611,0.0767,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2024-12-01,0.2,YES,0.69,0.7692,0.6716,0.0642,500,345.0,7.49,1,147.51,10220.04,0.2557,0.3023,0.0692,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2025-01-01,0.3,YES,0.42,0.5115,0.4091,0.0745,500,210.0,8.53,0,-218.53,10001.51,0.3254,0.3521,0.073,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2025-03-01,0.0,NO,0.61,0.6626,0.4023,0.036,384,234.24,6.4,1,143.36,10144.87,-0.0445,0.0201,0.0702,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2025-04-01,0.2,NO,0.78,0.8289,0.2301,0.0369,500,390.0,6.01,1,103.99,10248.86,0.1002,0.1758,0.0761,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2025-08-01,0.2,YES,0.66,0.7066,0.6424,0.0309,361,238.26,5.68,1,117.06,10365.92,0.2647,0.2905,0.0734,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2025-09-01,0.2,YES,0.2,0.426,0.189,0.2148,500,100.0,5.6,1,394.4,10760.32,0.2687,0.2364,0.0722,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2025-10-01,0.2,YES,0.22,0.4629,0.2023,0.2309,500,110.0,6.01,0,-116.01,10644.31,0.1591,0.2433,0.0709,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2025-11-01,0.2,YES,0.22,0.4317,0.2095,0.1997,500,110.0,6.01,0,-116.01,10528.3,0.2073,0.2379,0.0699,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2025-12-01,0.2,YES,0.44,0.5127,0.4246,0.0555,500,220.0,8.63,1,271.37,10799.67,0.3558,0.2523,0.0705,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2026-03-01,0.5,YES,0.48,0.7609,0.4624,0.2635,500,240.0,8.74,1,251.26,11050.93,0.6642,0.6024,0.073,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2026-04-01,0.4,YES,0.41,0.57,0.3917,0.1431,500,205.0,8.47,0,-213.47,10837.46,0.3996,0.4637,0.077,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2026-05-01,0.3,YES,0.48,0.5632,0.4671,0.0657,500,240.0,8.74,1,251.26,11088.72,0.4498,0.3623,0.0766,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2026-06-01,-0.2,NO,0.58,0.8198,0.4355,0.2228,500,290.0,8.53,0,-298.53,10790.19,-0.1087,-0.2207,0.0762,rule
+day19,PCEPI MoM,public,main,SARIMAX | AR+public | dummy,2026-07-01,0.1,NO,0.68,0.8013,0.3372,0.1061,500,340.0,7.62,0,-347.62,10442.57,0.1559,0.0844,0.0766,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2024-08-01,0.1,NO,0.42,0.4815,0.6,0.0444,451,189.42,7.7,1,253.88,10253.88,0.0906,0.1536,0.0764,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2024-09-01,0.2,NO,0.84,0.8708,0.1754,0.0214,428,359.52,4.03,1,64.45,10318.33,0.1754,0.1629,0.0734,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2024-12-01,0.2,YES,0.69,0.7581,0.6716,0.0531,500,345.0,7.49,1,147.51,10465.84,0.2557,0.2994,0.0688,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-01-01,0.2,YES,0.85,0.8844,0.8387,0.0255,500,425.0,4.47,1,70.53,10536.37,0.3254,0.3397,0.072,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-02-01,0.1,NO,0.36,0.4366,0.657,0.0605,500,180.0,8.07,0,-188.07,10348.3,0.3283,0.1615,0.0708,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-04-01,0.2,NO,0.78,0.8324,0.2301,0.0404,500,390.0,6.01,1,103.99,10452.29,0.1002,0.174,0.0769,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-07-01,0.1,NO,0.39,0.4324,0.6239,0.0257,278,108.42,4.63,0,-113.05,10339.24,0.1976,0.1629,0.0752,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-09-01,0.2,YES,0.2,0.409,0.189,0.1978,500,100.0,5.6,1,394.4,10733.64,0.2687,0.233,0.0732,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-10-01,0.2,YES,0.22,0.4251,0.2023,0.193,500,110.0,6.01,0,-116.01,10617.63,0.1591,0.2363,0.0718,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-11-01,0.2,YES,0.22,0.3823,0.2095,0.1503,500,110.0,6.01,0,-116.01,10501.62,0.2073,0.2286,0.0708,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2025-12-01,0.2,YES,0.44,0.4809,0.4246,0.0236,249,109.56,4.3,1,135.14,10636.76,0.3558,0.2466,0.0711,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-01-01,0.1,NO,0.44,0.5276,0.5702,0.0704,500,220.0,8.63,0,-228.63,10408.13,0.2752,0.1451,0.0699,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-03-01,0.5,YES,0.48,0.7641,0.4624,0.2666,500,240.0,8.74,1,251.26,10659.39,0.6642,0.6041,0.0742,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-04-01,0.4,YES,0.41,0.5463,0.3917,0.1193,500,205.0,8.47,0,-213.47,10445.92,0.3996,0.4592,0.0783,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-05-01,0.3,YES,0.48,0.5479,0.4671,0.0504,500,240.0,8.74,1,251.26,10697.18,0.4498,0.3594,0.0779,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-06-01,-0.2,NO,0.58,0.788,0.4355,0.1909,500,290.0,8.53,0,-298.53,10398.65,-0.1087,-0.2126,0.0774,rule
+day19,PCEPI MoM,public,FSBI,SARIMAX | AR+public+FSBI | dummy,2026-07-01,0.1,NO,0.68,0.7696,0.3372,0.0744,500,340.0,7.62,0,-347.62,10051.03,0.1559,0.092,0.0778,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2024-08-01,0.2,YES,0.2,0.3546,0.1893,0.1434,500,100.0,5.6,0,-105.6,9894.4,0.0906,0.1899,0.1568,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2024-09-01,0.2,YES,0.19,0.3468,0.1754,0.146,500,95.0,5.39,0,-100.39,9794.01,0.1754,0.189,0.1511,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2024-10-01,0.1,NO,0.28,0.4045,0.7355,0.1104,500,140.0,7.06,0,-147.06,9646.95,0.238,0.1865,0.148,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2024-11-01,0.1,NO,0.14,0.4018,0.8725,0.2534,500,70.0,4.22,1,425.78,10072.73,0.128,0.1862,0.143,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2024-12-01,0.2,NO,0.34,0.6703,0.6716,0.3146,500,170.0,7.86,0,-177.86,9894.87,0.2557,0.1875,0.1391,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-01-01,0.2,NO,0.18,0.6781,0.8387,0.4878,500,90.0,5.17,0,-95.17,9799.7,0.3254,0.1861,0.1356,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-02-01,0.2,YES,0.21,0.3224,0.197,0.1008,500,105.0,5.81,1,389.19,10188.89,0.3283,0.1877,0.1328,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-03-01,0.1,YES,0.08,0.6187,0.0667,0.5335,500,40.0,2.58,0,-42.58,10146.31,-0.0445,0.1908,0.1331,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-04-01,0.2,YES,0.25,0.3395,0.2301,0.0764,500,125.0,6.57,0,-131.57,10014.74,0.1002,0.1939,0.1335,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-05-01,0.1,YES,0.31,0.6074,0.2928,0.2824,500,155.0,7.49,0,-162.49,9852.25,0.1358,0.1887,0.1401,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-06-01,0.1,NO,0.21,0.3963,0.8049,0.1747,500,105.0,5.81,0,-110.81,9741.44,0.2805,0.1868,0.1383,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-07-01,0.2,YES,0.19,0.3203,0.1787,0.1195,500,95.0,5.39,0,-100.39,9641.05,0.1976,0.1858,0.1357,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-08-01,0.1,NO,0.07,0.3907,0.9428,0.3161,500,35.0,2.28,0,-37.28,9603.77,0.2647,0.1877,0.1342,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-09-01,0.2,YES,0.2,0.3205,0.189,0.1093,500,100.0,5.6,1,394.4,9998.17,0.2687,0.1879,0.1315,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-10-01,0.2,YES,0.22,0.3223,0.2023,0.0903,500,110.0,6.01,0,-116.01,9882.16,0.1591,0.1894,0.1299,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-11-01,0.2,YES,0.22,0.3246,0.2095,0.0926,500,110.0,6.01,0,-116.01,9766.15,0.2073,0.1909,0.1284,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2025-12-01,0.1,NO,0.15,0.3759,0.8681,0.217,500,75.0,4.47,0,-79.47,9686.68,0.3558,0.1903,0.1262,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2026-01-01,0.2,YES,0.14,0.3179,0.1247,0.1695,500,70.0,4.22,1,425.78,10112.46,0.2752,0.1906,0.124,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2026-02-01,0.1,NO,0.21,0.3654,0.8071,0.1438,500,105.0,5.81,0,-110.81,10001.65,0.3753,0.1936,0.1256,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2026-03-01,0.4,NO,0.13,0.9753,0.8801,0.8373,500,65.0,3.96,0,-68.96,9932.69,0.6642,0.1951,0.1245,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2026-04-01,0.3,NO,0.19,0.88,0.827,0.6792,500,95.0,5.39,0,-100.39,9832.3,0.3996,0.1982,0.1267,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2026-05-01,0.2,NO,0.15,0.6144,0.8662,0.4554,500,75.0,4.47,0,-79.47,9752.83,0.4498,0.2063,0.1491,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2026-06-01,-0.1,YES,0.1,0.9526,0.0868,0.8463,500,50.0,3.15,0,-53.15,9699.68,-0.1087,0.2096,0.1509,rule
+day19,PCEPI MoM,public,mean,mean | - | exclude,2026-07-01,0.2,YES,0.07,0.4074,0.0552,0.3328,500,35.0,2.28,0,-37.28,9662.4,0.1559,0.2136,0.1543,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-08-01,0.1,NO,0.26,0.7942,0.759,0.5207,500,130.0,6.74,1,363.26,10363.26,0.1304,0.0806,0.0813,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-09-01,0.1,NO,0.26,0.6995,0.7599,0.4261,500,130.0,6.74,0,-136.74,10226.52,0.2538,0.1077,0.0787,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-10-01,0.1,YES,0.77,0.8833,0.7541,0.1009,500,385.0,6.2,1,108.8,10335.32,0.2727,0.2462,0.077,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-11-01,0.1,NO,0.25,0.5969,0.7639,0.3338,500,125.0,6.57,1,368.43,10703.75,0.1149,0.1291,0.0834,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2024-12-01,0.2,YES,0.39,0.4954,0.3786,0.0888,500,195.0,8.33,0,-203.33,10500.42,0.156,0.2491,0.081,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-01-01,0.2,NO,0.65,0.785,0.3694,0.1191,500,325.0,7.97,0,-332.97,10167.45,0.2847,0.1863,0.0787,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-02-01,0.3,YES,0.1,0.6656,0.0826,0.5593,500,50.0,3.15,1,446.85,10614.3,0.3651,0.3846,0.0795,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-03-01,0.1,NO,0.24,0.5851,0.7704,0.3323,500,120.0,6.39,1,373.61,10987.91,0.028,0.1324,0.0806,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-04-01,0.2,NO,0.63,0.8657,0.3839,0.2194,500,315.0,8.16,1,176.84,11164.75,0.1159,0.1603,0.0787,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-05-01,0.2,YES,0.39,0.555,0.3756,0.1484,500,195.0,8.33,0,-203.33,10961.42,0.1788,0.2612,0.0801,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-06-01,0.2,NO,0.65,0.8187,0.3679,0.1528,500,325.0,7.97,0,-332.97,10628.45,0.2563,0.1766,0.0789,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-07-01,0.2,NO,0.65,0.8528,0.3625,0.1868,500,325.0,7.97,0,-332.97,10295.48,0.2732,0.1651,0.079,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-08-01,0.2,YES,0.38,0.5794,0.3634,0.1829,500,190.0,8.25,0,-198.25,10097.23,0.227,0.266,0.079,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-09-01,0.2,YES,0.38,0.6356,0.366,0.2391,500,190.0,8.25,0,-198.25,9898.98,0.1981,0.2782,0.0804,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-10-01,0.2,NO,0.65,0.8732,0.3643,0.2073,500,325.0,7.97,1,167.03,10066.01,0.2079,0.1574,0.0792,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-11-01,0.2,NO,0.65,0.8549,0.3604,0.189,500,325.0,7.97,1,167.03,10233.04,0.1604,0.1644,0.0793,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2025-12-01,0.2,NO,0.66,0.8629,0.3573,0.1872,500,330.0,7.86,0,-337.86,9895.18,0.3554,0.1625,0.0784,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-01-01,0.1,NO,0.25,0.5069,0.7626,0.2437,500,125.0,6.57,0,-131.57,9763.61,0.3635,0.1487,0.077,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-02-01,0.2,NO,0.65,0.8408,0.3648,0.1749,500,325.0,7.97,0,-332.97,9430.64,0.3669,0.1652,0.0835,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-03-01,0.1,NO,0.25,0.5359,0.769,0.2728,500,125.0,6.57,0,-131.57,9299.07,0.2932,0.1417,0.0908,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-04-01,0.2,YES,0.41,0.5625,0.3909,0.1355,500,205.0,8.47,0,-213.47,9085.6,0.2389,0.2653,0.0962,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-05-01,0.2,YES,0.41,0.8622,0.395,0.4353,500,205.0,8.47,1,286.53,9372.13,0.3201,0.3591,0.0983,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-06-01,0.1,NO,0.23,0.2696,0.7814,0.0272,347,79.81,4.31,1,262.88,9635.01,0.1322,0.2102,0.097,rule
+day5,Core PCEPI MoM,uninformed,main,GradientBoosting | AR+public | dummy,2026-07-01,0.1,NO,0.23,0.9918,0.7863,0.7494,500,115.0,6.2,0,-121.2,9513.81,0.2455,-0.0919,0.0958,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2024-08-01,0.2,NO,0.62,0.8259,0.395,0.1894,500,310.0,8.25,1,181.75,10181.75,0.1304,0.1626,0.0892,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2024-09-01,0.2,NO,0.63,0.8158,0.3861,0.1695,500,315.0,8.16,0,-323.16,9858.59,0.2538,0.1699,0.0857,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2024-10-01,0.2,YES,0.39,0.6313,0.3766,0.2247,500,195.0,8.33,1,296.67,10155.26,0.2727,0.2785,0.0831,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2024-11-01,0.2,NO,0.64,0.7651,0.3762,0.109,500,320.0,8.07,1,171.93,10327.19,0.1149,0.1882,0.0831,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2024-12-01,0.2,YES,0.39,0.668,0.3786,0.2613,500,195.0,8.33,0,-203.33,10123.86,0.156,0.2857,0.0805,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-01-01,0.2,NO,0.65,0.813,0.3694,0.147,500,325.0,7.97,0,-332.97,9790.89,0.2847,0.1768,0.0801,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-02-01,0.2,YES,0.38,0.6587,0.3616,0.2622,500,190.0,8.25,1,301.75,10092.64,0.3651,0.2848,0.0836,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-03-01,0.1,NO,0.24,0.4834,0.7704,0.2306,500,120.0,6.39,1,373.61,10466.25,0.028,0.1536,0.0851,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-04-01,0.2,NO,0.63,0.7647,0.3839,0.1184,500,315.0,8.16,1,176.84,10643.09,0.1159,0.1875,0.0848,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-05-01,0.2,NO,0.64,0.746,0.3756,0.0898,500,320.0,8.07,1,171.93,10815.02,0.1788,0.1912,0.0872,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-06-01,0.2,NO,0.65,0.8136,0.3679,0.1477,500,325.0,7.97,0,-332.97,10482.05,0.2563,0.1712,0.0866,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-07-01,0.2,NO,0.65,0.869,0.3625,0.2031,500,325.0,7.97,0,-332.97,10149.08,0.2732,0.1525,0.0847,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-08-01,0.2,YES,0.38,0.6674,0.3634,0.2709,500,190.0,8.25,0,-198.25,9950.83,0.227,0.2871,0.0847,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-09-01,0.2,YES,0.38,0.6541,0.366,0.2576,500,190.0,8.25,0,-198.25,9752.58,0.1981,0.2847,0.0865,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-10-01,0.2,NO,0.65,0.7799,0.3643,0.1139,500,325.0,7.97,1,167.03,9919.61,0.2079,0.1829,0.0856,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-11-01,0.2,NO,0.65,0.8062,0.3604,0.1403,500,325.0,7.97,1,167.03,10086.64,0.1604,0.1748,0.0856,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2025-12-01,0.2,NO,0.66,0.8064,0.3573,0.1307,500,330.0,7.86,0,-337.86,9748.78,0.3554,0.176,0.0842,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2026-01-01,0.2,NO,0.66,0.7686,0.3515,0.0929,500,330.0,7.86,0,-337.86,9410.92,0.3635,0.1884,0.0828,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2026-02-01,0.2,NO,0.65,0.7214,0.3648,0.0555,500,325.0,7.97,0,-332.97,9077.95,0.3669,0.1979,0.0877,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2026-03-01,0.2,NO,0.64,0.7713,0.3783,0.1152,500,320.0,8.07,0,-328.07,8749.88,0.2932,0.1808,0.0919,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2026-05-01,0.2,YES,0.41,0.6497,0.395,0.2227,500,205.0,8.47,1,286.53,9036.41,0.3201,0.2872,0.0958,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2026-06-01,0.1,NO,0.23,0.4086,0.7814,0.1662,500,115.0,6.2,1,378.8,9415.21,0.1322,0.172,0.0945,rule
+day5,Core PCEPI MoM,uninformed,FSBI,RandomForest | AR+public+FSBI | exclude,2026-07-01,0.2,NO,0.61,0.7015,0.4009,0.0749,500,305.0,8.33,1,186.67,9601.88,0.2455,0.2002,0.0933,rule
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2024-11-01,0.2,NO,0.48,0.9154,0.55,0.4179,500,240.0,8.74,0,-248.74,9751.26,0.1149,0.1291,0.0834,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-01-01,0.2,NO,0.64,0.785,0.405,0.1289,500,320.0,8.07,0,-328.07,9423.19,0.2847,0.1863,0.0787,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-02-01,0.3,YES,0.14,0.6656,0.095,0.5172,500,70.0,4.22,1,425.78,9848.97,0.3651,0.3846,0.0795,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-03-01,0.2,NO,0.57,0.919,0.455,0.3318,500,285.0,8.58,1,206.42,10055.39,0.028,0.1324,0.0806,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-06-01,0.2,NO,0.48,0.8187,0.55,0.3212,500,240.0,8.74,0,-248.74,9806.65,0.2563,0.1766,0.0789,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-07-01,0.2,NO,0.37,0.8528,0.675,0.4664,500,185.0,8.16,0,-193.16,9613.49,0.2732,0.1651,0.079,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-08-01,0.2,NO,0.24,0.4206,0.8,0.1678,500,120.0,6.39,1,373.61,9987.1,0.227,0.266,0.079,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-09-01,0.2,YES,0.54,0.6356,0.495,0.0783,500,270.0,8.7,0,-278.7,9708.4,0.1981,0.2782,0.0804,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-10-01,0.2,NO,0.51,0.8732,0.54,0.3457,500,255.0,8.75,1,236.25,9944.65,0.2079,0.1574,0.0792,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-11-01,0.2,NO,0.48,0.8549,0.745,0.3574,500,240.0,8.74,1,251.26,10195.91,0.1604,0.1644,0.0793,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2025-12-01,0.2,NO,0.58,0.8629,0.465,0.2658,500,290.0,8.53,0,-298.53,9897.38,0.3554,0.1625,0.0784,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-01-01,0.2,NO,0.47,0.9005,0.575,0.413,500,235.0,8.72,0,-243.72,9653.66,0.3635,0.1487,0.077,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-02-01,0.2,NO,0.39,0.8408,0.645,0.4342,500,195.0,8.33,0,-203.33,9450.33,0.3669,0.1652,0.0835,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-03-01,0.2,NO,0.49,0.8788,0.53,0.3713,500,245.0,8.75,0,-253.75,9196.58,0.2932,0.1417,0.0908,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-04-01,0.2,NO,0.2,0.4375,0.825,0.2263,500,100.0,5.6,1,394.4,9590.98,0.2389,0.2653,0.0962,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-05-01,0.3,YES,0.16,0.5365,0.125,0.3671,500,80.0,4.71,0,-84.71,9506.27,0.3201,0.3591,0.0983,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-06-01,0.2,NO,0.42,0.658,0.665,0.2209,500,210.0,8.53,1,281.47,9787.74,0.1322,0.2102,0.097,exchange
+day5,Core PCEPI MoM,kalshi,main,GradientBoosting | AR+public | dummy,2026-07-01,0.0,NO,0.1,0.926,0.945,0.8197,500,50.0,3.15,0,-53.15,9734.59,0.2455,-0.0919,0.0958,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2024-11-01,0.2,NO,0.48,0.7651,0.55,0.2677,500,240.0,8.74,0,-248.74,9751.26,0.1149,0.1882,0.0831,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-01-01,0.2,NO,0.64,0.813,0.405,0.1568,500,320.0,8.07,0,-328.07,9423.19,0.2847,0.1768,0.0801,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-02-01,0.3,YES,0.14,0.2231,0.095,0.0747,500,70.0,4.22,1,425.78,9848.97,0.3651,0.2848,0.0836,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-03-01,0.2,NO,0.57,0.864,0.455,0.2768,500,285.0,8.58,1,206.42,10055.39,0.028,0.1536,0.0851,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-06-01,0.2,NO,0.48,0.8136,0.55,0.3161,500,240.0,8.74,0,-248.74,9806.65,0.2563,0.1712,0.0866,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-07-01,0.2,NO,0.37,0.869,0.675,0.4827,500,185.0,8.16,0,-193.16,9613.49,0.2732,0.1525,0.0847,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-08-01,0.2,NO,0.24,0.3326,0.8,0.0798,500,120.0,6.39,1,373.61,9987.1,0.227,0.2871,0.0847,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-09-01,0.2,YES,0.54,0.6541,0.495,0.0967,500,270.0,8.7,0,-278.7,9708.4,0.1981,0.2847,0.0865,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-10-01,0.2,NO,0.51,0.7799,0.54,0.2524,500,255.0,8.75,1,236.25,9944.65,0.2079,0.1829,0.0856,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-11-01,0.2,NO,0.48,0.8062,0.745,0.3087,500,240.0,8.74,1,251.26,10195.91,0.1604,0.1748,0.0856,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2025-12-01,0.2,NO,0.58,0.8064,0.465,0.2094,500,290.0,8.53,0,-298.53,9897.38,0.3554,0.176,0.0842,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2026-01-01,0.3,NO,0.66,0.9695,0.36,0.2938,500,330.0,7.86,0,-337.86,9559.52,0.3635,0.1884,0.0828,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2026-02-01,0.2,NO,0.39,0.7214,0.645,0.3147,500,195.0,8.33,0,-203.33,9356.19,0.3669,0.1979,0.0877,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2026-03-01,0.2,NO,0.49,0.7713,0.53,0.2638,500,245.0,8.75,0,-253.75,9102.44,0.2932,0.1808,0.0919,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2026-04-01,0.2,NO,0.2,0.6531,0.825,0.4419,500,100.0,5.6,1,394.4,9496.84,0.2389,0.2122,0.0952,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2026-05-01,0.3,YES,0.16,0.2583,0.125,0.0889,500,80.0,4.71,0,-84.71,9412.13,0.3201,0.2872,0.0958,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2026-06-01,0.2,NO,0.42,0.7924,0.665,0.3554,500,210.0,8.53,1,281.47,9693.6,0.1322,0.172,0.0945,exchange
+day5,Core PCEPI MoM,kalshi,FSBI,RandomForest | AR+public+FSBI | exclude,2026-07-01,0.3,NO,0.83,0.9412,0.28,0.1013,500,415.0,4.94,1,80.06,9773.66,0.2455,0.2002,0.0933,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2024-11-01,0.2,NO,0.48,0.6238,0.55,0.1264,500,240.0,8.74,0,-248.74,9751.26,0.1149,0.2197,0.0943,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-02-01,0.2,NO,0.35,0.6384,0.685,0.2725,500,175.0,7.97,0,-182.97,9568.29,0.3651,0.217,0.0917,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-03-01,0.1,YES,0.7,0.7704,0.66,0.0557,500,350.0,7.35,0,-357.35,9210.94,0.028,0.2185,0.0906,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-06-01,0.2,NO,0.48,0.6321,0.55,0.1346,500,240.0,8.74,0,-248.74,8962.2,0.2563,0.2154,0.1012,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-07-01,0.2,NO,0.37,0.6375,0.675,0.2511,500,185.0,8.16,0,-193.16,8769.04,0.2732,0.2146,0.0993,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-08-01,0.2,NO,0.24,0.6366,0.8,0.3839,500,120.0,6.39,1,373.61,9142.65,0.227,0.2155,0.0976,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-09-01,0.1,NO,0.17,0.2478,0.875,0.0679,500,85.0,4.94,0,-89.94,9052.71,0.1981,0.2166,0.0963,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-10-01,0.2,NO,0.51,0.6357,0.54,0.1082,500,255.0,8.75,1,236.25,9288.96,0.2079,0.2168,0.0945,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-11-01,0.2,NO,0.48,0.6396,0.745,0.1421,500,240.0,8.74,1,251.26,9540.22,0.1604,0.2165,0.0928,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2025-12-01,0.3,NO,0.85,0.9231,0.2,0.0641,500,425.0,4.47,0,-429.47,9110.75,0.3554,0.2163,0.0911,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-01-01,0.3,NO,0.66,0.9269,0.36,0.2512,500,330.0,7.86,0,-337.86,8772.89,0.3635,0.2153,0.0901,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-02-01,0.2,NO,0.39,0.6352,0.645,0.2285,500,195.0,8.33,0,-203.33,8569.56,0.3669,0.2178,0.0922,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-03-01,0.2,NO,0.49,0.6217,0.53,0.1142,500,245.0,8.75,0,-253.75,8315.81,0.2932,0.2204,0.0945,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-04-01,0.2,NO,0.2,0.6091,0.825,0.3979,500,100.0,5.6,1,394.4,8710.21,0.2389,0.223,0.0967,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-05-01,0.2,NO,0.38,0.605,0.64,0.2085,500,190.0,8.25,0,-198.25,8511.96,0.3201,0.2242,0.096,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-06-01,0.2,NO,0.42,0.6055,0.665,0.1684,500,210.0,8.53,1,281.47,8793.43,0.1322,0.2245,0.0947,exchange
+day5,Core PCEPI MoM,kalshi,mean,mean | - | exclude,2026-07-01,0.3,NO,0.83,0.9003,0.28,0.0604,500,415.0,4.94,1,80.06,8873.49,0.2455,0.2261,0.0947,exchange
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2024-11-01,0.4,YES,0.46,0.5072,0.4475,0.0298,298,137.08,5.19,0,-142.27,9857.73,0.4042,0.4543,0.2332,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2024-12-01,0.4,YES,0.46,0.5462,0.4436,0.0689,500,230.0,8.7,1,261.3,10119.03,0.6596,0.4767,0.226,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2025-02-01,0.6,NO,0.84,0.8698,0.1712,0.0204,403,338.52,3.8,1,60.68,10179.71,0.4314,0.3965,0.2177,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2025-05-01,0.4,YES,0.46,0.58,0.444,0.1026,500,230.0,8.7,0,-238.7,9941.01,-0.1421,0.5003,0.2456,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2025-06-01,0.4,YES,0.45,0.5768,0.4373,0.1095,500,225.0,8.67,0,-233.67,9707.34,0.3396,0.4976,0.2424,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2025-07-01,0.4,YES,0.44,0.5306,0.4255,0.0734,500,220.0,8.63,1,271.37,9978.71,0.5263,0.4712,0.2723,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2025-08-01,0.4,YES,0.44,0.4992,0.4223,0.0419,421,185.24,7.27,1,228.49,10207.2,0.6157,0.4494,0.2685,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2025-11-01,0.4,YES,0.44,0.4967,0.4267,0.0395,406,178.64,7.01,1,220.35,10427.55,0.5103,0.4479,0.2565,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2025-12-01,0.4,YES,0.44,0.5254,0.4273,0.0681,500,220.0,8.63,0,-228.63,10198.92,0.4256,0.4662,0.2521,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2026-01-01,0.4,YES,0.44,0.5466,0.4293,0.0894,500,220.0,8.63,0,-228.63,9970.29,0.378,0.4793,0.248,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2026-03-01,0.4,YES,0.44,0.5298,0.4267,0.0726,500,220.0,8.63,1,271.37,10241.66,0.9019,0.4682,0.2407,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2026-04-01,0.4,YES,0.44,0.5052,0.4278,0.048,494,217.36,8.53,1,268.11,10509.77,0.508,0.4531,0.237,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2026-05-01,0.4,YES,0.46,0.4976,0.4445,0.0202,213,97.98,3.71,1,111.31,10621.08,0.7127,0.4485,0.2453,rule
+day5,PCE spending MoM,uninformed,main,Ridge | WIDE-noFSBI | dummy,2026-06-01,0.4,YES,0.46,0.5595,0.4463,0.0821,500,230.0,8.7,0,-238.7,10382.38,0.2948,0.4865,0.2418,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2024-08-01,0.2,YES,0.63,0.7674,0.6131,0.1211,500,315.0,8.16,0,-323.16,9676.84,0.2378,0.4384,0.2491,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2024-09-01,0.6,NO,0.78,0.8359,0.2377,0.0439,500,390.0,6.01,1,103.99,9780.83,0.5317,0.4037,0.2417,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2024-10-01,0.6,NO,0.79,0.8451,0.2202,0.0435,500,395.0,5.81,1,99.19,9880.02,0.361,0.3974,0.239,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2024-11-01,0.2,YES,0.67,0.8021,0.6535,0.1166,500,335.0,7.74,1,157.26,10037.28,0.4042,0.4543,0.2332,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2024-12-01,0.4,YES,0.4,0.5462,0.386,0.1294,500,200.0,8.4,1,291.6,10328.88,0.6596,0.4767,0.226,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-01-01,0.2,YES,0.63,0.8005,0.6118,0.1542,500,315.0,8.16,0,-323.16,10005.72,-0.1504,0.4403,0.2196,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-02-01,0.4,NO,0.28,0.5955,0.7303,0.3014,500,140.0,7.06,1,352.94,10358.66,0.4314,0.3965,0.2177,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-03-01,0.6,NO,0.44,0.8313,0.5701,0.3741,500,220.0,8.63,0,-228.63,10130.03,0.655,0.4021,0.2515,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-04-01,0.2,YES,0.28,0.716,0.2607,0.4219,500,140.0,7.06,0,-147.06,9982.97,0.2313,0.3925,0.2453,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-05-01,0.4,YES,0.37,0.58,0.3519,0.1937,500,185.0,8.16,0,-193.16,9789.81,-0.1421,0.5003,0.2456,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-06-01,0.6,NO,0.38,0.7319,0.6365,0.3354,500,190.0,8.25,1,301.75,10091.56,0.3396,0.4976,0.2424,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-08-01,0.4,YES,0.44,0.4992,0.4245,0.0419,426,187.44,7.35,1,231.21,10322.77,0.6157,0.4494,0.2685,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-09-01,0.4,YES,0.33,0.4685,0.3112,0.123,500,165.0,7.74,0,-172.74,10150.03,0.3087,0.429,0.2633,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-10-01,0.4,YES,0.35,0.4302,0.3312,0.0643,500,175.0,7.97,1,317.03,10467.06,0.465,0.4038,0.2603,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2025-12-01,0.4,YES,0.45,0.5254,0.4311,0.0581,500,225.0,8.67,0,-233.67,10233.39,0.4256,0.4662,0.2521,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2026-01-01,0.4,YES,0.35,0.5466,0.3378,0.1807,500,175.0,7.97,0,-182.97,10050.42,0.378,0.4793,0.248,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2026-03-01,0.4,YES,0.35,0.5298,0.3365,0.1639,500,175.0,7.97,1,317.03,10367.45,0.9019,0.4682,0.2407,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2026-04-01,0.2,YES,0.09,0.801,0.0748,0.7053,500,45.0,2.87,1,452.13,10819.58,0.508,0.4531,0.237,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2026-05-01,0.2,YES,0.34,0.7879,0.3285,0.4321,500,170.0,7.86,1,322.14,11141.72,0.7127,0.4485,0.2453,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2026-06-01,0.4,YES,0.29,0.5595,0.277,0.2551,500,145.0,7.21,0,-152.21,10989.51,0.2948,0.4865,0.2418,rule
+day5,PCE spending MoM,public,main,Ridge | WIDE-noFSBI | dummy,2026-07-01,0.2,YES,0.67,0.7629,0.6528,0.0774,500,335.0,7.74,0,-342.74,10646.77,0.163,0.4255,0.2425,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2024-08-01,0.2,YES,0.63,0.7485,0.6131,0.1022,500,315.0,8.16,0,-323.16,9676.84,0.2378,0.4285,0.2578,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2024-11-01,0.2,YES,0.67,0.7668,0.6535,0.0813,500,335.0,7.74,1,157.26,9834.1,0.4042,0.4287,0.2387,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2024-12-01,0.2,YES,0.7,0.7725,0.6862,0.0578,500,350.0,7.35,1,142.65,9976.75,0.6596,0.4278,0.2317,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2025-01-01,0.2,YES,0.63,0.7792,0.6118,0.1329,500,315.0,8.16,0,-323.16,9653.59,-0.1504,0.4274,0.2249,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2025-02-01,0.4,NO,0.28,0.5337,0.7303,0.2395,500,140.0,7.06,1,352.94,10006.53,0.4314,0.4307,0.2253,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2025-03-01,0.6,NO,0.44,0.8067,0.5701,0.3495,500,220.0,8.63,0,-228.63,9777.9,0.655,0.4226,0.2562,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2025-04-01,0.2,YES,0.28,0.7513,0.2607,0.4571,500,140.0,7.06,0,-147.06,9630.84,0.2313,0.4227,0.2497,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2025-05-01,0.4,YES,0.37,0.4619,0.3519,0.0756,500,185.0,8.16,0,-193.16,9437.68,-0.1421,0.4259,0.2489,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2025-06-01,0.6,NO,0.38,0.8158,0.6365,0.4193,500,190.0,8.25,1,301.75,9739.43,0.3396,0.4233,0.2466,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2025-07-01,0.4,NO,0.45,0.55,0.5687,0.0827,500,225.0,8.67,0,-233.67,9505.76,0.5263,0.4158,0.2687,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2025-09-01,0.2,YES,0.61,0.7364,0.5971,0.1097,500,305.0,8.33,1,186.67,9692.43,0.3087,0.4163,0.2592,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2025-10-01,0.4,YES,0.35,0.4522,0.3312,0.0863,500,175.0,7.97,1,317.03,10009.46,0.465,0.4188,0.2572,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2026-01-01,0.4,YES,0.35,0.4504,0.3378,0.0844,500,175.0,7.97,0,-182.97,9826.49,0.378,0.4191,0.2451,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2026-03-01,0.4,YES,0.35,0.448,0.3365,0.0821,500,175.0,7.97,1,317.03,10143.52,0.9019,0.4187,0.2372,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2026-04-01,0.2,YES,0.09,0.7631,0.0748,0.6673,500,45.0,2.87,1,452.13,10595.65,0.508,0.4195,0.2337,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2026-05-01,0.2,YES,0.34,0.7599,0.3285,0.4042,500,170.0,7.86,1,322.14,10917.79,0.7127,0.4251,0.245,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2026-06-01,0.2,YES,0.57,0.764,0.5522,0.1769,500,285.0,8.58,1,206.42,11124.21,0.2948,0.426,0.2419,rule
+day5,PCE spending MoM,public,FSBI,Lasso | AR+public+FSBI(NSA) | dummy,2026-07-01,0.2,YES,0.67,0.7669,0.6528,0.0814,500,335.0,7.74,0,-342.74,10781.47,0.163,0.4293,0.2433,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2024-08-01,0.2,YES,0.63,0.7235,0.6131,0.0772,500,315.0,8.16,0,-323.16,9676.84,0.2378,0.4151,0.2698,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2024-11-01,0.2,YES,0.67,0.7426,0.6535,0.0571,500,335.0,7.74,1,157.26,9834.1,0.4042,0.4165,0.2491,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2024-12-01,0.2,YES,0.7,0.7477,0.6862,0.033,397,277.9,5.84,1,113.26,9947.36,0.6596,0.4151,0.2416,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-01-01,0.2,YES,0.63,0.7541,0.6118,0.1078,500,315.0,8.16,0,-323.16,9624.2,-0.1504,0.4149,0.2344,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-02-01,0.4,NO,0.28,0.5491,0.7303,0.255,500,140.0,7.06,1,352.94,9977.14,0.4314,0.4206,0.2349,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-03-01,0.6,NO,0.44,0.8157,0.5701,0.3584,500,220.0,8.63,0,-228.63,9748.51,0.655,0.4076,0.2629,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-04-01,0.2,YES,0.28,0.7278,0.2607,0.4336,500,140.0,7.06,0,-147.06,9601.45,0.2313,0.4081,0.2562,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-05-01,0.4,YES,0.37,0.444,0.3519,0.0577,500,185.0,8.16,0,-193.16,9408.29,-0.1421,0.4135,0.2558,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-06-01,0.6,NO,0.38,0.8238,0.6365,0.4273,500,190.0,8.25,1,301.75,9710.04,0.3396,0.4096,0.2528,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-07-01,0.4,NO,0.45,0.5745,0.5687,0.1072,500,225.0,8.67,0,-233.67,9476.37,0.5263,0.3981,0.273,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-09-01,0.2,YES,0.61,0.7122,0.5971,0.0855,500,305.0,8.33,1,186.67,9663.04,0.3087,0.3995,0.2635,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-10-01,0.4,YES,0.35,0.4306,0.3312,0.0647,500,175.0,7.97,1,317.03,9980.07,0.465,0.4038,0.2619,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2025-11-01,0.4,NO,0.53,0.5733,0.4883,0.0259,260,137.8,4.54,0,-142.34,9837.73,0.5103,0.4019,0.2576,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2026-01-01,0.4,YES,0.35,0.4293,0.3378,0.0634,500,175.0,7.97,0,-182.97,9654.76,0.378,0.4051,0.2496,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2026-02-01,0.4,NO,0.53,0.5713,0.4825,0.0239,232,122.96,4.05,0,-127.01,9527.75,0.4802,0.4055,0.2455,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2026-03-01,0.4,YES,0.35,0.4267,0.3365,0.0608,500,175.0,7.97,1,317.03,9844.78,0.9019,0.405,0.2415,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2026-04-01,0.2,YES,0.09,0.7418,0.0748,0.6461,500,45.0,2.87,1,452.13,10296.91,0.508,0.4063,0.2381,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2026-05-01,0.2,YES,0.34,0.7429,0.3285,0.3872,500,170.0,7.86,1,322.14,10619.05,0.7127,0.4149,0.2499,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2026-06-01,0.2,YES,0.57,0.7476,0.5522,0.1604,500,285.0,8.58,1,206.42,10825.47,0.2948,0.4164,0.2468,rule
+day5,PCE spending MoM,public,mean,mean | - | exclude,2026-07-01,0.2,YES,0.67,0.7525,0.6528,0.067,500,335.0,7.74,0,-342.74,10482.73,0.163,0.4214,0.2484,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2024-08-01,0.1,NO,0.42,0.5122,0.5982,0.0752,500,210.0,8.53,1,281.47,10281.47,0.0906,0.1452,0.1544,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-03-01,0.2,NO,0.68,0.7358,0.331,0.0406,491,333.88,7.48,1,149.64,10431.11,-0.0445,0.1665,0.13,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-04-01,0.1,NO,0.39,0.623,0.627,0.2164,500,195.0,8.33,1,296.67,10727.78,0.1002,0.1086,0.1303,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-05-01,0.1,YES,0.62,0.6848,0.6074,0.0483,500,310.0,8.25,0,-318.25,10409.53,0.1358,0.2161,0.1353,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-06-01,0.1,NO,0.41,0.6972,0.6037,0.2702,500,205.0,8.47,0,-213.47,10196.06,0.2805,0.0807,0.1322,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2025-09-01,0.2,YES,0.34,0.4238,0.3205,0.0681,500,170.0,7.86,1,322.14,10518.2,0.2687,0.2245,0.1313,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-03-01,0.1,NO,0.37,0.4172,0.6401,0.0309,342,126.54,5.59,0,-132.13,10386.07,0.6642,0.1761,0.1236,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-04-01,0.1,NO,0.37,0.4579,0.647,0.0716,500,185.0,8.16,0,-193.16,10192.91,0.3996,0.1634,0.1253,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-05-01,0.2,YES,0.4,0.5208,0.3856,0.104,500,200.0,8.4,1,291.6,10484.51,0.4498,0.2579,0.1498,rule
+day5,PCEPI MoM,uninformed,main,SARIMAX | AR+public | dummy,2026-07-01,0.1,NO,0.36,0.7551,0.6585,0.379,500,180.0,8.07,0,-188.07,10296.44,0.1559,0.0422,0.1543,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2024-08-01,0.1,YES,0.61,0.6961,0.5982,0.0695,500,305.0,8.33,0,-313.33,9686.67,0.0906,0.2322,0.1556,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2024-09-01,0.1,YES,0.61,0.6642,0.5997,0.0376,388,236.68,6.47,1,144.85,9831.52,0.1754,0.2151,0.1499,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2024-10-01,0.2,YES,0.35,0.4029,0.3374,0.037,391,136.85,6.23,0,-143.08,9688.44,0.238,0.2125,0.1493,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2024-12-01,0.2,YES,0.34,0.405,0.3297,0.0493,500,170.0,7.86,1,322.14,10010.58,0.2557,0.2157,0.1401,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2025-02-01,0.2,YES,0.34,0.5334,0.3224,0.1777,500,170.0,7.86,1,322.14,10332.72,0.3283,0.2614,0.1337,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2025-03-01,0.1,NO,0.4,0.446,0.6187,0.0292,309,123.6,5.2,1,180.2,10512.92,-0.0445,0.1685,0.1345,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2025-04-01,0.1,NO,0.39,0.5166,0.627,0.11,500,195.0,8.33,1,296.67,10809.59,0.1002,0.1444,0.1319,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2025-05-01,0.1,YES,0.62,0.6748,0.6074,0.0383,446,276.52,7.36,0,-283.88,10525.71,0.1358,0.213,0.1369,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2025-06-01,0.2,YES,0.34,0.4972,0.3262,0.1415,500,170.0,7.86,1,322.14,10847.85,0.2805,0.249,0.1341,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2025-08-01,0.1,YES,0.62,0.6613,0.6093,0.0248,290,179.8,4.79,1,105.41,10953.26,0.2647,0.2046,0.1295,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2025-09-01,0.2,YES,0.34,0.4873,0.3205,0.1316,500,170.0,7.86,1,322.14,11275.4,0.2687,0.2459,0.1269,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2025-10-01,0.2,NO,0.69,0.7549,0.3223,0.0499,500,345.0,7.49,1,147.51,11422.91,0.1591,0.1625,0.125,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2025-11-01,0.1,NO,0.39,0.4714,0.6238,0.0648,500,195.0,8.33,0,-203.33,11219.58,0.2073,0.1589,0.1227,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2026-02-01,0.1,NO,0.38,0.5209,0.6346,0.1244,500,190.0,8.25,0,-198.25,11021.33,0.3753,0.1436,0.121,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2026-04-01,0.1,NO,0.37,0.4798,0.647,0.0935,500,185.0,8.16,0,-193.16,10828.17,0.3996,0.1564,0.1251,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2026-05-01,0.2,YES,0.4,0.4667,0.3856,0.0499,500,200.0,8.4,1,291.6,11119.77,0.4498,0.2375,0.149,rule
+day5,PCEPI MoM,uninformed,FSBI,XGBoost | AR+public+FSBI | exclude,2026-06-01,0.1,NO,0.36,0.4628,0.6522,0.0867,500,180.0,8.07,1,311.93,11431.7,-0.1087,0.1644,0.1526,rule

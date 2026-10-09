@@ -85,6 +85,30 @@ Outputs (all under `reports/`): `tables/p3_predictions.csv` (every out-of-sample
 
 No real data? `python tests/make_synthetic_root.py /tmp/fake_root`, then add `--root /tmp/fake_root` to either script. The synthetic data is random numbers with the real column names; it only proves the code runs.
 
+## Phase 4: trading strategy and simulation
+
+Three strategies on the Phase 3 forecasts: binary contracts on the PCE print against real Kalshi prices (Strategy 1), ETF trades on release days (Strategy 2, stopped at a feasibility check), and a monthly consumer-vs-staples ETF tilt (Strategy 3). The rules and pass/fail criteria are in `docs/phase4_spec.md`, written before the results; the write-up is `reports/trading_report.md`. The shared code is `src/trading.py`.
+
+Phase 4 needs only the `p3_*` tables (in git) and the market data in `data/market/<date>/`. The Oct 8, 2026 pull is on the team Drive; copy it into `data/market/2026-10-08/`, or pull fresh data (no API keys needed, a new dated folder each time):
+
+```
+python src/market_data.py kalshi        # Kalshi KXPCECORE contracts and daily quotes
+python src/market_data.py etf           # daily closes for 12 ETFs (Yahoo via yfinance, Stooq as fallback)
+```
+
+Then, with `D=data/market/2026-10-08`:
+
+```
+python src/run_phase4.py --kalshi $D/kalshi_KXPCECORE_markets.csv $D/kalshi_KXPCECORE_quotes.csv   # Strategy 1, about a minute
+python src/release_check.py --market-dir $D                                                          # Strategy 2 check, seconds
+python src/sector_tilt.py --prices $D/etf_prices.csv                                                 # Strategy 3, about 6 minutes
+python src/validate_phase4.py                                                                        # automated checks (21)
+```
+
+On Windows, write the paths out instead of using `$D`. `--rule fixed` (on `run_phase4.py` and `sector_tilt.py`) runs the alternative model-choice rule from the Phase 3 report; `--quick` skips the Monte Carlo. Without `--kalshi`, Strategy 1 runs against the stand-in markets only.
+
+Outputs (all under `reports/`): `tables/p4_01_trades` (every contract trade), `p4_02_summary` (Strategy 1 metrics, bootstrap and verdict per arm and market), `p4_03_skill_dial`, `p4_04_market_noise`, `p4_05_oracle` (upper bound only), `p4_06_sector_summary` and `p4_07_sector_months` (Strategy 3), `p4_08_release_day` and `p4_09_release_corr` (Strategy 2), figures `p4_01_equity`, `p4_02_skill_dial` (each also as `_kalshi`) and `p4_03_sector_equity`, and `p4_results_summary.md`. Runs are deterministic (fixed seeds): re-running from a clean checkout reproduced every committed table exactly.
+
 ## Folder layout
 
 ```
@@ -109,8 +133,16 @@ src/modeling.py            Phase 3: walk-forward models (OLS, Ridge, Lasso, RF, 
 src/run_phase3.py          Phase 3: bake-off, ablation, selection, live forecast
 src/p3_extras.py           Phase 3: reference models, pandemic variant, Lasso selection tables
 src/validate_phase3.py     Phase 3: automated checks
+src/market_data.py         Phase 4: Kalshi and ETF pulls, loaders
+src/trading.py             Phase 4: contract engine, sizing, settlement, Monte Carlo
+src/run_phase4.py          Phase 4: Strategy 1 (binary contracts)
+src/release_check.py       Phase 4: Strategy 2 feasibility check
+src/sector_tilt.py         Phase 4: Strategy 3 (sector tilt)
+src/validate_phase4.py     Phase 4: automated checks
+data/market/<date>/        Phase 4 market data pulls (not in git)
 tests/make_synthetic_root.py   fake data with the real schema, for smoke tests only
-reports/                   EDA and modeling reports, figures, tables
+reports/                   EDA, modeling and trading reports, figures, tables
+docs/phase4_spec.md        Phase 4 rules and pass/fail criteria
 ```
 
 ## Open items
