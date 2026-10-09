@@ -17,3 +17,6 @@ jupytext       # notebooks/02_eda.py is the source; `jupytext --to ipynb` rebuil
 joblib         # parallel runs (installed with scikit-learn)
 xgboost        # optional: the run skips XGBoost with a warning if it will not import
 prophet        # optional: needs a working cmdstan; the run skips Prophet with a warning if it will not import
+
+# Phase 4 (src/run_phase4.py, sector_tilt.py, release_check.py; also uses requests, scipy, matplotlib above)
+yfinance       # optional: only for `python src/market_data.py etf` (falls back to Stooq without it)
