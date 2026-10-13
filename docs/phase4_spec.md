@@ -19,7 +19,7 @@ A forecast that beats the training mean is not an edge. On day 19, CPI and retai
 | mean | walk-forward training mean | no-skill benchmark |
 | oracle | the actual value | upper bound only; never in the headline table |
 
-**Model-choice rule (team).** The main arm defaults to Phase 3's rule (`p3_04`). `--rule fixed` uses Lasso on history plus public data for day-19 PCE spending and PCEPI, and the training mean otherwise. The team picks one *on forecast grounds*, before looking at P&L.
+**Model-choice rule (decided Oct 13, see section 12.1).** The main arm uses the fixed rule (`--rule fixed`): Lasso on history plus public data for day-19 PCE spending and PCEPI, and the training mean otherwise. Phase 3's rule (`p3_04`) is kept as a robustness row.
 
 **Forecast uncertainty.** Each forecast becomes a predictive distribution: a Student-t centred on the forecast. Its scale is the root mean squared error of that model's own past walk-forward errors, and its degrees of freedom are (number of errors − 1).
 - Only errors for months published before the trade date are used.
@@ -128,7 +128,7 @@ A strategy **counts as having an edge** only if all of these hold on the headlin
 - No look-ahead. Every price, nowcast and error used for event t must be dated on or before the trade date.
 - The oracle toggle is off by default.
 - Every arm is scored on the same events.
-- No P&L is called final until the two Phase 3 team decisions are made: the model-choice rule and the primary target.
+- No P&L is called final until the two Phase 3 team decisions are made: the model-choice rule and the primary target. (Made Oct 13: section 12.1.)
 
 ## 10. Checks (`src/validate_phase4.py`, 21 pass)
 
@@ -156,3 +156,50 @@ Still needed:
 - Cleveland Fed nowcast for PCE and core PCE MoM, **as of each trade date**. It has to be the value on the 19th (and the 5th), not the final nowcast.
 - ForecastEx PCE contract history, if IBKR provides it (ask Fiserv).
 - Whether Kalshi lists headline PCE or PCE spending markets. None turned up in this pull.
+
+## 12. Phase 4 redo: two strategy sets (Oct 13, 2026)
+
+Fiserv (Amit Panalkar, Oct 13) asked for two sets of strategies: one that uses FSBI in the days between its release (the 1st of the month) and the CPI/PPI/PCE releases, and one after CPI is published. This section was written on Oct 13, **before any CPI market data was pulled and before any of the strategies below was run.** What had been seen by then: Phases 2 to 4 and the bonus notebook (`reports/bonus_report.md`), including that FSBI *transactions* MoM correlated about −0.45 with Kalshi's core PCE miss (not pre-registered there). That is why transactions is one of the two pre-registered FSBI columns in 12.3.
+
+### 12.1 Decisions (Emma, Oct 13; provisional until the team confirms)
+
+- **Model-choice rule: fixed simple models.**
+  - PCE (after-CPI set): `--rule fixed`, i.e. Lasso on history plus public data for day-19 PCE spending and PCEPI, the training mean otherwise. **Disclosed as chosen after seeing the Phase 3 hold-out** (`modeling_report.md`, section 4), where Phase 3's rule lost to the training mean in 4 of 6 cases.
+  - CPI (before-CPI set): fixed now, before any CPI model is run. Main arm = Lasso on own lags 1 to 3 plus the day-5 public set (no CPI for month t). FSBI arm = the same Lasso plus the FSBI core (`fsbi_sales_mom_sa`, `fsbi_txn_mom_sa`, `fsbi_sales_yoy_nsa`). No-skill arm = the walk-forward training mean. No model search.
+- **Targets.** Before-CPI set: CPI and core CPI MoM, first release. After-CPI set: core PCE MoM (contracts) and PCE spending MoM (sector tilt), as in sections 3 and 5.
+
+### 12.2 Timing (before-CPI set)
+
+- **Signal-only tests (12.3 A and B, 12.4):** trade date = first trading day on or after the 2nd of month t+1 (FSBI for month t is out on the 1st; the 2nd allows for the time of day, which is unconfirmed). Exit = the close on the trading day before the CPI release date in `data/interim/release_calendar.csv`.
+- **Forecast-based contracts (12.3 C):** trade date = day 5 of month t+1 (or the next trading day), matching the day-5 feature table. Held to settlement.
+- Kalshi quotes: latest daily quote on or before the trade date, at most 5 days old (as section 4).
+
+### 12.3 Strategy 4 (Part 1): FSBI vs Kalshi's CPI market
+
+Markets: Kalshi CPI and core CPI contracts (series names to confirm at the pull, expected `KXCPI` and `KXCPICORE`). Settlement on Kalshi's recorded result; if Kalshi settles on a measure other than SA MoM to one decimal, record it and use Kalshi's.
+
+- **A. Does FSBI predict Kalshi's miss?** Surprise = CPI print (as Kalshi settles) − Kalshi-implied mean (`implied_mean`) at the close on the trade date. Signals: `fsbi_sales_mom_sa` and `fsbi_txn_mom_sa` for month t. Statistic: Pearson correlation with a permutation p-value (20,000 shuffles), plus an out-of-sample ridge forecast of the surprise (min 10 training months) against "surprise = 0". 2 signals × 2 targets = 4 tests, Holm-adjusted.
+- **B. Does the market drift toward FSBI?** Change in the Kalshi-implied mean from the trade date to the close before the CPI release, against the same two FSBI columns. Same statistic and adjustment.
+- **C. Contract strategy.** Strategy 1's engine (`trading.run_contracts`, section 3 rules unchanged: 2¢ edge after fees, quarter-Kelly, 5% / 500-contract caps, 20% drawdown rule) on Kalshi CPI and core CPI, trade date day 5. Arms from 12.1: main, FSBI, mean. Pass criteria: section 8, against Kalshi.
+- **Pass for A or B:** Holm-adjusted p < 0.10 **and** the out-of-sample forecast beats "surprise = 0" **and** the same sign for CPI and core CPI.
+
+### 12.4 Strategy 5 (Part 3): FSBI sectors vs matching ETFs before CPI
+
+- **Pairs, fixed before testing** (from the ETFs in the Oct 8 pull):
+  1. FSBI retail (44-45) → XRT − SPY
+  2. FSBI total sales → XLY − XLP
+  3. FSBI construction (23) → XHB − SPY (ITB − SPY as robustness)
+  A food-services pair is added only if an ETF with prices from 2019 is pulled before the test is run; otherwise it is left out and noted.
+- **Signal:** the sector's FSBI sales MoM (SA) for month t minus its own trailing 12-month mean (past months only). Positive → long the first leg, short the second; negative → the reverse. Dollar-neutral, no leverage, no stops (holding period about 1 to 2 weeks). Costs 5 bps per leg.
+- **Hold:** entry at the close on the trade date (12.2), exit at the close on the trading day before the CPI release.
+- **Monte Carlo and criteria:** as Strategy 3 (section 5): random timing (5,000 shuffles), moving-block bootstrap, and the five criteria (net return > 0, beats always-long, bootstrap P(loss) < 20%, ≥ 10 trades, random-timing percentile ≥ 95), with the random-timing p-values Holm-adjusted across the 3 pairs.
+- **Implied price test (only if Fiserv confirms the real index for month t is published on the 1st using an estimate of month t's CPI):** signal = FSBI implied price MoM (nominal / real) minus the Kalshi-implied CPI on the trade date; traded with the 12.3 C engine. Our stored real index is today's revised version, so **without as-published vintages the result is illustrative only and is not judged pass/fail.**
+
+### 12.5 After-CPI set (Part 4)
+
+- Strategies 1 and 3 re-run with `--rule fixed`, rules and criteria unchanged; Phase 3's rule shown as a robustness row. The "preliminary" label is dropped once the team confirms 12.1.
+- **CPI release-day check** (as Strategy 2 in section 5, for CPI): true surprise = CPI print − Kalshi-implied mean at the close the day before release; release-day returns of SPY, TLT, IEF, XRT and XLY − XLP. Feasibility only: a trade is built only if a rank correlation is significant after a Holm adjustment across the assets.
+
+### 12.6 Carried over
+
+Sections 6 (Monte Carlo), 8 (failure is a valid result) and 9 (no look-ahead, oracle never in a headline table, every arm on the same events) apply to every strategy above. New checks go in `src/validate_phase4.py`: a scramble test for each new signal, and a check that every trade date is after the FSBI release and before the CPI release it trades.
