@@ -1,0 +1,6 @@
+check,passed,max_abs_change
+test 1 services ridge,True,0.0
+test 3 regional panel,True,0.0
+test 4 logistic,True,0.0
+test 5 retail ridge,True,0.0
+deliberate leak (gap 0) is caught,True,0.0001447775622985814
