@@ -1,0 +1,217 @@
+t,target,arm,model,features,pred,y
+2023-07-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.22273238632047163,0.166864
+2023-08-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.21566286026652967,0.631185
+2023-09-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.21387363250644226,0.395731
+2023-10-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.17821180100063733,0.044881
+2023-11-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.21015092483310543,0.096873
+2023-12-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.25127196540119157,0.303004
+2024-01-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.24101044156041362,0.305433
+2024-02-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.224524627486588,0.442062
+2024-03-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.216400171568181,0.378069
+2024-04-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.20419880584084557,0.31291
+2024-05-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.21800968384666408,0.005747
+2024-06-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.22997518836779235,-0.05619
+2024-07-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.26354570175181297,0.154928
+2024-08-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.26378054268023066,0.187221
+2024-09-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.23189264552598582,0.179867
+2024-10-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.22517893929718635,0.244053
+2024-11-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.22422446226073212,0.312882
+2024-12-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.21868173642589178,0.393122
+2025-01-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.21432181738730566,0.466935
+2025-02-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.21376702911778128,0.215929
+2025-03-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.21133608679468355,-0.050035
+2025-04-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.23246425465056256,0.220891
+2025-05-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.25359292872323147,0.080856
+2025-06-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.22692046462140333,0.28698
+2025-07-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.232044938864766,0.196579
+2025-08-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.21882757775166917,0.382452
+2025-09-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.22403969796971926,0.310486
+2025-12-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.22677525580648825,0.307355
+2026-01-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.22677525580648825,0.170843
+2026-02-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.2240016884380236,0.267003
+2026-03-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.2375180919045661,0.865144
+2026-04-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.2127999101573748,0.640038
+2026-05-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.09731630812889158,0.472914
+2026-06-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.16519879932914977,-0.422482
+2026-07-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.14746130687914666,0.073669
+2026-08-01,CPI MoM,main,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1,0.37775623064125224,0.396018
+2023-07-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22273238632047163,0.166864
+2023-08-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21566286026652967,0.631185
+2023-09-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21387363250644226,0.395731
+2023-10-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.17821180100063733,0.044881
+2023-11-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21015092483310543,0.096873
+2023-12-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.25127196540119157,0.303004
+2024-01-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.24101044156041362,0.305433
+2024-02-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.224524627486588,0.442062
+2024-03-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.216400171568181,0.378069
+2024-04-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.20419880584084557,0.31291
+2024-05-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21800968384666408,0.005747
+2024-06-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22997518836779235,-0.05619
+2024-07-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.26354570175181297,0.154928
+2024-08-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.26378054268023066,0.187221
+2024-09-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.23189264552598582,0.179867
+2024-10-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22517893929718635,0.244053
+2024-11-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22422446226073212,0.312882
+2024-12-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21868173642589178,0.393122
+2025-01-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21432181738730566,0.466935
+2025-02-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21376702911778128,0.215929
+2025-03-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21133608679468355,-0.050035
+2025-04-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.23246425465056256,0.220891
+2025-05-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.25359292872323147,0.080856
+2025-06-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22692046462140333,0.28698
+2025-07-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.232044938864766,0.196579
+2025-08-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21882757775166917,0.382452
+2025-09-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22403969796971926,0.310486
+2025-12-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22677525580648825,0.307355
+2026-01-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22677525580648825,0.170843
+2026-02-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2240016884380236,0.267003
+2026-03-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.23034552208934528,0.865144
+2026-04-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22564522238481186,0.640038
+2026-05-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.19340070062243803,0.472914
+2026-06-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2179354460104373,-0.422482
+2026-07-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.24684391407349537,0.073669
+2026-08-01,CPI MoM,FSBI,Lasso,cpiaucsl_mom_l1 + cpiaucsl_mom_l2 + cpiaucsl_mom_l3 + cpilfesl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.28842900315147924,0.396018
+2023-07-01,CPI MoM,mean,mean,-,0.20375675000000001,0.166864
+2023-08-01,CPI MoM,mean,mean,-,0.20282060000000002,0.631185
+2023-09-01,CPI MoM,mean,mean,-,0.20143765384615386,0.395731
+2023-10-01,CPI MoM,mean,mean,-,0.21735422222222225,0.044881
+2023-11-01,CPI MoM,mean,mean,-,0.22372482142857145,0.096873
+2023-12-01,CPI MoM,mean,mean,-,0.2175577931034483,0.303004
+2024-01-01,CPI MoM,mean,mean,-,0.21353496666666671,0.305433
+2024-02-01,CPI MoM,mean,mean,-,0.21642106451612905,0.442062
+2024-03-01,CPI MoM,mean,mean,-,0.21920268750000002,0.378069
+2024-04-01,CPI MoM,mean,mean,-,0.22595600000000002,0.31291
+2024-05-01,CPI MoM,mean,mean,-,0.2304299117647059,0.005747
+2024-06-01,CPI MoM,mean,mean,-,0.23278648571428573,-0.05619
+2024-07-01,CPI MoM,mean,mean,-,0.22647983333333332,0.154928
+2024-08-01,CPI MoM,mean,mean,-,0.21884010810810808,0.187221
+2024-09-01,CPI MoM,mean,mean,-,0.21715821052631576,0.179867
+2024-10-01,CPI MoM,mean,mean,-,0.21639058974358968,0.244053
+2024-11-01,CPI MoM,mean,mean,-,0.21547750000000004,0.312882
+2024-12-01,CPI MoM,mean,mean,-,0.21617446341463417,0.393122
+2025-01-01,CPI MoM,mean,mean,-,0.21847702380952383,0.466935
+2025-02-01,CPI MoM,mean,mean,-,0.22253853488372094,0.215929
+2025-03-01,CPI MoM,mean,mean,-,0.228093,-0.050035
+2025-04-01,CPI MoM,mean,mean,-,0.22782268888888887,0.220891
+2025-05-01,CPI MoM,mean,mean,-,0.2217823043478261,0.080856
+2025-06-01,CPI MoM,mean,mean,-,0.22176334042553192,0.28698
+2025-07-01,CPI MoM,mean,mean,-,0.21882777083333335,0.196579
+2025-08-01,CPI MoM,mean,mean,-,0.22021863265306124,0.382452
+2025-09-01,CPI MoM,mean,mean,-,0.21974584,0.310486
+2025-12-01,CPI MoM,mean,mean,-,0.2246198076923077,0.307355
+2026-01-01,CPI MoM,mean,mean,-,0.2246198076923077,0.170843
+2026-02-01,CPI MoM,mean,mean,-,0.22618084905660377,0.267003
+2026-03-01,CPI MoM,mean,mean,-,0.22515607407407406,0.865144
+2026-04-01,CPI MoM,mean,mean,-,0.22591692727272727,0.640038
+2026-05-01,CPI MoM,mean,mean,-,0.23733169642857144,0.472914
+2026-06-01,CPI MoM,mean,mean,-,0.24439671929824563,-0.422482
+2026-07-01,CPI MoM,mean,mean,-,0.24833667241379312,0.073669
+2026-08-01,CPI MoM,mean,mean,-,0.23696686440677966,0.396018
+2023-07-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2559911495088942,0.15958
+2023-08-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.268995566447221,0.278497
+2023-09-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.1817168658316739,0.322934
+2023-10-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.22491940184147138,0.226614
+2023-11-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.25799820153457653,0.284553
+2023-12-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2824035124823972,0.309046
+2024-01-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2669838742160377,0.39239
+2024-02-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.28133258248031,0.358417
+2024-03-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2816902207364534,0.359039
+2024-04-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2897672982729142,0.291761
+2024-05-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.28388602094879384,0.163087
+2024-06-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2711959041272349,0.064751
+2024-07-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2236555868246028,0.165229
+2024-08-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.22369422200065203,0.28099
+2024-09-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.24513452299179087,0.312414
+2024-10-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.26611305588142947,0.280266
+2024-11-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.26962781528853635,0.308084
+2024-12-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.27944593067994217,0.225007
+2025-01-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2399822853683428,0.44634
+2025-02-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.3222217422255401,0.226644
+2025-03-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.24761757439561563,0.056533
+2025-04-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.22494846724479722,0.236751
+2025-05-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.24524687871884554,0.12989
+2025-06-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.19277936260589273,0.228236
+2025-07-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.23969052920210185,0.322344
+2025-08-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.25913663512662766,0.345954
+2025-09-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2769124761093273,0.227112
+2025-12-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2614796943175794,0.239226
+2026-01-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2526835483671258,0.295045
+2026-02-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2727438942441645,0.21605
+2026-03-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.22941829934198876,0.195795
+2026-04-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.1733558858889741,0.376461
+2026-05-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2590844123821575,0.208095
+2026-06-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2082397910116765,-0.016661
+2026-07-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.21817121932328049,0.215435
+2026-08-01,Core CPI MoM,main,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1,0.2556497106683317,0.289796
+2023-07-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.28216841666666664,0.15958
+2023-08-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.277184,0.278497
+2023-09-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2726607692307692,0.322934
+2023-10-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2728769259259259,0.226614
+2023-11-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.27466467857142857,0.284553
+2023-12-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.27300775862068966,0.309046
+2024-01-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2669838742160377,0.39239
+2024-02-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.28133258248031,0.358417
+2024-03-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2816902207364534,0.359039
+2024-04-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2897672982729142,0.291761
+2024-05-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.28388602094879384,0.163087
+2024-06-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2711959041272349,0.064751
+2024-07-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2236555868246028,0.165229
+2024-08-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.21463549349725913,0.28099
+2024-09-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2328825888749784,0.312414
+2024-10-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2663713411834232,0.280266
+2024-11-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2561328051088304,0.308084
+2024-12-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.27380191703340184,0.225007
+2025-01-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2664752219996638,0.44634
+2025-02-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.29049430951262295,0.226644
+2025-03-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2709879855026645,0.056533
+2025-04-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2589242756472872,0.236751
+2025-05-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2664240448596185,0.12989
+2025-06-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2588635075987489,0.228236
+2025-07-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2629498800546495,0.322344
+2025-08-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2693167950297268,0.345954
+2025-09-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.27171193157532514,0.227112
+2025-12-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.26803840021752334,0.239226
+2026-01-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.26571981221767305,0.295045
+2026-02-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2682712043371128,0.21605
+2026-03-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.22334831429644528,0.195795
+2026-04-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.16803611477927688,0.376461
+2026-05-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.23078531609365396,0.208095
+2026-06-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.2183085099327397,-0.016661
+2026-07-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.1910140505212985,0.215435
+2026-08-01,Core CPI MoM,FSBI,Lasso,cpilfesl_mom_l1 + cpilfesl_mom_l2 + cpilfesl_mom_l3 + cpiaucsl_mom_l1 + rsafs_mom_l1 + fsbi_sales_mom_sa + fsbi_txn_mom_sa + fsbi_sales_yoy_nsa,0.24131467335022702,0.289796
+2023-07-01,Core CPI MoM,mean,mean,-,0.28216841666666664,0.15958
+2023-08-01,Core CPI MoM,mean,mean,-,0.277184,0.278497
+2023-09-01,Core CPI MoM,mean,mean,-,0.2726607692307692,0.322934
+2023-10-01,Core CPI MoM,mean,mean,-,0.2728769259259259,0.226614
+2023-11-01,Core CPI MoM,mean,mean,-,0.27466467857142857,0.284553
+2023-12-01,Core CPI MoM,mean,mean,-,0.27300775862068966,0.309046
+2024-01-01,Core CPI MoM,mean,mean,-,0.2733926,0.39239
+2024-02-01,Core CPI MoM,mean,mean,-,0.27454270967741934,0.358417
+2024-03-01,Core CPI MoM,mean,mean,-,0.2782254375,0.359039
+2024-04-01,Core CPI MoM,mean,mean,-,0.28065548484848485,0.291761
+2024-05-01,Core CPI MoM,mean,mean,-,0.28296088235294115,0.163087
+2024-06-01,Core CPI MoM,mean,mean,-,0.28321231428571425,0.064751
+2024-07-01,Core CPI MoM,mean,mean,-,0.27987549999999994,0.165229
+2024-08-01,Core CPI MoM,mean,mean,-,0.2740613243243243,0.28099
+2024-09-01,Core CPI MoM,mean,mean,-,0.27119731578947365,0.312414
+2024-10-01,Core CPI MoM,mean,mean,-,0.2714484102564102,0.280266
+2024-11-01,Core CPI MoM,mean,mean,-,0.27247255,0.308084
+2024-12-01,Core CPI MoM,mean,mean,-,0.27266263414634145,0.225007
+2025-01-01,Core CPI MoM,mean,mean,-,0.27350599999999997,0.44634
+2025-02-01,Core CPI MoM,mean,mean,-,0.2723781162790697,0.226644
+2025-03-01,Core CPI MoM,mean,mean,-,0.2763317954545454,0.056533
+2025-04-01,Core CPI MoM,mean,mean,-,0.2752276222222222,0.236751
+2025-05-01,Core CPI MoM,mean,mean,-,0.2704733913043478,0.12989
+2025-06-01,Core CPI MoM,mean,mean,-,0.26975589361702124,0.228236
+2025-07-01,Core CPI MoM,mean,mean,-,0.2668420208333333,0.322344
+2025-08-01,Core CPI MoM,mean,mean,-,0.26605414285714285,0.345954
+2025-09-01,Core CPI MoM,mean,mean,-,0.26717993999999995,0.227112
+2025-12-01,Core CPI MoM,mean,mean,-,0.26792428846153843,0.239226
+2026-01-01,Core CPI MoM,mean,mean,-,0.26792428846153843,0.295045
+2026-02-01,Core CPI MoM,mean,mean,-,0.2673828113207547,0.21605
+2026-03-01,Core CPI MoM,mean,mean,-,0.2678950740740741,0.195795
+2026-04-01,Core CPI MoM,mean,mean,-,0.26695243636363636,0.376461
+2026-05-01,Core CPI MoM,mean,mean,-,0.26568176785714287,0.208095
+2026-06-01,Core CPI MoM,mean,mean,-,0.26762526315789475,-0.016661
+2026-07-01,Core CPI MoM,mean,mean,-,0.2665988793103448,0.215435
+2026-08-01,Core CPI MoM,mean,mean,-,0.26179786440677966,0.289796

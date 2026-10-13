@@ -1,0 +1,17 @@
+check,passed,detail
+CPI MoM: settlement rule matches Kalshi on every settled contract,True,497/497
+CPI MoM: every test-A date is after FSBI's release (the 1st) and before the CPI release,True,57 months
+CPI MoM: every test-B end date is before the CPI release and after the 2nd,True,57 months
+CPI MoM: all three arms traded on the same 23 events,True,2024-08-01 to 2026-08-01
+CPI MoM main: forecast for 2025-07-01 unchanged when labels from t-1 on are scrambled,True,diff 0.00e+00
+CPI MoM FSBI: forecast for 2025-07-01 unchanged when labels from t-1 on are scrambled,True,diff 0.00e+00
+CPI MoM mean: forecast for 2025-07-01 unchanged when labels from t-1 on are scrambled,True,diff 0.00e+00
+CPI MoM: the same check catches a deliberate leak (gap 0),True,diff 1.16e-03
+Core CPI MoM: settlement rule matches Kalshi on every settled contract,True,444/444
+Core CPI MoM: every test-A date is after FSBI's release (the 1st) and before the CPI release,True,49 months
+Core CPI MoM: every test-B end date is before the CPI release and after the 2nd,True,49 months
+Core CPI MoM: all three arms traded on the same 23 events,True,2024-08-01 to 2026-08-01
+Core CPI MoM main: forecast for 2025-07-01 unchanged when labels from t-1 on are scrambled,True,diff 0.00e+00
+Core CPI MoM FSBI: forecast for 2025-07-01 unchanged when labels from t-1 on are scrambled,True,diff 0.00e+00
+Core CPI MoM mean: forecast for 2025-07-01 unchanged when labels from t-1 on are scrambled,True,diff 0.00e+00
+Core CPI MoM: the same check catches a deliberate leak (gap 0),True,diff 1.73e-03

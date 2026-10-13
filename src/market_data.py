@@ -211,9 +211,11 @@ def pull_kalshi(root, series_list):
 
 
 # ------------------------------------------------------------------ loaders used by run_phase4.py
+TRADE_DAY = {"day19": 19, "day5": 5, "fsbi": 2}      # 'fsbi' = the day after FSBI's release on the 1st (spec 12.2)
+
+
 def trade_date(t, date_key):
-    day = 19 if date_key == "day19" else 5
-    return (pd.Timestamp(t) + pd.DateOffset(months=1)).replace(day=day)
+    return (pd.Timestamp(t) + pd.DateOffset(months=1)).replace(day=TRADE_DAY[date_key])
 
 
 def load_nowcast(path, date_key):
@@ -238,13 +240,14 @@ def load_nowcast(path, date_key):
 def strike_of(mk):
     """Strike in percent, read from the ticker ('-T0.3' -> 0.3, '-TN0.1' -> -0.1). Kalshi's floor_strike field is
     blank for the Dec 2024 contracts and wrong (0.1) for PCECORE-22NOV-TN0.1, so the ticker is the reliable source."""
-    m = mk["ticker"].str.extract(r"-T(N?)([\d.]+)$")
-    return np.where(m[0] == "N", -1.0, 1.0) * m[1].astype(float)
+    m = mk["ticker"].str.extract(r"-T(N|-)?([\d.]+)$")          # '-T0.3', '-TN0.1' and '-T-0.1' (newer CPI tickers)
+    return np.where(m[0].isin(["N", "-"]), -1.0, 1.0) * m[1].astype(float)
 
 
-def load_kalshi(markets_csv, quotes_csv, date_key, max_age_days=5):
+def load_kalshi(markets_csv, quotes_csv, date_key, max_age_days=5, when=None):
     """As of the close on the trade date, from the pulled files:
     bid, ask   target month x strike tables of the latest quote no older than max_age_days (staler quotes are dropped)
+    when       optional {target month: date} overriding the trade-date rule (e.g. the day before each CPI release)
     outcome    target month x strike table of Kalshi's settlement (1 = YES, 0 = NO; blank if not settled)"""
     mk = pd.read_csv(markets_csv)
     mk["target_month"] = target_month_of(mk)                   # recomputed from the ticker, whatever the file says
@@ -252,7 +255,9 @@ def load_kalshi(markets_csv, quotes_csv, date_key, max_age_days=5):
     q = pd.read_csv(quotes_csv, parse_dates=["date"]).merge(mk[["ticker", "target_month", "strike"]], on="ticker")
     bid, ask = {}, {}
     for (t, k), g in q.groupby(["target_month", "strike"]):
-        td = trade_date(t, date_key)
+        td = when.get(t, pd.NaT) if when is not None else trade_date(t, date_key)
+        if pd.isna(td):
+            continue
         g = g[(g.date <= td) & (g.date >= td - pd.Timedelta(days=max_age_days))].sort_values("date")
         if len(g):
             bid.setdefault(t, {})[round(float(k), 2)] = g["yes_bid"].iloc[-1]
