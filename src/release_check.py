@@ -57,7 +57,7 @@ def main(argv=None):
     q = pd.read_csv(md / "kalshi_KXPCECORE_quotes.csv", parse_dates=["date"]).merge(mk[["ticker", "tm", "k"]], on="ticker")
     px = pd.read_csv(md / "etf_prices.csv", parse_dates=["Date"], index_col="Date").sort_index()
 
-    release = pd.to_datetime(mk.close_time, utc=True).dt.tz_convert("America/New_York").groupby(mk.tm).min()
+    release = pd.to_datetime(mk.close_time, utc=True, format="ISO8601").dt.tz_convert("America/New_York").groupby(mk.tm).min()
     release = release[(release.index >= WINDOW[0]) & (release.index <= WINDOW[1])]
     rel_day = {t: d.tz_localize(None).normalize() for t, d in release.items()}
 
