@@ -1,0 +1,6 @@
+test,stat,p,p_holm,pass_1,pass_2,pass_3,pass_4,PASSES
+1 services -> PCE services (day 19),RMSE 0.202 -> 0.184,0.2462407461108224,0.9849629844432896,True,False,True,True,False
+2 FSBI -> Kalshi surprise (day 19),corr -0.12 (n=24),0.5884,1.0,True,False,False,True,False
+"3 regional FSBI -> regional CPI (day 5, pooled)",RMSE 0.421 -> 0.429,0.1576612758864724,0.788306379432362,False,False,False,False,False
+4 direction / big months (12 series pooled),Brier 0.196 -> 0.196,0.9922180794572708,1.0,True,False,True,False,False
+5 FSBI -> advance retail sales (day 5),RMSE 0.583 -> 0.587,0.9061333769454548,1.0,False,False,True,False,False

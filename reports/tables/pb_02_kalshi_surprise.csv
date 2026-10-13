@@ -1,0 +1,7 @@
+date,FSBI column,n,corr,perm_p
+day19,fsbi_sales_mom_sa,24,-0.11753308386141392,0.5884
+day19,fsbi_txn_mom_sa,24,-0.4373943528810329,0.0341
+day19,fsbi_sales_yoy_nsa,24,0.08405354924930628,0.6911
+day5,fsbi_sales_mom_sa,21,-0.1495948669902694,0.5141
+day5,fsbi_txn_mom_sa,21,-0.5067103746379867,0.0198
+day5,fsbi_sales_yoy_nsa,21,-0.1634095061947138,0.48645

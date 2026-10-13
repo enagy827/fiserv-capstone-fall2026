@@ -109,6 +109,17 @@ On Windows, write the paths out instead of using `$D`. `--rule fixed` (on `run_p
 
 Outputs (all under `reports/`): `tables/p4_01_trades` (every contract trade), `p4_02_summary` (Strategy 1 metrics, bootstrap and verdict per arm and market), `p4_03_skill_dial`, `p4_04_market_noise`, `p4_05_oracle` (upper bound only), `p4_06_sector_summary` and `p4_07_sector_months` (Strategy 3), `p4_08_release_day` and `p4_09_release_corr` (Strategy 2), figures `p4_01_equity`, `p4_02_skill_dial` (each also as `_kalshi`) and `p4_03_sector_equity`, and `p4_results_summary.md`. Runs are deterministic (fixed seeds): re-running from a clean checkout reproduced every committed table exactly.
 
+## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
+
+`notebooks/03_bonus_fsbi.ipynb` (source `03_bonus_fsbi.py`, helpers in `src/bonus_helpers.py`) tests five angles Phases 2 and 3 did not cover: FSBI services sectors vs PCE services, FSBI vs Kalshi's forecast miss, regional FSBI vs regional CPI, direction and big-month calls, and FSBI vs the advance retail sales report. Tests and pass criteria are fixed in the notebook header. It needs the regional CPI pull first:
+
+```
+python src/acquire_bonus.py            # 4 Census-region CPI series into data/fred_raw/<date>_bonus/ (needs FRED_API_KEY)
+jupytext --to ipynb notebooks/03_bonus_fsbi.py   # only if you edited the .py
+```
+
+Then run the notebook top to bottom (about a minute). Outputs: `reports/tables/pb_*.csv`, `reports/figures/pb_01_summary.png`; write-up `reports/bonus_report.md`.
+
 ## Folder layout
 
 ```
