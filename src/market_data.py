@@ -190,7 +190,7 @@ def target_month_of(mk):
     close month - 1 when the ticker has no month code (release delays, e.g. the 2025 shutdown, break that rule)."""
     code = mk["ticker"].str.extract(r"-(\d{2})([A-Z]{3})-")
     from_ticker = pd.to_datetime("20" + code[0] + code[1].str.title(), format="%Y%b", errors="coerce")
-    fallback = (pd.to_datetime(mk["close_time"], utc=True).dt.tz_localize(None).dt.to_period("M") - 1).dt.to_timestamp()
+    fallback = (pd.to_datetime(mk["close_time"], utc=True, format="ISO8601").dt.tz_localize(None).dt.to_period("M") - 1).dt.to_timestamp()
     return from_ticker.fillna(fallback)
 
 
