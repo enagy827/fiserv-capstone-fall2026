@@ -1,0 +1,13 @@
+pair,role,window,first,last,trades,total_return_pct,mean_trade_pct,win_rate,sharpe_ann,max_drawdown_pct,always_long_return_pct,random_timing_pctile,random_timing_p,p_loss,ret_p5,ret_p95,longs,p_holm,criteria_met,verdict
+retail: XRT-SPY,primary,headline (Jul 2022 on),2022-07-01,2026-08-01,49,-8.8257,-0.1789,0.4694,-0.4462,12.901,-10.7466,32.64,0.6736,0.8642,-21.0803,4.7589,22,0.8732,2,no edge (2/5 criteria)
+retail: XRT-SPY,primary,Strategy 3 window (Aug 2024 - Jul 2026),2024-08-01,2026-07-01,23,-4.8432,-0.2079,0.4783,-0.5691,6.4808,-4.3225,35.78,0.6422,0.8616,-13.561,2.3275,12,,1,robustness: no edge (1/5 criteria)
+retail: XRT-SPY,primary,full sample,2020-02-01,2026-08-01,62,-13.1838,-0.2185,0.4355,-0.5515,16.4757,-14.4951,23.72,0.7628,0.9412,-26.8937,0.8918,30,,2,robustness: no edge (2/5 criteria)
+total: XLY-XLP,primary,headline (Jul 2022 on),2022-07-01,2026-08-01,49,5.0813,0.1148,0.4898,0.2377,10.7799,9.0275,86.06,0.1394,0.3482,-13.1667,26.7452,21,0.4182,2,no edge (2/5 criteria)
+total: XLY-XLP,primary,Strategy 3 window (Aug 2024 - Jul 2026),2024-08-01,2026-07-01,23,4.8869,0.2254,0.5217,0.4028,8.3634,4.0212,78.94,0.2106,0.2874,-8.7196,21.7986,11,,3,robustness: no edge (3/5 criteria)
+total: XLY-XLP,primary,full sample,2020-02-01,2026-08-01,78,-6.6861,-0.0739,0.4872,-0.1481,15.8324,-1.0203,56.2,0.438,0.5916,-27.8298,24.5701,37,,1,robustness: no edge (1/5 criteria)
+construction: XHB-SPY,primary,headline (Jul 2022 on),2022-07-01,2026-08-01,49,-5.1727,-0.0956,0.4898,-0.2067,9.8792,3.256,56.34,0.4366,0.7526,-21.0961,9.7537,20,0.8732,1,no edge (1/5 criteria)
+construction: XHB-SPY,primary,Strategy 3 window (Aug 2024 - Jul 2026),2024-08-01,2026-07-01,23,-1.0949,-0.0259,0.6087,-0.0421,9.329,2.169,57.3,0.427,0.6024,-15.8467,11.6862,11,,1,robustness: no edge (1/5 criteria)
+construction: XHB-SPY,primary,full sample,2020-02-01,2026-08-01,78,-12.6158,-0.1602,0.4615,-0.3508,16.8873,10.9608,50.7,0.493,0.839,-28.9112,8.1849,30,,1,robustness: no edge (1/5 criteria)
+construction: ITB-SPY,robustness,headline (Jul 2022 on),2022-07-01,2026-08-01,49,-1.0339,-0.0053,0.5918,-0.0101,10.3005,-0.7251,67.02,0.3298,0.609,-19.1308,16.4409,20,,1,robustness: no edge (1/5 criteria)
+construction: ITB-SPY,robustness,Strategy 3 window (Aug 2024 - Jul 2026),2024-08-01,2026-07-01,23,0.9187,0.0675,0.6522,0.0976,10.3005,-0.8326,63.06,0.3694,0.5234,-15.9183,15.8772,11,,3,robustness: no edge (3/5 criteria)
+construction: ITB-SPY,robustness,full sample,2020-02-01,2026-08-01,78,-7.4995,-0.083,0.5256,-0.1568,13.4091,4.7414,62.9,0.371,0.6606,-27.4064,19.4581,30,,1,robustness: no edge (1/5 criteria)

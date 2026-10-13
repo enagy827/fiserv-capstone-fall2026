@@ -149,3 +149,15 @@ These are suggestions for the team to confirm. They follow from tables p3_03, p3
 1. The Phase 2 questions stand: whether any FSBI series is available before the 1st (a flash or weekly series), the effect of the Jan 2026 outlet-count update, and the 2006 history extension.
 2. **The history extension matters even more now.** The hold-out is 25 months and the model choice is made on 12, so the choice between model families cannot be made reliably. Roughly three times as much history would make both the DM tests and the model choice meaningful.
 3. Whether the real (inflation-adjusted) FSBI index is deflated with CPI. The one FSBI column Lasso keeps for day-19 PCEPI is the implied price index, so the answer decides whether that column is signal or a copy of CPI.
+
+## 9. CPI extension (Oct 13, Phase 4 redo Part 2)
+
+Fiserv's Oct 13 direction adds strategies that trade before CPI is published, so the same bake-off was run for **CPI and core CPI MoM on day 5** (CPI for month t is not out yet; FSBI is). Run with `python src/run_phase3.py --cpi --jobs 2` (160 configurations, all nine model families, both pandemic variants, about 12 minutes); checked with `python src/validate_phase3.py --cpi` (38 of 38 pass, including the scramble tests on the CPI rows and the tie-back to Phase 2's table 08 for CPI). Tables `reports/tables/p3_cpi_*.csv`, figures `reports/figures/p3_cpi_*.png`, summary `reports/p3_cpi_results_summary.md`. Test window Jul 2023 to Aug 2026, 35 months (Oct 2025 has no CPI).
+
+**FSBI does not help forecast CPI either.**
+- The best FSBI candidate against the best non-FSBI candidate, picked on Jul 2023 to Jun 2024 and compared on the 23-month hold-out: DM p = 0.49 (CPI) and 0.86 (core CPI) (`p3_cpi_03`).
+- Same model with and without FSBI (`p3_cpi_02`, first release, 60 comparisons): FSBI significantly better in 3 (all on core CPI with the pandemic dummy: Prophet and two Random Forest runs), significantly worse in 9. At p < 0.10, chance alone gives about 6 "wins". For core CPI the median change from adding the FSBI core is −1.2%, too small to matter.
+
+**CPI is barely forecastable on day 5 from anything.** Over the full window the best model for CPI (Random Forest on history plus public data, RMSE 0.210) beats the training mean (0.232) by 10% (`p3_cpi_01`), and not significantly on the hold-out (DM p = 0.35, `p3_cpi_03`). For core CPI nothing does better than the mean (0.100). That fits the Phase 2 benchmark table.
+
+**Models used downstream.** By the team's Oct 13 decision (`docs/phase4_spec.md` 12.1) the strategies use the fixed models set before this run: Lasso on own lags plus day-5 public data (CPI RMSE 0.226, core 0.100), Lasso plus the FSBI core, and the training mean. Phase 3's selection rule is reported for completeness (`p3_cpi_04`) but not used: it would pick Random Forest for CPI and OLS with the pandemic dummy for core CPI, and the core CPI pick loses to the mean on the hold-out (0.112 vs 0.102). The Part 1 contract strategy (`p4b_*`) uses the same Lasso as this run.

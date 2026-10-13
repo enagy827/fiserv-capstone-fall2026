@@ -1,0 +1,3 @@
+date,target,n_select,n_holdout,best_nonFSBI_picked_on_selection,nonFSBI_RMSE_select,nonFSBI_RMSE_holdout,best_FSBI_picked_on_selection,FSBI_RMSE_select,FSBI_RMSE_holdout,mean_RMSE_holdout,DM_stat_holdout,DM_p_holdout,nonFSBI_vs_mean_DM_stat_holdout,nonFSBI_vs_mean_DM_p_holdout,FSBI_vs_mean_DM_stat_holdout,FSBI_vs_mean_DM_p_holdout,verdict
+day5,CPI MoM,12,23,RandomForest | AR+public | exclude,0.1854,0.2216,XGBoost | AR+public+FSBI | exclude,0.1878,0.2313,0.2458,0.7032,0.4893,-0.9452,0.3548,-1.0918,0.2867,no evidence FSBI helps
+day5,Core CPI MoM,12,23,OLS | AR+public | dummy,0.0698,0.1121,GradientBoosting | AR+public+FSBI | dummy,0.0643,0.1137,0.1023,0.1761,0.8618,0.9266,0.3642,1.3426,0.1931,no evidence FSBI helps

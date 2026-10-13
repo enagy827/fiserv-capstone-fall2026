@@ -1,0 +1,6 @@
+check,passed,detail
+every entry is on or after the 2nd of the month after the target month (FSBI is out on the 1st),True,91 windows
+every exit is a trading day strictly before that month's CPI release,True,
+no window for Oct 2025 (no CPI release during the shutdown),True,
+the signal for a month does not change when every later FSBI value is scrambled,True,
+returns use only prices from entry to exit (recomputed from the price file),True,

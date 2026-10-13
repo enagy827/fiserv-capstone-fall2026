@@ -3,6 +3,7 @@ Phase 3 validation: automated checks that the modeling results obey the rules in
 
     python src/validate_phase3.py                 # after python src/run_phase3.py
     python src/validate_phase3.py --root /tmp/fake_root     # against the synthetic smoke-test root
+    python src/validate_phase3.py --cpi                     # the CPI run (p3_cpi_* tables, Phase 4 redo Part 2)
 
 Checks
   A. Feature sets contain no column flagged leakage_risk = high / use_in_baseline = no in feature_dictionary.csv.
@@ -41,10 +42,13 @@ def check(name, ok, detail=""):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--cpi", action="store_true", help="check the CPI run (p3_cpi_* tables)")
     args = ap.parse_args(argv)
+    R.configure(args.cpi)
+    P = R.PREFIX
     root = Path(args.root)
     tab = root / "reports" / "tables"
-    print("Phase 3 validation")
+    print("Phase 3 validation" + (" (CPI targets)" if args.cpi else ""))
     frames = R.build_frames(root)
     wide = {"day19": M.wide_pools("pce", root), "day5": M.wide_pools("cpi", root)}
     dic = load_dictionary(root)
@@ -65,7 +69,7 @@ def main(argv=None):
     print("B/C. look-ahead and fit-on-training-only")
     models = [m for m in M.available_models() if m in ("Ridge", "Lasso", "GradientBoosting", "SARIMAX", "Prophet")]
     t = pd.Timestamp("2024-03-01")
-    for date, base in (("day19", "pcepilfe"), ("day5", "pce")):
+    for date, base in ((("day5", "cpiaucsl"), ("day5", "cpilfesl")) if args.cpi else (("day19", "pcepilfe"), ("day5", "pce"))):
         df = frames[date]
         tgt = M.target_col(base)
         spec = M.feature_sets(df, date, base)["AR+public+FSBI"]
@@ -88,17 +92,17 @@ def main(argv=None):
 
     # ---- D, E. outputs
     print("D/E. output tables")
-    need = ["p3_predictions", "p3_01_metrics", "p3_02_ablation", "p3_03_selection", "p3_04_final_models",
-            "p3_05_live_forecast", "p3_06_coverage"]
+    need = [P + n for n in ["predictions", "01_metrics", "02_ablation", "03_selection", "04_final_models",
+                            "05_live_forecast", "06_coverage"]]
     have = {n: (tab / f"{n}.csv").exists() for n in need}
     check("all Phase 3 tables exist (run src/run_phase3.py first)", all(have.values()), ", ".join(n for n, v in have.items() if not v))
-    if not have["p3_predictions"]:
+    if not have[P + "predictions"]:
         return finish()
-    preds = pd.read_csv(tab / "p3_predictions.csv", parse_dates=["t"])
-    met = pd.read_csv(tab / "p3_01_metrics.csv")
+    preds = pd.read_csv(tab / f"{P}predictions.csv", parse_dates=["t"])
+    met = pd.read_csv(tab / f"{P}01_metrics.csv")
     key = ["date", "base", "vintage", "variant", "set", "model", "t"]
     check("no duplicate forecasts", not preds.duplicated(key).any())
-    check("no missing forecasts or actuals in p3_predictions.csv", preds[["pred", "y"]].notna().all().all())
+    check(f"no missing forecasts or actuals in {P}predictions.csv", preds[["pred", "y"]].notna().all().all())
     check("every forecast is for a month on or after the test start", (preds.t >= M.TEST_START).all())
     n_ok = met.groupby(["date", "target", "vintage", "training"])["n"].nunique().max() == 1
     check("every model in a group is scored on the same number of months", n_ok)
@@ -133,9 +137,11 @@ def main(argv=None):
 
     # ---- G. final models and live forecasts
     print("G. final models and live forecasts")
-    sel = pd.read_csv(tab / "p3_03_selection.csv")
-    fin = pd.read_csv(tab / "p3_04_final_models.csv")
-    live = pd.read_csv(tab / "p3_05_live_forecast.csv", parse_dates=["target_month", "last_published_target_month"])
+    sel = pd.read_csv(tab / f"{P}03_selection.csv")
+    fin = pd.read_csv(tab / f"{P}04_final_models.csv")
+    lf = tab / f"{P}05_live_forecast.csv"
+    live = (pd.read_csv(lf, parse_dates=["target_month", "last_published_target_month"]) if lf.stat().st_size > 2
+            else pd.DataFrame(columns=["target_month", "last_published_target_month", "forecast"]))   # no unpublished month
     rule = (sel.DM_stat_holdout < 0) & (sel.DM_p_holdout < R.DM_ALPHA)
     check("final model uses FSBI only where hold-out DM p < 0.10 with lower error",
           len(fin) == len(sel) and (fin.uses_FSBI.to_numpy() == rule.to_numpy()).all())
