@@ -39,8 +39,10 @@ TEST_START = "2023-07-01"
 SELECTION_END = "2024-06-01"          # selection window Jul 2023 - Jun 2024; hold-out = Jul 2024 onward
 
 # own-history column stem for each PCE target; target column is y_<base>_mom_<vintage>
-AR_STEM = {"pce": "pce_mom", "pcepi": "pcepi_mom", "pcepilfe": "pcepilfe_mom"}
-LABEL = {"pce": "PCE spending MoM", "pcepi": "PCEPI MoM", "pcepilfe": "Core PCEPI MoM"}
+AR_STEM = {"pce": "pce_mom", "pcepi": "pcepi_mom", "pcepilfe": "pcepilfe_mom",
+           "cpiaucsl": "cpiaucsl_mom", "cpilfesl": "cpilfesl_mom"}           # CPI targets: Phase 4 redo, Part 2 (day 5 only)
+LABEL = {"pce": "PCE spending MoM", "pcepi": "PCEPI MoM", "pcepilfe": "Core PCEPI MoM",
+         "cpiaucsl": "CPI MoM", "cpilfesl": "Core CPI MoM"}
 # public indicators for month t besides FSBI (Phase 2, section 3)
 PUBLIC = {"day19": ["cpiaucsl_mom_l0", "cpilfesl_mom_l0", "rsafs_mom_l0"],
           "day5": ["cpiaucsl_mom_l1", "cpilfesl_mom_l1", "rsafs_mom_l1"]}

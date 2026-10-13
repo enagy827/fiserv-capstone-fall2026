@@ -1,0 +1,9 @@
+date,target,vintage,training,n_months,first,last,dropped_models
+day5,CPI MoM,first,dummy,35,2023-07-01,2026-08-01,
+day5,CPI MoM,first,exclude,35,2023-07-01,2026-08-01,
+day5,CPI MoM,latest,dummy,35,2023-07-01,2026-08-01,
+day5,CPI MoM,latest,exclude,35,2023-07-01,2026-08-01,
+day5,Core CPI MoM,first,dummy,35,2023-07-01,2026-08-01,
+day5,Core CPI MoM,first,exclude,35,2023-07-01,2026-08-01,
+day5,Core CPI MoM,latest,dummy,35,2023-07-01,2026-08-01,
+day5,Core CPI MoM,latest,exclude,35,2023-07-01,2026-08-01,

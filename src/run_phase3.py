@@ -5,6 +5,8 @@ Phase 3 runner: the model bake-off and the FSBI ablation for PCE targets.
     python src/run_phase3.py --quick         # fewer models, 'exclude' training only: a fast check that everything runs
     python src/run_phase3.py --jobs 4        # parallel across configurations (default: all but one core)
     python src/run_phase3.py --evaluate-only # no fitting: rebuild tables, figures and summary from p3_predictions.csv
+    python src/run_phase3.py --cpi           # Phase 4 redo, Part 2: the same bake-off for CPI and core CPI on day 5,
+                                             # written to p3_cpi_* (tables, figures, p3_cpi_results_summary.md)
 
 Needs data/processed/ (python run_all.py first). Writes, under reports/:
     tables/p3_predictions.csv         every out-of-sample forecast (one row per month x model x set x variant). PHASE 4 INPUT.
@@ -48,6 +50,15 @@ VARIANTS = ["exclude", "dummy"]
 FSBI_SETS = {"AR+public+FSBI": "AR+public", "AR+public+FSBI(NSA)": "AR+public", "WIDE+FSBI": "WIDE-noFSBI"}
 HAS_FSBI = set(FSBI_SETS)
 DM_ALPHA = 0.10
+PREFIX = "p3_"                                                 # "p3_cpi_" with --cpi (Phase 4 redo, Part 2)
+
+
+def configure(cpi=False):
+    """--cpi: the same bake-off for CPI and core CPI on the day-5 table (before CPI for month t is published).
+    Outputs go to p3_cpi_* so the PCE tables stay untouched."""
+    global DATES, BASES, PREFIX
+    if cpi:
+        DATES, BASES, PREFIX = ["day5"], ["cpiaucsl", "cpilfesl"], "p3_cpi_"
 
 
 # ------------------------------------------------------------------ data
@@ -252,6 +263,12 @@ def live_forecasts(frames, final, wide):
 C1, C2, GREY, INK2 = "#2a78d6", "#eb6834", "#8a8984", "#52514e"
 
 
+def _grid(n, height):
+    """2 x 3 panels for the six PCE combinations; one row for the two CPI ones."""
+    rows, cols = (2, 3) if n > 3 else (1, n)
+    return dict(nrows=rows, ncols=cols, figsize=(4 * cols, height * rows / 2), squeeze=False)
+
+
 def make_figures(abl, met, sel, cache, fig_dir):
     import matplotlib
     matplotlib.use("Agg")
@@ -263,32 +280,38 @@ def make_figures(abl, met, sel, cache, fig_dir):
     # 1. ablation: change in RMSE when FSBI core is added, by model
     a = abl[(abl.vintage == "first") & (abl.fsbi_set == "AR+public+FSBI") & (abl.training == "exclude")]
     if len(a):
-        fig, axes = plt.subplots(2, 3, figsize=(12, 6), sharex=True)
+        fig, axes = plt.subplots(**_grid(len(combos), 6), sharex=True)
         for ax, (d, t) in zip(axes.ravel(), combos):
             s = a[(a.date == d) & (a.target == t)].sort_values("model")
             ax.barh(s.model, s.change_pct, color=[C2 if v > 0 else C1 for v in s.change_pct])
             for i, (v, p) in enumerate(zip(s.change_pct, s.DM_p)):
                 ax.text(v, i, " *" if (np.isfinite(p) and p < DM_ALPHA) else "", va="center")
             ax.axvline(0, color=INK2, lw=0.8); ax.invert_yaxis(); ax.set_title(f"{d}: {t}")
+        for ax in axes.ravel()[len(combos):]:
+            ax.axis("off")
         fig.supxlabel("% change in RMSE from adding the FSBI core columns (positive = worse; * = DM p < 0.10); "
                       "pandemic rows excluded from training", fontsize=8.5)
-        fig.tight_layout(); fig.savefig(fig_dir / "p3_01_ablation.png", bbox_inches="tight", facecolor="white"); plt.close(fig)
+        fig.tight_layout(); fig.savefig(fig_dir / f"{PREFIX}01_ablation.png", bbox_inches="tight", facecolor="white"); plt.close(fig)
     # 2. RMSE by model on the two core sets
     m = met[(met.vintage == "first") & (met.training == "exclude") & met.set.isin(["-", "AR", "AR+public", "AR+public+FSBI"])]
     if len(m):
-        fig, axes = plt.subplots(2, 3, figsize=(12, 7), sharex=False)
+        fig, axes = plt.subplots(**_grid(len(combos), 7), sharex=False)
         for ax, (d, t) in zip(axes.ravel(), combos):
             s = m[(m.date == d) & (m.target == t)].copy()
             s["lab"] = s.model + np.where(s.set.isin(["-", "AR"]), "", " (" + s.set.str.replace("AR+public", "pub", regex=False) + ")")
             s = s.sort_values("RMSE")
             ax.barh(s.lab, s.RMSE, color=[C2 if f else (GREY if st in ("-", "AR") else C1) for f, st in zip(s.has_FSBI, s.set)])
             ax.invert_yaxis(); ax.set_title(f"{d}: {t}"); ax.tick_params(axis="y", labelsize=7)
+        for ax in axes.ravel()[len(combos):]:
+            ax.axis("off")
         fig.supxlabel("Out-of-sample RMSE, pp (grey: history only, blue: + public data, orange: + FSBI core); lower is better",
                       fontsize=8.5)
-        fig.tight_layout(); fig.savefig(fig_dir / "p3_02_rmse.png", bbox_inches="tight", facecolor="white"); plt.close(fig)
+        fig.tight_layout(); fig.savefig(fig_dir / f"{PREFIX}02_rmse.png", bbox_inches="tight", facecolor="white"); plt.close(fig)
     # 3. hold-out forecasts: best non-FSBI vs best FSBI vs actual
     if cache:
-        fig, axes = plt.subplots(2, 3, figsize=(12, 6))
+        fig, axes = plt.subplots(**_grid(len(DATES) * len(BASES), 6))
+        for ax in axes.ravel()[len(DATES) * len(BASES):]:
+            ax.axis("off")
         for ax, (d, b) in zip(axes.ravel(), [(d, b) for d in DATES for b in BASES]):
             if (d, b) not in cache:
                 ax.axis("off"); continue
@@ -298,7 +321,7 @@ def make_figures(abl, met, sel, cache, fig_dir):
             ax.plot(W.index[hold], W.loc[hold, b_fs], color=C2, lw=1.2, label="best FSBI")
             ax.set_title(f"{d}: {M.LABEL[b]}"); ax.tick_params(axis="x", labelsize=7)
         axes[0, 0].legend(fontsize=7)
-        fig.tight_layout(); fig.savefig(fig_dir / "p3_03_holdout.png", bbox_inches="tight", facecolor="white"); plt.close(fig)
+        fig.tight_layout(); fig.savefig(fig_dir / f"{PREFIX}03_holdout.png", bbox_inches="tight", facecolor="white"); plt.close(fig)
 
 
 def md_table(df, floatfmt="{:.3f}"):
@@ -321,10 +344,11 @@ def write_summary(path, met, abl, sel, final, live, cov):
                median_change_pct=("change_pct", "median"), n_better=("change_pct", lambda s: int((s < 0).sum())),
                n_sig_better=("DM_p", lambda s: 0), best_p=("DM_p", "min")).reset_index().drop(columns="n_sig_better"))
     sig_better = ab[(ab.change_pct < 0) & (ab.DM_p < DM_ALPHA)][["date", "target", "training", "model", "change_pct", "DM_p"]]
-    txt = ["# Phase 3 results summary (auto-generated by src/run_phase3.py)\n",
+    txt = [f"# Phase 3 results summary{' (CPI targets, --cpi)' if PREFIX == 'p3_cpi_' else ''} (auto-generated by src/run_phase3.py)\n",
            f"Generated {time.strftime('%Y-%m-%d %H:%M')}. Every number comes from the CSVs in `reports/tables/`. "
            "RMSE and MAE are in percentage points (MoM). Test window Jul 2023 onward, first-release targets, "
            "every model scored on the same months. **This file has no interpretation: write that in the report.**\n",
+           f"Tables: `reports/tables/{PREFIX}*.csv`.\n",
            "## Best model with and without FSBI (core sets, pandemic excluded from training)\n", md_table(best_by),
            "## Ablation: same model with and without FSBI core, by target and date\n"
            "`median_change_pct` > 0 means adding FSBI raised the error; `n_better` counts model families where it lowered it.\n",
@@ -345,7 +369,9 @@ def main(argv=None):
     ap.add_argument("--evaluate-only", action="store_true",
                     help="skip fitting: rebuild every table, figure and the summary from reports/tables/p3_predictions.csv")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    ap.add_argument("--cpi", action="store_true", help="CPI and core CPI on day 5 instead of the PCE targets; writes p3_cpi_*")
     args = ap.parse_args(argv)
+    configure(args.cpi)
     root = Path(args.root)
     tab, fig = root / "reports" / "tables", root / "reports" / "figures"
     tab.mkdir(parents=True, exist_ok=True); fig.mkdir(parents=True, exist_ok=True)
@@ -363,19 +389,19 @@ def main(argv=None):
               f"wide pools: {len(wide[d]['nofsbi'])} public / {len(wide[d]['fsbi'])} with FSBI columns")
 
     if args.evaluate_only:
-        preds = pd.read_csv(tab / "p3_predictions.csv", parse_dates=["t"])
+        preds = pd.read_csv(tab / f"{PREFIX}predictions.csv", parse_dates=["t"])
     else:
         preds = run_all(frames, models, args.quick, args.jobs, wide)
-        preds.to_csv(tab / "p3_predictions.csv", index=False)
+        preds.to_csv(tab / f"{PREFIX}predictions.csv", index=False)
     met, abl, cov = metrics_tables(preds)
     sel, cache = selection_table(preds)
     final = final_models(sel, cache) if len(sel) else pd.DataFrame()
     live = live_forecasts(frames, final, wide) if len(final) else pd.DataFrame()
-    for name, d in [("p3_01_metrics", met), ("p3_02_ablation", abl), ("p3_03_selection", sel),
-                    ("p3_04_final_models", final), ("p3_05_live_forecast", live), ("p3_06_coverage", cov)]:
-        d.round(4).to_csv(tab / f"{name}.csv", index=False)
+    for name, d in [("01_metrics", met), ("02_ablation", abl), ("03_selection", sel),
+                    ("04_final_models", final), ("05_live_forecast", live), ("06_coverage", cov)]:
+        d.round(4).to_csv(tab / f"{PREFIX}{name}.csv", index=False)
     make_figures(abl, met, sel, cache, fig)
-    write_summary(root / "reports" / "p3_results_summary.md", met, abl, sel, final, live, cov)
+    write_summary(root / "reports" / f"{PREFIX}results_summary.md", met, abl, sel, final, live, cov)
     print(f"\nDONE in {time.time() - t0:.0f}s. Read reports/p3_results_summary.md, then run: python src/validate_phase3.py")
 
 

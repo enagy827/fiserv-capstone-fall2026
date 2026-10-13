@@ -1,0 +1,69 @@
+date,target,vintage,training,model,fsbi_set,without_FSBI,n,RMSE_without,RMSE_with,change_pct,DM_stat,DM_p
+day5,CPI MoM,first,dummy,GradientBoosting,AR+public+FSBI,AR+public,35,0.2365,0.2324,-1.7303,-0.2959,0.7691
+day5,CPI MoM,first,dummy,GradientBoosting,AR+public+FSBI(NSA),AR+public,35,0.2365,0.2309,-2.3836,-0.4195,0.6775
+day5,CPI MoM,first,dummy,Lasso,AR+public+FSBI,AR+public,35,0.2365,0.2278,-3.6558,-0.8164,0.42
+day5,CPI MoM,first,dummy,Lasso,AR+public+FSBI(NSA),AR+public,35,0.2365,0.2328,-1.5502,-0.5205,0.6061
+day5,CPI MoM,first,dummy,Lasso,WIDE+FSBI,WIDE-noFSBI,35,0.2381,0.2381,0.0,,
+day5,CPI MoM,first,dummy,OLS,AR+public+FSBI,AR+public,35,0.2367,0.2485,4.9816,2.7663,0.0091
+day5,CPI MoM,first,dummy,Prophet,AR+public+FSBI,AR+public,35,0.2307,0.235,1.8814,0.8376,0.4081
+day5,CPI MoM,first,dummy,RandomForest,AR+public+FSBI,AR+public,35,0.2289,0.2349,2.6211,0.6053,0.549
+day5,CPI MoM,first,dummy,RandomForest,WIDE+FSBI,WIDE-noFSBI,35,0.2259,0.2367,4.7795,3.2566,0.0026
+day5,CPI MoM,first,dummy,Ridge,AR+public+FSBI,AR+public,35,0.2272,0.2379,4.7108,1.8483,0.0733
+day5,CPI MoM,first,dummy,Ridge,AR+public+FSBI(NSA),AR+public,35,0.2272,0.2313,1.8135,0.6288,0.5337
+day5,CPI MoM,first,dummy,Ridge,WIDE+FSBI,WIDE-noFSBI,35,0.2313,0.232,0.3403,0.2074,0.837
+day5,CPI MoM,first,dummy,Ridge-P2,AR+public+FSBI,AR+public,35,0.2298,0.2379,3.5279,2.046,0.0486
+day5,CPI MoM,first,dummy,SARIMAX,AR+public+FSBI,AR+public,35,0.2381,0.2447,2.7646,1.4338,0.1608
+day5,CPI MoM,first,dummy,XGBoost,AR+public+FSBI,AR+public,35,0.2351,0.2412,2.5935,0.4322,0.6683
+day5,CPI MoM,first,exclude,GradientBoosting,AR+public+FSBI,AR+public,35,0.2258,0.2254,-0.1956,-0.0838,0.9337
+day5,CPI MoM,first,exclude,GradientBoosting,AR+public+FSBI(NSA),AR+public,35,0.2258,0.2241,-0.7682,-0.2479,0.8057
+day5,CPI MoM,first,exclude,Lasso,AR+public+FSBI,AR+public,35,0.2263,0.2286,0.9951,0.3715,0.7126
+day5,CPI MoM,first,exclude,Lasso,AR+public+FSBI(NSA),AR+public,35,0.2263,0.2286,0.9951,0.3715,0.7126
+day5,CPI MoM,first,exclude,Lasso,WIDE+FSBI,WIDE-noFSBI,35,0.2349,0.2552,8.6381,1.8243,0.0769
+day5,CPI MoM,first,exclude,OLS,AR+public+FSBI,AR+public,35,0.2354,0.2427,3.1388,2.3527,0.0246
+day5,CPI MoM,first,exclude,Prophet,AR+public+FSBI,AR+public,35,0.2436,0.2475,1.5789,0.6344,0.5301
+day5,CPI MoM,first,exclude,RandomForest,AR+public+FSBI,AR+public,35,0.2099,0.2116,0.8211,1.6451,0.1092
+day5,CPI MoM,first,exclude,RandomForest,WIDE+FSBI,WIDE-noFSBI,35,0.2258,0.2286,1.2308,1.9617,0.058
+day5,CPI MoM,first,exclude,Ridge,AR+public+FSBI,AR+public,35,0.2328,0.2331,0.1361,0.0385,0.9695
+day5,CPI MoM,first,exclude,Ridge,AR+public+FSBI(NSA),AR+public,35,0.2328,0.233,0.1112,0.0315,0.9751
+day5,CPI MoM,first,exclude,Ridge,WIDE+FSBI,WIDE-noFSBI,35,0.2402,0.2477,3.1303,1.8632,0.0711
+day5,CPI MoM,first,exclude,Ridge-P2,AR+public+FSBI,AR+public,35,0.2331,0.2353,0.9577,0.8282,0.4133
+day5,CPI MoM,first,exclude,SARIMAX,AR+public+FSBI,AR+public,35,0.237,0.241,1.6869,0.95,0.3488
+day5,CPI MoM,first,exclude,XGBoost,AR+public+FSBI,AR+public,35,0.2207,0.2173,-1.5296,-0.5087,0.6143
+day5,CPI MoM,latest,dummy,Lasso,AR+public+FSBI,AR+public,35,0.2203,0.2119,-3.7914,-1.1848,0.2443
+day5,CPI MoM,latest,dummy,Ridge,AR+public+FSBI,AR+public,35,0.21,0.2176,3.6305,1.6027,0.1183
+day5,CPI MoM,latest,exclude,Lasso,AR+public+FSBI,AR+public,35,0.2117,0.2117,0.0,,
+day5,CPI MoM,latest,exclude,Ridge,AR+public+FSBI,AR+public,35,0.2123,0.213,0.3411,0.8891,0.3802
+day5,Core CPI MoM,first,dummy,GradientBoosting,AR+public+FSBI,AR+public,35,0.1102,0.0996,-9.6815,-1.6117,0.1163
+day5,Core CPI MoM,first,dummy,GradientBoosting,AR+public+FSBI(NSA),AR+public,35,0.1102,0.1028,-6.742,-1.5636,0.1272
+day5,Core CPI MoM,first,dummy,Lasso,AR+public+FSBI,AR+public,35,0.1013,0.0978,-3.3982,-0.4874,0.6291
+day5,Core CPI MoM,first,dummy,Lasso,AR+public+FSBI(NSA),AR+public,35,0.1013,0.0944,-6.7549,-0.9616,0.3431
+day5,Core CPI MoM,first,dummy,Lasso,WIDE+FSBI,WIDE-noFSBI,35,0.1106,0.1106,0.0,,
+day5,Core CPI MoM,first,dummy,OLS,AR+public+FSBI,AR+public,35,0.0996,0.1036,3.997,0.6262,0.5354
+day5,Core CPI MoM,first,dummy,Prophet,AR+public+FSBI,AR+public,35,0.1543,0.1295,-16.0731,-4.0514,0.0003
+day5,Core CPI MoM,first,dummy,RandomForest,AR+public+FSBI,AR+public,35,0.1199,0.1042,-13.1424,-2.4837,0.0181
+day5,Core CPI MoM,first,dummy,RandomForest,WIDE+FSBI,WIDE-noFSBI,35,0.1073,0.1042,-2.843,-1.7577,0.0878
+day5,Core CPI MoM,first,dummy,Ridge,AR+public+FSBI,AR+public,35,0.0989,0.1004,1.4698,0.2261,0.8225
+day5,Core CPI MoM,first,dummy,Ridge,AR+public+FSBI(NSA),AR+public,35,0.0989,0.0958,-3.0971,-0.594,0.5565
+day5,Core CPI MoM,first,dummy,Ridge,WIDE+FSBI,WIDE-noFSBI,35,0.106,0.1024,-3.4411,-1.4787,0.1484
+day5,Core CPI MoM,first,dummy,Ridge-P2,AR+public+FSBI,AR+public,35,0.0986,0.0989,0.271,0.0581,0.954
+day5,Core CPI MoM,first,dummy,SARIMAX,AR+public+FSBI,AR+public,35,0.1115,0.1063,-4.6793,-0.6631,0.5117
+day5,Core CPI MoM,first,dummy,XGBoost,AR+public+FSBI,AR+public,35,0.1083,0.1012,-6.5895,-1.5491,0.1306
+day5,Core CPI MoM,first,exclude,GradientBoosting,AR+public+FSBI,AR+public,35,0.0998,0.1025,2.6953,1.0767,0.2892
+day5,Core CPI MoM,first,exclude,GradientBoosting,AR+public+FSBI(NSA),AR+public,35,0.0998,0.1011,1.3353,0.6113,0.5451
+day5,Core CPI MoM,first,exclude,Lasso,AR+public+FSBI,AR+public,35,0.1004,0.0994,-1.0382,-0.2835,0.7785
+day5,Core CPI MoM,first,exclude,Lasso,AR+public+FSBI(NSA),AR+public,35,0.1004,0.0994,-1.0101,-0.2753,0.7847
+day5,Core CPI MoM,first,exclude,Lasso,WIDE+FSBI,WIDE-noFSBI,35,0.1055,0.1055,0.0,,
+day5,Core CPI MoM,first,exclude,OLS,AR+public+FSBI,AR+public,35,0.1039,0.112,7.8544,2.1307,0.0404
+day5,Core CPI MoM,first,exclude,Prophet,AR+public+FSBI,AR+public,35,0.1363,0.1251,-8.2545,-1.5875,0.1217
+day5,Core CPI MoM,first,exclude,RandomForest,AR+public+FSBI,AR+public,35,0.1015,0.1001,-1.4372,-0.9298,0.359
+day5,Core CPI MoM,first,exclude,RandomForest,WIDE+FSBI,WIDE-noFSBI,35,0.1075,0.1069,-0.5089,-0.5635,0.5768
+day5,Core CPI MoM,first,exclude,Ridge,AR+public+FSBI,AR+public,35,0.099,0.1003,1.3439,0.815,0.4207
+day5,Core CPI MoM,first,exclude,Ridge,AR+public+FSBI(NSA),AR+public,35,0.099,0.1011,2.0842,1.2053,0.2364
+day5,Core CPI MoM,first,exclude,Ridge,WIDE+FSBI,WIDE-noFSBI,35,0.1086,0.1056,-2.7131,-1.4111,0.1673
+day5,Core CPI MoM,first,exclude,Ridge-P2,AR+public+FSBI,AR+public,35,0.1018,0.1024,0.6032,0.3112,0.7575
+day5,Core CPI MoM,first,exclude,SARIMAX,AR+public+FSBI,AR+public,35,0.1121,0.1195,6.6286,1.1514,0.2576
+day5,Core CPI MoM,first,exclude,XGBoost,AR+public+FSBI,AR+public,35,0.1053,0.1024,-2.8155,-1.0832,0.2863
+day5,Core CPI MoM,latest,dummy,Lasso,AR+public+FSBI,AR+public,35,0.0983,0.0916,-6.7827,-0.8863,0.3817
+day5,Core CPI MoM,latest,dummy,Ridge,AR+public+FSBI,AR+public,35,0.0963,0.0947,-1.6514,-0.3279,0.745
+day5,Core CPI MoM,latest,exclude,Lasso,AR+public+FSBI,AR+public,35,0.1016,0.1037,2.0846,0.7592,0.453
+day5,Core CPI MoM,latest,exclude,Ridge,AR+public+FSBI,AR+public,35,0.1026,0.105,2.3422,0.8113,0.4228

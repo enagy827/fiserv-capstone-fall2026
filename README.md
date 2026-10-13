@@ -122,6 +122,21 @@ python src/run_phase4b_cpi.py --market-dir data/market/2026-10-13       # about 
 
 Outputs `reports/tables/p4b_*.csv` and `reports/p4b_results_summary.md`; the script ends with its own timing and leakage checks (16).
 
+**Part 2, CPI forecasting models (Phase 3 extension):**
+
+```
+python src/run_phase3.py --cpi --jobs 2     # CPI and core CPI on day 5, all model families; about 12 minutes; writes p3_cpi_*
+python src/validate_phase3.py --cpi         # 38 checks
+```
+
+Write-up: section 9 of `reports/modeling_report.md`.
+
+**Part 3, FSBI sectors vs ETFs between the FSBI release and the CPI release (Strategy 5):**
+
+```
+python src/sector_window.py --prices data/market/2026-10-08/etf_prices.csv     # seconds; writes p4c_* and reports/p4c_results_summary.md
+```
+
 ## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
 
 `notebooks/03_bonus_fsbi.ipynb` (source `03_bonus_fsbi.py`, helpers in `src/bonus_helpers.py`) tests five angles Phases 2 and 3 did not cover: FSBI services sectors vs PCE services, FSBI vs Kalshi's forecast miss, regional FSBI vs regional CPI, direction and big-month calls, and FSBI vs the advance retail sales report. Tests and pass criteria are fixed in the notebook header. It needs the regional CPI pull first:

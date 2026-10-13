@@ -1,0 +1,3 @@
+date,base,target,final_model,final_set,final_training,uses_FSBI,holdout_RMSE,holdout_RMSE_training_mean,n_holdout,beats_training_mean_on_holdout,DM_stat_vs_mean_holdout,DM_p_vs_mean_holdout,reason
+day5,cpiaucsl,CPI MoM,RandomForest,AR+public,exclude,False,0.2216,0.2458,23,True,-0.9452,0.3548,no evidence FSBI helps
+day5,cpilfesl,Core CPI MoM,OLS,AR+public,dummy,False,0.1121,0.1023,23,False,0.9266,0.3642,no evidence FSBI helps
