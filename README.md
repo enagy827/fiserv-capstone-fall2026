@@ -109,6 +109,19 @@ On Windows, write the paths out instead of using `$D`. `--rule fixed` (on `run_p
 
 Outputs (all under `reports/`): `tables/p4_01_trades` (every contract trade), `p4_02_summary` (Strategy 1 metrics, bootstrap and verdict per arm and market), `p4_03_skill_dial`, `p4_04_market_noise`, `p4_05_oracle` (upper bound only), `p4_06_sector_summary` and `p4_07_sector_months` (Strategy 3), `p4_08_release_day` and `p4_09_release_corr` (Strategy 2), figures `p4_01_equity`, `p4_02_skill_dial` (each also as `_kalshi`) and `p4_03_sector_equity`, and `p4_results_summary.md`. Runs are deterministic (fixed seeds): re-running from a clean checkout reproduced every committed table exactly.
 
+## Phase 4 redo (Oct 13): before-CPI and after-CPI strategy sets
+
+Fiserv asked for one set of strategies that use FSBI between its release (the 1st) and the CPI release, and one after CPI. Rules and pass criteria: `docs/phase4_spec.md` section 12.
+
+**Part 1, FSBI vs Kalshi's CPI market:**
+
+```
+python src/market_data.py kalshi --series KXCPI --series KXCPICORE      # into data/market/<today>/
+python src/run_phase4b_cpi.py --market-dir data/market/2026-10-13       # about a minute; --quick skips the Monte Carlo
+```
+
+Outputs `reports/tables/p4b_*.csv` and `reports/p4b_results_summary.md`; the script ends with its own timing and leakage checks (16).
+
 ## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
 
 `notebooks/03_bonus_fsbi.ipynb` (source `03_bonus_fsbi.py`, helpers in `src/bonus_helpers.py`) tests five angles Phases 2 and 3 did not cover: FSBI services sectors vs PCE services, FSBI vs Kalshi's forecast miss, regional FSBI vs regional CPI, direction and big-month calls, and FSBI vs the advance retail sales report. Tests and pass criteria are fixed in the notebook header. It needs the regional CPI pull first:
