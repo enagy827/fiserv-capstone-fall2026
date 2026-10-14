@@ -101,6 +101,7 @@ Then, with `D=data/market/2026-10-08`:
 ```
 python src/run_phase4.py --kalshi $D/kalshi_KXPCECORE_markets.csv $D/kalshi_KXPCECORE_quotes.csv   # Strategy 1, about a minute
 python src/release_check.py --market-dir $D                                                          # Strategy 2 check, seconds
+python src/release_check_cpi.py --market-dir data/market/2026-10-13 --etf-prices $D/etf_prices.csv  # CPI release-day check (spec 12.5), seconds
 python src/sector_tilt.py --prices $D/etf_prices.csv                                                 # Strategy 3, about 6 minutes
 python src/validate_phase4.py                                                                        # automated checks (21)
 ```
@@ -176,6 +177,7 @@ src/market_data.py         Phase 4: Kalshi and ETF pulls, loaders
 src/trading.py             Phase 4: contract engine, sizing, settlement, Monte Carlo
 src/run_phase4.py          Phase 4: Strategy 1 (binary contracts)
 src/release_check.py       Phase 4: Strategy 2 feasibility check
+src/release_check_cpi.py   Phase 4 redo: CPI release-day check (spec 12.5)
 src/sector_tilt.py         Phase 4: Strategy 3 (sector tilt)
 src/validate_phase4.py     Phase 4: automated checks
 data/market/<date>/        Phase 4 market data pulls (not in git)
