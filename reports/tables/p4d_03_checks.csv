@@ -1,0 +1,9 @@
+check,passed,detail
+CPI MoM: every release is on a trading day,True,36/36
+CPI MoM: the 'day before' Kalshi quote date is strictly before the release date,True,"by construction: release date - 1 day, quotes on or before it"
+CPI MoM: no target month after the last print in p4b_04,True,last print 2026-08-01
+CPI MoM: no release for Oct 2025 (shutdown),True,
+Core CPI MoM: every release is on a trading day,True,36/36
+Core CPI MoM: the 'day before' Kalshi quote date is strictly before the release date,True,"by construction: release date - 1 day, quotes on or before it"
+Core CPI MoM: no target month after the last print in p4b_04,True,last print 2026-08-01
+Core CPI MoM: no release for Oct 2025 (shutdown),True,
