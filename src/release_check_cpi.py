@@ -7,7 +7,8 @@ The CPI version of Strategy 2's feasibility check (src/release_check.py does the
 strategy would take a position at the close before each CPI release and exit at the close on release day, betting
 that the print moves rates and consumer ETFs in the direction of the surprise. Before building it, ask:
 
-  1. Do ETFs move with the TRUE surprise? true surprise = CPI MoM first release minus the Kalshi-implied mean at the
+  1. Do ETFs move with the TRUE surprise? true surprise = CPI MoM print (first release rounded to one decimal, as BLS
+     reports it and Kalshi settles it, the same rule as Part 1's `reported`) minus the Kalshi-implied mean at the
      close the day before the release. If not, no forecast can make money from release-day moves.
   2. (context only, not judged) Does OUR day-5 signal (main-arm Lasso minus Kalshi-implied mean on day 5) line up
      with the true surprise?
@@ -38,6 +39,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import market_data as MD                                         # noqa: E402
 from bonus_helpers import holm                                   # noqa: E402
+
+
+def reported(y):
+    """MoM % rounded half-up to one decimal (as in run_phase4b_cpi.reported; kept here to avoid importing its Phase 1 deps)."""
+    return np.floor(np.asarray(y, float) * 10 + 0.5 + 1e-9) / 10
 
 ASSETS = ["SPY", "TLT", "IEF", "XRT", "XLY-XLP"]
 START = "2023-07-01"
@@ -84,11 +90,11 @@ def one_target(label, tg, market_dir, px, fc):
         on_day = i < len(r) and r.index[i] == d                  # release on a trading day (CPI always is)
         rows.append({"target": label, "target_month": t.date(), "release_et": rel[t].strftime("%Y-%m-%d %H:%M"),
                      "return_day": r.index[i].date() if i < len(r) else pd.NaT, "release_on_trading_day": on_day,
-                     "actual_first_release": y.get(t, np.nan), "kalshi_day_before": pre.get(t, np.nan),
+                     "actual_first_release": y.get(t, np.nan), "print": reported([y.get(t, np.nan)])[0], "kalshi_day_before": pre.get(t, np.nan),
                      "kalshi_day5": d5.get(t, np.nan), "our_forecast_day5": ours.get(t, np.nan),
                      **{f"ret_{c}": (r[c].iloc[i] if on_day else np.nan) for c in ASSETS}})
     D = pd.DataFrame(rows)
-    D["true_surprise"] = D.actual_first_release - D.kalshi_day_before
+    D["true_surprise"] = D["print"] - D.kalshi_day_before
     D["our_signal"] = D.our_forecast_day5 - D.kalshi_day5
     D = D[D.true_surprise.notna()].reset_index(drop=True)
 
@@ -170,7 +176,7 @@ def main(argv=None):
                "Holm adjustment across the 5 assets, so no forecast could profit from release-day moves.")
     md = ["# Phase 4 redo, Part 4: CPI release-day check (auto-generated)", "",
           "Produced by `python src/release_check_cpi.py`. Rules: `docs/phase4_spec.md` section 12.5, fixed before this "
-          "ran. True surprise = CPI MoM first release minus the Kalshi-implied mean at the close the day before the "
+          "ran. True surprise = CPI MoM print (first release, rounded to one decimal) minus the Kalshi-implied mean at the close the day before the "
           f"release. Spearman correlations, Holm-adjusted across the 5 assets, significance level {ALPHA}. CPI is the "
           "judged test; core CPI is robustness only. **This file has no interpretation beyond the pre-set verdict.**", "",
           "## Verdict (CPI MoM)", "", verdict, "",
