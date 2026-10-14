@@ -15,6 +15,7 @@ Options: --fsbi-dir PATH  --fred-dir PATH  --out-dir PATH
 How "available date" is decided
   observed  any series with a *_vintages.csv file (PCE and CPI families, PCE components, unemployment,
             retail sales): the first date FRED's archive (ALFRED) shows a real value for that month.
+  confirmed_by_fiserv  FSBI: the 1st of the following month (Fiserv, Sep 25, 2026); FSBI_LAG_DAYS below.
   assumed   everything else (and unemployment / retail sales if their vintage files are missing):
             month end + a fixed lag from ASSUMED_LAG_DAYS below. These are typical release timings,
             not measured; edit the numbers if Fiserv or the agencies say otherwise.
@@ -27,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 # ---------------------------------------------------------------- assumptions
-FSBI_LAG_DAYS = 3                # August 2026 results were published Sep 3 (seen once). VERIFY with Fiserv.
+FSBI_LAG_DAYS = 1                # CONFIRMED by Fiserv (Sep 25, 2026): published on the 1st of the following month.
 GDP_LAG_DAYS = 30                # advance estimate, about a month after quarter end
 ASSUMED_LAG_DAYS = {             # days after the end of the reference month
     "UNRATE": 7,                 # jobs report, first Friday of the next month
@@ -126,7 +127,7 @@ def build_calendar(fred_dir, grid, monthly):
         rows.append({"series_id": sid, "ref_period": d, "available_date": avail, "basis": basis,
                      "lag_days": (avail - month_end(d)).days if pd.notna(avail) else np.nan})
     for d in grid:
-        add("FSBI", d, month_end(d) + pd.Timedelta(days=FSBI_LAG_DAYS), "assumed")
+        add("FSBI", d, month_end(d) + pd.Timedelta(days=FSBI_LAG_DAYS), "confirmed_by_fiserv")
     pce_first = first_release_dates(fred_dir, "PCE")
     for sid in MONTHLY_FRED:
         if sid in OBSERVED or has_vintage(fred_dir, sid):

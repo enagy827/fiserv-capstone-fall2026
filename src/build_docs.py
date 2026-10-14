@@ -129,13 +129,13 @@ def main():
 
     D.append("## 1. Sources, units and publication timing\n")
     rows = [{"series": "FSBI (all measures)", "description": "Fiserv Small Business Index, national and by state / metro / sector", "units": "index (Jan 2019 = ~100) and %",
-             "adjustment": "SA and NSA both provided", "last month": f"{nat.index.max():%Y-%m}", "publication delay": "3 days, ASSUMED (seen once: Aug 2026 published Sep 3); real-index timing unconfirmed"}]
+             "adjustment": "SA and NSA both provided", "last month": f"{nat.index.max():%Y-%m}", "publication delay": "1st of the following month (confirmed by Fiserv, Sep 25, 2026); real-index timing unconfirmed"}]
     for sid, r in manifest.iterrows():
         rows.append({"series": sid, "description": r["fred_title"], "units": r["units"], "adjustment": r["seasonal_adjustment"],
                      "last month": (f"{pd.Timestamp(r['last_date']):%Y}-Q{pd.Timestamp(r['last_date']).quarter}" if r["frequency"] != "Monthly" else str(r["last_date"])[:7]),
                      "publication delay": lag_text(sid)})
     D.append(md_table(pd.DataFrame(rows)) + "\n")
-    D.append("Where the basis is 'observed first release', the date is the first time FRED's archive (ALFRED) shows a value for that month. 'assumed' means a typical lag set in `src/build_monthly_national.py`.\n")
+    D.append("Where the basis is 'observed first release', the date is the first time FRED's archive (ALFRED) shows a value for that month. 'confirmed_by_fiserv' is FSBI's release on the 1st, as Fiserv told us on Sep 25, 2026. 'assumed' means a typical lag set in `src/build_monthly_national.py`.\n")
 
     D.append("## 2. `data/interim/monthly_national.csv`\n\nOne row per month, January 2019 to August 2026 (92 rows). US, all sectors, plus the monthly FRED series. Current (latest revised) values; use the vintage files or the feature tables for real-time values.\n")
     rows = []
@@ -143,7 +143,7 @@ def main():
         if c.startswith("fsbi_"):
             d, u = describe_fsbi(c)
             rows.append({"column": c, "description": d, "unit": u, "source": "Fiserv FSBI download (US / ALL / ALL)",
-                         "publication delay": "3 days (assumed)" + ("; timing of real index unconfirmed" if "real" in c else "")})
+                         "publication delay": "1st of following month (confirmed)" + ("; timing of real index unconfirmed" if "real" in c else "")})
         else:
             sid = c.upper()
             rows.append({"column": c, "description": manifest.loc[sid, "fred_title"], "unit": manifest.loc[sid, "units"], "source": f"FRED {sid}",
@@ -246,7 +246,7 @@ def main():
 
     Q.append("## 9. Known limitations\n")
     Q.append("1. **Restated history.** Fiserv rebuilt the index in December 2025 (NAICS 6 detail, new bias controls, sharper seasonal adjustment). Our file is the restated history, not what was published in real time. Seasonal adjustment also rewrites history whenever factors are re-estimated. Backtests on SA features may be too optimistic; NSA YoY features are included as a check.\n"
-             "2. **Assumed publication lags** remain for FSBI (3 days, seen once), consumer sentiment (28), fed funds and the 10-year yield (1). Everything else is measured from FRED's archive.\n"
+             "2. **Assumed publication lags** remain for consumer sentiment (28), fed funds and the 10-year yield (1). Everything else is measured from FRED's archive. FSBI's release on the 1st of the following month was confirmed by Fiserv on Sep 25, 2026.\n"
              "3. **Short history for the outcomes:** about 75 usable months (April 2020 onward for complete FSBI features), of which 2020 to 2022 are pandemic-distorted.\n"
              "4. **Breadth features are equal-weighted** across the 50 states; no sales weights are available.\n"
              "5. **No NAICS 6 history** beyond a six-month US sample.\n"

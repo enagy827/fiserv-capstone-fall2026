@@ -238,10 +238,10 @@ def build_table(cfg, day, ctx):
             c = f"fsbi_{m}_{kind}_sa"
             add(c, nat_i[c], "FSBI",
                 f"{m} {kind.upper()} % (SA), national, month t" + (" (implied price index = nominal / real x 100)" if m == "implied" else ""),
-                "known at origin (assumed FSBI release 3 days after month end)" + ("; real-index timing UNCONFIRMED" if m in ("realsales", "implied") else ""))
+                "known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv)" + ("; real-index timing UNCONFIRMED" if m in ("realsales", "implied") else ""))
     for m in NSA_MEASURES:
         c = f"fsbi_{m}_yoy_nsa"
-        add(c, nat_i[c], "FSBI NSA", f"{m} YoY % (NOT seasonally adjusted), national, month t", "known at origin (assumed FSBI release 3 days after month end)")
+        add(c, nat_i[c], "FSBI NSA", f"{m} YoY % (NOT seasonally adjusted), national, month t", "known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv)")
     for name, ser in ctx["nat_feat"].items():
         cols[name] = ser
     for spec in ctx["nat_specs"]:

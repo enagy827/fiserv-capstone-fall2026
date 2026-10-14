@@ -76,7 +76,7 @@ Flags mark unusual values, not confirmed errors, and no value was changed. The r
 | CPIAUCSL | observed_first_release | 91 | 10 | 12 | 24 |
 | CPILFESL | observed_first_release | 91 | 10 | 12 | 24 |
 | FEDFUNDS | assumed | 92 | 1 | 1 | 1 |
-| FSBI | assumed | 92 | 3 | 3 | 3 |
+| FSBI | confirmed_by_fiserv | 92 | 1 | 1 | 1 |
 | GS10 | assumed | 92 | 1 | 1 | 1 |
 | PCE | observed_first_release | 91 | 20 | 29 | 83 |
 | PCEC96 | observed_first_release | 91 | 20 | 29 | 83 |
@@ -124,7 +124,7 @@ The implied price index (nominal / real x 100) has YoY within 0.15 pp of CPI (al
 ## 9. Known limitations
 
 1. **Restated history.** Fiserv rebuilt the index in December 2025 (NAICS 6 detail, new bias controls, sharper seasonal adjustment). Our file is the restated history, not what was published in real time. Seasonal adjustment also rewrites history whenever factors are re-estimated. Backtests on SA features may be too optimistic; NSA YoY features are included as a check.
-2. **Assumed publication lags** remain for FSBI (3 days, seen once), consumer sentiment (28), fed funds and the 10-year yield (1). Everything else is measured from FRED's archive.
+2. **Assumed publication lags** remain for consumer sentiment (28), fed funds and the 10-year yield (1). Everything else is measured from FRED's archive. FSBI's release on the 1st of the following month was confirmed by Fiserv on Sep 25, 2026.
 3. **Short history for the outcomes:** about 75 usable months (April 2020 onward for complete FSBI features), of which 2020 to 2022 are pandemic-distorted.
 4. **Breadth features are equal-weighted** across the 50 states; no sales weights are available.
 5. **No NAICS 6 history** beyond a six-month US sample.
