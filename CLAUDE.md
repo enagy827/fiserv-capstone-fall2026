@@ -2,7 +2,7 @@
 
 Read this first, before touching anything. Then read `README.md` (how to run things), `reports/trading_report.md` (what Phase 4 found), `reports/modeling_report.md` (Phase 3), `reports/eda_report.md` (Phase 2) and `docs/quality_report.md` (what's in the data). This file holds the context that lives outside the code: the project, the decisions already made, the decisions still open, and the rules that keep the results honest.
 
-History: Emma wrote the Phase 1 version on Sep 25, 2026. Manasi updated it at the Phase 2 handoff on Oct 1, 2026. Neha prepared the Phase 3 version (draft Oct 2, 2026). Vidhi added Phase 4 on Oct 9, 2026. Phase 1 (data), Phase 2 (EDA), Phase 3 (modeling) and Phase 4 (trading strategy and simulation) are done and run on the real data. Phase 5 (performance evaluation and sensitivity analysis) is what's being handed over. **Two Phase 3 decisions still need the team** (section 6b: the model-choice rule, and whether core PCEPI stays the primary target). Until they're made, the Phase 4 results are labelled preliminary.
+History: Emma wrote the Phase 1 version on Sep 25, 2026. Manasi updated it at the Phase 2 handoff on Oct 1, 2026. Neha prepared the Phase 3 version (draft Oct 2, 2026). Vidhi added Phase 4 on Oct 9, 2026. Updated Oct 14, 2026 for the Phase 4 redo Fiserv asked for on Oct 13 (section 6d). Phase 1 (data), Phase 2 (EDA), Phase 3 (modeling) and Phase 4 (trading strategy and simulation) are done and run on the real data, and pull requests #1 to #8 are merged into `main`. **The Phase 4 redo is due at the Fiserv update on Oct 16, 2026**; what's left is in section 10. **Two decisions were made provisionally by Emma on Oct 13 and still need the team to confirm** (section 6d: fixed simple models instead of Phase 3's selection rule, and the targets for each strategy set). Until they're confirmed, the Phase 4 results stay labelled preliminary.
 
 ## 1. The project
 
@@ -19,11 +19,11 @@ The team plan follows Fiserv's outline only, which has 7 phases. Don't add phase
 
 ## 2. The phases
 
-Phase 3 (modeling) is covered in section 6b and Phase 4 (trading) in section 6c. The phase being handed over next is Phase 5.
+Phase 3 (modeling) is covered in section 6b, Phase 4 (trading) in section 6c and the Oct 13 Phase 4 redo in section 6d. After the redo, the next phase is Phase 5.
 
 | Phase | Dates (2026) | Deliverable (from Fiserv's outline) |
 |---|---|---|
-| 4. Trading Strategy Design & Simulation | Oct 19 to Nov 1 | Trading simulation framework and preliminary performance results (done early, Oct 9) |
+| 4. Trading Strategy Design & Simulation | Oct 19 to Nov 1 | Trading simulation framework and preliminary performance results (done early, Oct 9; redo in two strategy sets requested Oct 13, due at the Oct 16 update) |
 | 5. Performance Evaluation & Sensitivity Analysis | Nov 2 to Nov 15 | Detailed performance analysis and strategy comparison report |
 
 Phase 5 scope from the outline:
@@ -44,10 +44,11 @@ The data isn't in git. `data/` is gitignored because Fiserv's terms of use are u
 4. Phase 3 is already run and its tables are in `reports/tables/p3_*.csv` (they are small and not under `data/`). To reproduce: `python src/run_phase3.py --jobs 4` (about 35 minutes on 2 cores), `python src/p3_extras.py`, `python src/validate_phase3.py` (38 checks).
 5. Optionally, rebuild the EDA with `jupytext --to ipynb notebooks/02_eda.py`, then run `notebooks/02_eda.ipynb` top to bottom (about 90 seconds). It regenerates everything in `reports/`.
 6. Phase 4 needs only `reports/tables/p3_*.csv` (in git) and the market data pull in `data/market/2026-10-08/` (team Drive: Kalshi contracts and quotes, ETF prices). It doesn't need the Phase 1 feature tables. The commands are in the README (about 7 minutes in total, most of it Strategy 3's random-timing test), and `python src/validate_phase4.py` should end with **21 checks passing**. New market pulls (`python src/market_data.py kalshi`, `python src/market_data.py etf`) go into a new dated folder, never over an old one.
+7. The Phase 4 redo (section 6d) also needs `data/market/2026-10-13/` (Kalshi CPI and core CPI contracts and quotes; on the team Drive under "Fiserv team A / market") and, for the bonus phase's regional test, `data/fred_raw/2026-10-13_bonus/` (regional CPI, made by `python src/acquire_bonus.py`; still only on Emma's computer as of Oct 14). Checks: `python src/validate_phase3.py --cpi` (38), `python src/run_phase4b_cpi.py --market-dir data/market/2026-10-13` (16), `python src/sector_window.py --prices data/market/2026-10-08/etf_prices.csv` (5).
 
 Never commit API keys: keep `FRED_API_KEY` in an environment variable only. Never commit anything under `data/`.
 
-Git: Phase 2 was merged into `main` (pull request #1) and Phase 3 too (pull request #2). Phase 4 is on the branch `phase4-trading`; check whether its pull request has been merged before you branch off for Phase 5.
+Git: everything through the Phase 4 redo is merged into `main` (pull requests #1 to #8: Phase 2, Phase 3, Phase 4, the bonus phase #4, the redo rules #5, the Kalshi parser fix #6, Part 1 #7, Parts 2 and 3 #8). Work on a branch and open a pull request into `main`.
 
 ## 4. Files you'll actually use
 
@@ -79,7 +80,15 @@ Git: Phase 2 was merged into `main` (pull request #1) and Phase 3 too (pull requ
 - `src/sector_tilt.py` runs Strategy 3 (monthly XLY/XRT vs XLP tilt) and writes `p4_06`, `p4_07` and `p4_03_sector_equity.png`.
 - `src/release_check.py` is the Strategy 2 feasibility check and writes `p4_08` and `p4_09`.
 - `src/market_data.py` pulls Kalshi and ETF data and has the loaders (`load_kalshi`, `implied_mean`, `load_nowcast`). Its docstring has the schema for a Cleveland Fed nowcast export.
-- **Phase 5's main inputs:** `p4_02_summary.csv` (Strategy 1 metrics, bootstrap, verdicts), `p4_06_sector_summary.csv` (Strategy 3), `p4_03_skill_dial.csv` (P&L as forecast error changes) and `p4_04_market_noise.csv`.
+- **Phase 5's main inputs:** `p4_02_summary.csv` (Strategy 1 metrics, bootstrap, verdicts), `p4_06_sector_summary.csv` (Strategy 3), `p4_03_skill_dial.csv` (P&L as forecast error changes) and `p4_04_market_noise.csv`; from the redo, `p4b_06_summary.csv` and `p4b_07_skill_dial.csv` (CPI contracts) and `p4c_02_summary.csv` (sector pairs before CPI).
+
+**From the Phase 4 redo (Oct 13), details in section 6d:**
+- `docs/phase4_spec.md` section 12: the decisions, timing and pass/fail criteria for the redo, written before any of it ran.
+- `src/run_phase4b_cpi.py` (Part 1, Kalshi CPI market: tests A, B and C) writes `p4b_01` to `p4b_09` and `reports/p4b_results_summary.md`.
+- `python src/run_phase3.py --cpi` (Part 2, CPI bake-off) writes `p3_cpi_*` without touching the PCE tables; `modeling_report.md` section 9.
+- `src/sector_window.py` (Part 3, FSBI sectors vs ETFs before CPI) writes `p4c_01` to `p4c_03` and `reports/p4c_results_summary.md`.
+- Bonus phase (a suggestion): `notebooks/03_bonus_fsbi.ipynb`, `src/bonus_helpers.py`, `src/acquire_bonus.py`, tables `pb_*`, `reports/bonus_report.md`.
+- `src/market_data.py` now reads Kalshi's `-T-0.1` strike format, parses timestamps with or without fractional seconds, has an `"fsbi"` trade date (the 2nd) and `load_kalshi(..., when={month: date})` for any per-month date. `src/modeling.py` knows the CPI targets (`cpiaucsl`, `cpilfesl`).
 
 ## 5. Rules that must not be broken
 
@@ -176,7 +185,23 @@ Written for the person taking Phase 5. Read `reports/trading_report.md` for the 
 - **Strategy 3: positive returns, but not from forecasting.** Final model +22.9%, FSBI +32.0% (passes the 5 pre-set criteria), Lasso +9.0%, always-long +2.9%. It isn't an edge: FSBI and the final model take the same side in 23 of 24 months, trading on actual spending earns −3.1%, the earlier window is flat for every arm, and six tests were run.
 - **Goal 2 so far: no tradeable edge, with or without FSBI.** That is consistent with Phase 3 and with Team 3.
 
-**Known limitations.** 21 Kalshi releases and 24 Strategy 3 months are small samples. Kalshi lists only core PCE, so PCEPI and PCE spending were only tested against stand-in markets. The Kalshi fee formula (0.07 × C × P × (1 − P)) is an assumption to confirm, and ForecastEx prices weren't available. Two Nov 2024 Kalshi settlements disagree with the first-release value; trades are paid on Kalshi's result.
+**Known limitations (Phase 4 as of Oct 9).** 21 Kalshi releases and 24 Strategy 3 months are small samples. Kalshi lists only core PCE, so PCEPI and PCE spending were only tested against stand-in markets. The Kalshi fee formula (0.07 × C × P × (1 − P)) is an assumption to confirm, and ForecastEx prices weren't available. Two Nov 2024 Kalshi settlements disagree with the first-release value; trades are paid on Kalshi's result.
+
+## 6d. Phase 4 redo (Oct 13): two strategy sets
+
+**Fiserv's direction (Amit Panalkar, Oct 13).** After we reported that FSBI isn't a leading predictor, Amit asked us to build on FSBI's timing instead: it's published on the 1st, days before CPI (around the 10th to 13th). He wants two sets of strategies: one that uses FSBI in the window **before** CPI, PPI and PCE come out, and one **after** CPI is published.
+
+**Two decisions (Emma, Oct 13; provisional until the team confirms; `docs/phase4_spec.md` 12.1).**
+1. **Fixed simple models, not Phase 3's selection rule.** Phase 3's rule lost to the training mean in 4 of 6 cases on the hold-out. PCE: `--rule fixed` (Lasso on history plus public data for day-19 PCE spending and PCEPI, the training mean otherwise). **Disclose that this was chosen after seeing Phase 3's hold-out.** CPI: Lasso on own lags 1 to 3 plus day-5 public data (main arm), the same plus the FSBI core (FSBI arm), the training mean (no-skill arm), fixed before any CPI result existed.
+2. **Targets.** Before CPI: CPI and core CPI MoM, first release. After CPI: core PCE MoM (contracts) and PCE spending MoM (sector tilt).
+
+**What was run (all merged; rules fixed in spec section 12 before running).**
+- **Part 1, FSBI vs Kalshi's CPI market** (`p4b_*`, PR #7). A: FSBI on the 2nd doesn't predict Kalshi's CPI miss (Holm p ≥ 0.82). B: Kalshi doesn't drift toward FSBI before the release (Holm p ≥ 0.79). C: day-5 contracts lose about 10% on CPI for every arm (Kalshi RMSE 0.093 vs ours 0.24) and make about +6% on core CPI, but the training mean makes the same, so it isn't skill (`p4b_06`).
+- **Part 2, CPI bake-off** (`p3_cpi_*`, PR #8). FSBI doesn't help (hold-out DM p = 0.49 CPI, 0.86 core CPI). Nothing beats the mean for core CPI; the best CPI model beats it by 10%, not significantly.
+- **Part 3, FSBI sectors vs ETFs before CPI** (`p4c_*`, PR #8). Since Jul 2022: retail (XRT − SPY) −8.8%, total (XLY − XLP) +5.1% but below always-long (+9.0%), construction (XHB − SPY) −5.2%. None beats random timing (Holm p ≥ 0.42).
+- **Bonus phase** (a suggestion outside the outline; `pb_*`, PR #4). Five more angles, none passes (lowest Holm-adjusted p = 0.79). Closest: FSBI services sectors cut day-19 PCE services error 8.5% (p = 0.25). Re-test first if longer FSBI history arrives.
+
+**Still to do for the redo:** section 10.
 
 ## 7. Decisions (Phase 2 recommendations; confirm with the team)
 
@@ -192,7 +217,8 @@ These were the open decisions in the Phase 1 version of this file.
 | Features | About 10: own lags 1 to 3, public data (CPI, core CPI, retail sales MoM), FSBI core (sales MoM SA, transactions MoM SA, sales YoY NSA) | Used in Phase 3 as the core ablation. Feature choice also redone inside CV on wide candidate pools (Lasso, Ridge, RF) |
 | National or panel | National. Sector series hurt forecasts. A sector-to-PCE-services bridge is the only panel idea with any signal, and it's low priority | Recommended |
 | Pandemic handling | Test drop vs dummy inside CV | Done in Phase 3: both run for every model, and the variant is part of the model choice on the selection window (section 6b) |
-| Model-choice rule (Phase 3) | Keep Phase 3's rule, or a fixed Lasso on history + public data for day-19 PCE spending and PCEPI and the mean otherwise | **Open.** Decide on forecast grounds, not on Phase 4 P&L. `--rule fixed` in the Phase 4 scripts runs the second option |
+| Model-choice rule (Phase 3) | Keep Phase 3's rule, or a fixed Lasso on history + public data for day-19 PCE spending and PCEPI and the mean otherwise | **Provisionally decided Oct 13 (Emma): fixed simple models** (section 6d, spec 12.1). Team to confirm. `--rule fixed` in the Phase 4 scripts runs it |
+| Targets for the redo | Before CPI: CPI and core CPI. After CPI: core PCE (contracts), PCE spending (sector tilt) | **Provisionally decided Oct 13 (Emma).** Team to confirm |
 | Phase 4 pass/fail criteria | 4 criteria for Strategy 1, 5 for Strategy 3 | Fixed in `docs/phase4_spec.md` (sections 8 and 5) before the results |
 | Kalshi data rules | Settle on Kalshi's result; quotes at most 5 days old; strikes read from the ticker | Fixed Oct 8, before the backtest (spec section 4) |
 | Strategy 2 | Stop at the feasibility check | Done: nothing to trade (spec section 5) |
@@ -211,8 +237,9 @@ The Phase 3 plan that used to be here is implemented as described in section 6b;
 
 | Question | Answer |
 |---|---|
-| FSBI publication day | **Answered Sep 25: the 1st of the following month.** `FSBI_LAG_DAYS = 3` in `src/build_monthly_national.py` and the docs still call it an assumption; update them. No feature changes, since both forecast dates fall after day 3. |
-| Real FSBI: deflator, publication timing, revisions, how Oct 2025 was filled | pending |
+| FSBI publication day | **Answered Sep 25: the 1st of the following month.** Done Oct 14: `FSBI_LAG_DAYS = 1` in `src/build_monthly_national.py`, basis `confirmed_by_fiserv`, docs updated. No feature changes, since both forecast dates (day 5, day 19) fall after the 1st. |
+| When the real FSBI for a month is published on the 1st, what does it use for that month's CPI, and is it revised once CPI is out? (Oct 13) | **Asked Oct 13, waiting.** Decides whether the implied price test (spec 12.4) can run |
+| Real FSBI: deflator, revisions, how Oct 2025 was filled | pending |
 | SpendTrend access, format, date range | pending (Fiserv said he'd follow up) |
 | Terms of use / citation requirements | pending. This decides whether `data/` and the Phase 2 figures (which plot FSBI values) can stay in git. |
 | History extension back to Jan 2006; full NAICS 6 history | pending. **The most valuable item:** it would roughly triple the sample. |
@@ -224,11 +251,18 @@ The Phase 3 plan that used to be here is implemented as described in section 6b;
 
 ## 10. Loose ends
 
-- **Still open from Phase 3:** confirm the model-choice rule and the primary target with the team (section 6b). If either changes, re-run Phase 4 (`--rule fixed` covers the first) and drop the "preliminary" label.
-- **Phase 4:** merge the `phase4-trading` pull request. Confirm the Kalshi fee schedule. Get the Cleveland Fed nowcast history as of each trade date, if the teammate who used it in EDA still has it.
+**Before the Fiserv update on Oct 16 (Phase 4 redo):**
+- Team to confirm the two decisions in section 6d (or object now).
+- Copy `data/fred_raw/2026-10-13_bonus/` (regional CPI) from Emma's computer to the team Drive. (`data/market/2026-10-13/` was copied Oct 14.)
+- Re-run the after-CPI strategies with `--rule fixed` (`run_phase4.py`, `sector_tilt.py`, then `validate_phase4.py`); drop the "preliminary" label once the decisions are confirmed.
+- CPI release-day check (spec 12.5): adapt `src/release_check.py` to CPI.
+- Implied price test (spec 12.4): only if Amit confirms how the real index is built on the 1st; otherwise list it as pending.
+- Update `reports/trading_report.md` to cover both strategy sets; Friday deck and script; a fresh review of Parts 1 to 3 and the bonus phase.
 
+**Older loose ends:**
+- Confirm the Kalshi fee schedule. Get the Cleveland Fed nowcast history as of each trade date, if the teammate who used it in EDA still has it.
 - The manual web spot check of the values in `data/processed/spot_check_sample.csv` against the FSBI and FRED sites still hasn't been done.
-- Update `docs/quality_report.md` and the FSBI lag constant once the timing answers are in.
+- Regenerate `docs/quality_report.md` and `docs/data_dictionary.md` with `python src/build_docs.py` on the next data rebuild; the FSBI timing rows were hand-edited on Oct 14 to match what the script now writes.
 
 ## 11. Lessons from prior teams (same Fiserv problem, earlier cohorts)
 

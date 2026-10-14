@@ -186,6 +186,6 @@ docs/phase4_spec.md        Phase 4 rules and pass/fail criteria
 
 ## Open items
 
-- Confirm with Fiserv: real-index deflator and publication timing, latest month and usual publication day, SpendTrend access, terms of use, full NAICS 6 history. Assumed lags remain for FSBI (3 days), consumer sentiment, fed funds and the 10-year yield.
+- Confirm with Fiserv: real-index deflator and publication timing, latest month and usual publication day, SpendTrend access, terms of use, full NAICS 6 history. FSBI's release on the 1st was confirmed Sep 25 (`FSBI_LAG_DAYS = 1`); assumed lags remain for consumer sentiment, fed funds and the 10-year yield.
 - The manual web spot check of 5 values per series (`data/processed/spot_check_sample.csv`) is still to be done by a person.
 - Deferred to Phase 2/3: feature-set size, sales-weighted state breadth, mapping FSBI sectors to PCE categories.

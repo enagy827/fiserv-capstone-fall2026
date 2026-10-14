@@ -15,7 +15,7 @@ Generated 2026-09-24 by `src/build_docs.py` from the files in `data/`. FSBI sour
 
 | series | description | units | adjustment | last month | publication delay |
 |---|---|---|---|---|---|
-| FSBI (all measures) | Fiserv Small Business Index, national and by state / metro / sector | index (Jan 2019 = ~100) and % | SA and NSA both provided | 2026-08 | 3 days, ASSUMED (seen once: Aug 2026 published Sep 3); real-index timing unconfirmed |
+| FSBI (all measures) | Fiserv Small Business Index, national and by state / metro / sector | index (Jan 2019 = ~100) and % | SA and NSA both provided | 2026-08 | 1st of the following month (confirmed by Fiserv, Sep 25, 2026); real-index timing unconfirmed |
 | PCE | Personal Consumption Expenditures | Billions of Dollars | Seasonally Adjusted Annual Rate | 2026-07 | 29 days (range 20-83), observed first release |
 | PCEPI | Personal Consumption Expenditures: Chain-type Price Index | Index 2017=100 | Seasonally Adjusted | 2026-07 | 29 days (range 20-83), observed first release |
 | PCEPILFE | Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index) | Index 2017=100 | Seasonally Adjusted | 2026-07 | 29 days (range 20-83), observed first release |
@@ -32,7 +32,7 @@ Generated 2026-09-24 by `src/build_docs.py` from the files in `data/`. FSBI sour
 | PCES | Personal Consumption Expenditures: Services | Billions of Dollars | Seasonally Adjusted Annual Rate | 2026-07 | 29 days (range 20-83), observed first release |
 | PCEC96 | Real Personal Consumption Expenditures | Billions of Chained 2017 Dollars | Seasonally Adjusted Annual Rate | 2026-07 | 29 days (range 20-83), observed first release |
 
-Where the basis is 'observed first release', the date is the first time FRED's archive (ALFRED) shows a value for that month. 'assumed' means a typical lag set in `src/build_monthly_national.py`.
+Where the basis is 'observed first release', the date is the first time FRED's archive (ALFRED) shows a value for that month. 'confirmed_by_fiserv' is FSBI's release on the 1st, as Fiserv told us on Sep 25, 2026. 'assumed' means a typical lag set in `src/build_monthly_national.py`.
 
 ## 2. `data/interim/monthly_national.csv`
 
@@ -40,24 +40,24 @@ One row per month, January 2019 to August 2026 (92 rows). US, all sectors, plus 
 
 | column | description | unit | source | publication delay |
 |---|---|---|---|---|
-| fsbi_sales_idx_sa | Small Business Index sales, index level (January 2019 = about 100 at national level), seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_txn_idx_sa | Small Business Index transactions, index level (January 2019 = about 100 at national level), seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_sales_mom_sa | Small Business Index sales, month-over-month % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_sales_yoy_sa | Small Business Index sales, year-over-year % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_txn_mom_sa | Small Business Index transactions, month-over-month % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_txn_yoy_sa | Small Business Index transactions, year-over-year % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_sales_idx_nsa | Small Business Index sales, index level (January 2019 = about 100 at national level), not seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_txn_idx_nsa | Small Business Index transactions, index level (January 2019 = about 100 at national level), not seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_sales_mom_nsa | Small Business Index sales, month-over-month % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_sales_yoy_nsa | Small Business Index sales, year-over-year % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_txn_mom_nsa | Small Business Index transactions, month-over-month % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_txn_yoy_nsa | Small Business Index transactions, year-over-year % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed) |
-| fsbi_realsales_idx_sa | Small Business Index sales, inflation-adjusted ('Real Sales'), index level (January 2019 = about 100 at national level), seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed); timing of real index unconfirmed |
-| fsbi_realsales_mom_sa | Small Business Index sales, inflation-adjusted ('Real Sales'), month-over-month % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed); timing of real index unconfirmed |
-| fsbi_realsales_yoy_sa | Small Business Index sales, inflation-adjusted ('Real Sales'), year-over-year % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed); timing of real index unconfirmed |
-| fsbi_realsales_idx_nsa | Small Business Index sales, inflation-adjusted ('Real Sales'), index level (January 2019 = about 100 at national level), not seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed); timing of real index unconfirmed |
-| fsbi_realsales_mom_nsa | Small Business Index sales, inflation-adjusted ('Real Sales'), month-over-month % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed); timing of real index unconfirmed |
-| fsbi_realsales_yoy_nsa | Small Business Index sales, inflation-adjusted ('Real Sales'), year-over-year % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 3 days (assumed); timing of real index unconfirmed |
+| fsbi_sales_idx_sa | Small Business Index sales, index level (January 2019 = about 100 at national level), seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_txn_idx_sa | Small Business Index transactions, index level (January 2019 = about 100 at national level), seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_sales_mom_sa | Small Business Index sales, month-over-month % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_sales_yoy_sa | Small Business Index sales, year-over-year % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_txn_mom_sa | Small Business Index transactions, month-over-month % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_txn_yoy_sa | Small Business Index transactions, year-over-year % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_sales_idx_nsa | Small Business Index sales, index level (January 2019 = about 100 at national level), not seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_txn_idx_nsa | Small Business Index transactions, index level (January 2019 = about 100 at national level), not seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_sales_mom_nsa | Small Business Index sales, month-over-month % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_sales_yoy_nsa | Small Business Index sales, year-over-year % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_txn_mom_nsa | Small Business Index transactions, month-over-month % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_txn_yoy_nsa | Small Business Index transactions, year-over-year % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed) |
+| fsbi_realsales_idx_sa | Small Business Index sales, inflation-adjusted ('Real Sales'), index level (January 2019 = about 100 at national level), seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed); timing of real index unconfirmed |
+| fsbi_realsales_mom_sa | Small Business Index sales, inflation-adjusted ('Real Sales'), month-over-month % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed); timing of real index unconfirmed |
+| fsbi_realsales_yoy_sa | Small Business Index sales, inflation-adjusted ('Real Sales'), year-over-year % change, seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed); timing of real index unconfirmed |
+| fsbi_realsales_idx_nsa | Small Business Index sales, inflation-adjusted ('Real Sales'), index level (January 2019 = about 100 at national level), not seasonally adjusted | index points | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed); timing of real index unconfirmed |
+| fsbi_realsales_mom_nsa | Small Business Index sales, inflation-adjusted ('Real Sales'), month-over-month % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed); timing of real index unconfirmed |
+| fsbi_realsales_yoy_nsa | Small Business Index sales, inflation-adjusted ('Real Sales'), year-over-year % change, not seasonally adjusted | percent | Fiserv FSBI download (US / ALL / ALL) | 1st of following month (confirmed); timing of real index unconfirmed |
 | pce | Personal Consumption Expenditures | Billions of Dollars | FRED PCE | 29 days (range 20-83), observed first release |
 | pcepi | Personal Consumption Expenditures: Chain-type Price Index | Index 2017=100 | FRED PCEPI | 29 days (range 20-83), observed first release |
 | pcepilfe | Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index) | Index 2017=100 | FRED PCEPILFE | 29 days (range 20-83), observed first release |
@@ -233,16 +233,16 @@ Flags: **leakage_risk** high = may contain CPI for month t, which is not public 
 | y_cpilfesl_yoy_latest | target | CPILFESL YOY % change for month t, using the latest (revised) data | TARGET, not a feature | n/a (target) | not applicable | no | 0.99 |
 | y_cpilfesl_mom_first | target | CPILFESL MoM % for month t as first published (previous month as known that day) | TARGET, not a feature | n/a (target) | not applicable | no | 0.97 |
 | y_cpilfesl_yoy_first | target | CPILFESL YoY % for month t as first published | TARGET, not a feature | n/a (target) | not applicable | no | 0.99 |
-| fsbi_sales_mom_sa | FSBI | sales MOM % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | yes | yes | 1.00 |
-| fsbi_sales_yoy_sa | FSBI | sales YOY % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | yes | yes | 1.00 |
-| fsbi_realsales_mom_sa | FSBI | realsales MOM % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end); real-index timing UNCONFIRMED | high | yes | no | 1.00 |
-| fsbi_realsales_yoy_sa | FSBI | realsales YOY % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end); real-index timing UNCONFIRMED | high | yes | no | 1.00 |
-| fsbi_txn_mom_sa | FSBI | txn MOM % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | yes | yes | 1.00 |
-| fsbi_txn_yoy_sa | FSBI | txn YOY % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | yes | yes | 1.00 |
-| fsbi_implied_mom_sa | FSBI | implied MOM % (SA), national, month t (implied price index = nominal / real x 100) | known at origin (assumed FSBI release 3 days after month end); real-index timing UNCONFIRMED | high | yes | no | 1.00 |
-| fsbi_implied_yoy_sa | FSBI | implied YOY % (SA), national, month t (implied price index = nominal / real x 100) | known at origin (assumed FSBI release 3 days after month end); real-index timing UNCONFIRMED | high | yes | no | 1.00 |
-| fsbi_sales_yoy_nsa | FSBI NSA | sales YoY % (NOT seasonally adjusted), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | no | yes | 1.00 |
-| fsbi_txn_yoy_nsa | FSBI NSA | txn YoY % (NOT seasonally adjusted), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | no | yes | 1.00 |
+| fsbi_sales_mom_sa | FSBI | sales MOM % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | yes | yes | 1.00 |
+| fsbi_sales_yoy_sa | FSBI | sales YOY % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | yes | yes | 1.00 |
+| fsbi_realsales_mom_sa | FSBI | realsales MOM % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv); real-index timing UNCONFIRMED | high | yes | no | 1.00 |
+| fsbi_realsales_yoy_sa | FSBI | realsales YOY % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv); real-index timing UNCONFIRMED | high | yes | no | 1.00 |
+| fsbi_txn_mom_sa | FSBI | txn MOM % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | yes | yes | 1.00 |
+| fsbi_txn_yoy_sa | FSBI | txn YOY % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | yes | yes | 1.00 |
+| fsbi_implied_mom_sa | FSBI | implied MOM % (SA), national, month t (implied price index = nominal / real x 100) | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv); real-index timing UNCONFIRMED | high | yes | no | 1.00 |
+| fsbi_implied_yoy_sa | FSBI | implied YOY % (SA), national, month t (implied price index = nominal / real x 100) | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv); real-index timing UNCONFIRMED | high | yes | no | 1.00 |
+| fsbi_sales_yoy_nsa | FSBI NSA | sales YoY % (NOT seasonally adjusted), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | no | yes | 1.00 |
+| fsbi_txn_yoy_nsa | FSBI NSA | txn YoY % (NOT seasonally adjusted), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | no | yes | 1.00 |
 | fsbi_sales_mom_sa_l1 | FSBI lag | sales MOM % (SA), 1 month(s) earlier | known at origin (FSBI for month t is published first) | low | yes | yes | 1.00 |
 | fsbi_sales_mom_sa_l2 | FSBI lag | sales MOM % (SA), 2 month(s) earlier | known at origin (FSBI for month t is published first) | low | yes | yes | 1.00 |
 | fsbi_sales_mom_sa_l3 | FSBI lag | sales MOM % (SA), 3 month(s) earlier | known at origin (FSBI for month t is published first) | low | yes | yes | 1.00 |
@@ -394,16 +394,16 @@ Flags: **leakage_risk** high = may contain CPI for month t, which is not public 
 | y_pcepilfe_yoy_latest | target | PCEPILFE YOY % change for month t, using the latest (revised) data | TARGET, not a feature | n/a (target) | not applicable | no | 0.99 |
 | y_pcepilfe_mom_first | target | PCEPILFE MoM % for month t as first published (previous month as known that day) | TARGET, not a feature | n/a (target) | not applicable | no | 0.99 |
 | y_pcepilfe_yoy_first | target | PCEPILFE YoY % for month t as first published | TARGET, not a feature | n/a (target) | not applicable | no | 0.99 |
-| fsbi_sales_mom_sa | FSBI | sales MOM % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | yes | yes | 1.00 |
-| fsbi_sales_yoy_sa | FSBI | sales YOY % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | yes | yes | 1.00 |
-| fsbi_realsales_mom_sa | FSBI | realsales MOM % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end); real-index timing UNCONFIRMED | low | yes | yes | 1.00 |
-| fsbi_realsales_yoy_sa | FSBI | realsales YOY % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end); real-index timing UNCONFIRMED | low | yes | yes | 1.00 |
-| fsbi_txn_mom_sa | FSBI | txn MOM % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | yes | yes | 1.00 |
-| fsbi_txn_yoy_sa | FSBI | txn YOY % (SA), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | yes | yes | 1.00 |
-| fsbi_implied_mom_sa | FSBI | implied MOM % (SA), national, month t (implied price index = nominal / real x 100) | known at origin (assumed FSBI release 3 days after month end); real-index timing UNCONFIRMED | low | yes | yes | 1.00 |
-| fsbi_implied_yoy_sa | FSBI | implied YOY % (SA), national, month t (implied price index = nominal / real x 100) | known at origin (assumed FSBI release 3 days after month end); real-index timing UNCONFIRMED | low | yes | yes | 1.00 |
-| fsbi_sales_yoy_nsa | FSBI NSA | sales YoY % (NOT seasonally adjusted), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | no | yes | 1.00 |
-| fsbi_txn_yoy_nsa | FSBI NSA | txn YoY % (NOT seasonally adjusted), national, month t | known at origin (assumed FSBI release 3 days after month end) | low | no | yes | 1.00 |
+| fsbi_sales_mom_sa | FSBI | sales MOM % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | yes | yes | 1.00 |
+| fsbi_sales_yoy_sa | FSBI | sales YOY % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | yes | yes | 1.00 |
+| fsbi_realsales_mom_sa | FSBI | realsales MOM % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv); real-index timing UNCONFIRMED | low | yes | yes | 1.00 |
+| fsbi_realsales_yoy_sa | FSBI | realsales YOY % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv); real-index timing UNCONFIRMED | low | yes | yes | 1.00 |
+| fsbi_txn_mom_sa | FSBI | txn MOM % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | yes | yes | 1.00 |
+| fsbi_txn_yoy_sa | FSBI | txn YOY % (SA), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | yes | yes | 1.00 |
+| fsbi_implied_mom_sa | FSBI | implied MOM % (SA), national, month t (implied price index = nominal / real x 100) | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv); real-index timing UNCONFIRMED | low | yes | yes | 1.00 |
+| fsbi_implied_yoy_sa | FSBI | implied YOY % (SA), national, month t (implied price index = nominal / real x 100) | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv); real-index timing UNCONFIRMED | low | yes | yes | 1.00 |
+| fsbi_sales_yoy_nsa | FSBI NSA | sales YoY % (NOT seasonally adjusted), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | no | yes | 1.00 |
+| fsbi_txn_yoy_nsa | FSBI NSA | txn YoY % (NOT seasonally adjusted), national, month t | known at origin (FSBI released on the 1st of the following month, confirmed by Fiserv) | low | no | yes | 1.00 |
 | fsbi_sales_mom_sa_l1 | FSBI lag | sales MOM % (SA), 1 month(s) earlier | known at origin (FSBI for month t is published first) | low | yes | yes | 1.00 |
 | fsbi_sales_mom_sa_l2 | FSBI lag | sales MOM % (SA), 2 month(s) earlier | known at origin (FSBI for month t is published first) | low | yes | yes | 1.00 |
 | fsbi_sales_mom_sa_l3 | FSBI lag | sales MOM % (SA), 3 month(s) earlier | known at origin (FSBI for month t is published first) | low | yes | yes | 1.00 |
