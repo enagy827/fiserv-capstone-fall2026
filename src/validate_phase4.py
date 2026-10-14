@@ -1,7 +1,8 @@
 """
 Phase 4 checks (spec section 10), same style as validate.py / validate_phase3.py.
 
-    python src/validate_phase4.py      # after run_phase4.py, sector_tilt.py and release_check.py
+    python src/validate_phase4.py                  # after run_phase4.py, sector_tilt.py and release_check.py
+    python src/validate_phase4.py --rule fixed     # after the --rule fixed runs (spec 12.5)
 
 Each check prints PASS or FAIL; the script exits 1 if any check fails. 21 checks pass on the committed tables.
 The Strategy 2 and 3 checks only run when their tables exist, and two Strategy 3 checks also need
@@ -41,7 +42,7 @@ def leaky_scale(mu, y, cfg):
                          for t in mu.index}, index=["scale", "df"]).T
 
 
-def main(root=ROOT):
+def main(root=ROOT, rule="p3"):
     tab = Path(root) / "reports" / "tables"
     cfg = T.Config()
     preds = T.load_predictions(tab)
@@ -122,7 +123,7 @@ def main(root=ROOT):
     if s3.exists() and m3.exists():
         import sector_tilt as ST
         S, M = pd.read_csv(s3), pd.read_csv(m3, parse_dates=["t", "entry", "exit"])
-        sigs = ST.arm_signals(tab, preds, "p3")
+        sigs = ST.arm_signals(tab, preds, rule)   # must match the --rule the tables were made with
         ok_side = all((np.sign(sigs[a][0].reindex(g.t).to_numpy()) == g.side.to_numpy()).all()
                       for a, g in M.groupby("arm"))
         check("Strategy 3: every side equals the sign of the walk-forward signal", ok_side)
@@ -162,4 +163,9 @@ def main(root=ROOT):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rule", choices=["p3", "fixed"], default="p3",
+                    help="the model-choice rule run_phase4.py and sector_tilt.py were run with")
+    a = ap.parse_args()
+    sys.exit(main(rule=a.rule))
