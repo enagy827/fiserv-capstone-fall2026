@@ -200,6 +200,7 @@ Markets: Kalshi CPI and core CPI contracts (series names to confirm at the pull,
 
 - Strategies 1 and 3 re-run with `--rule fixed`, rules and criteria unchanged; Phase 3's rule shown as a robustness row. The "preliminary" label is dropped once the team confirms 12.1.
 - **CPI release-day check** (as Strategy 2 in section 5, for CPI): true surprise = CPI print − Kalshi-implied mean at the close the day before release; release-day returns of SPY, TLT, IEF, XRT and XLY − XLP. Feasibility only: a trade is built only if a rank correlation is significant after a Holm adjustment across the assets.
+  - **Filled in Oct 14, before the run (the points above left them open):** CPI MoM is the judged test; core CPI is reported as robustness and not judged. CPI print = first release as in `p4b_04` (in git). Window: every target month from Jul 2023 with a print and a Kalshi quote at most 5 days old on the day before the release. Release date = earliest close time of that month's Kalshi contracts. Release-day return = release-day close over the previous close. Spearman correlation, Holm across the 5 assets, significance level 0.10 (as in 12.3). Script: `src/release_check_cpi.py`, tables `p4d_*`.
 
 ### 12.6 Carried over
 
