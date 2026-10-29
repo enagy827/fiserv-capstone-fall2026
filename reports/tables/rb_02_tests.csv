@@ -1,0 +1,3 @@
+sample,events,firms,quarters,slope_ar_per_pp,perm_p,slope_surprise,n_surprise
+primary (Jul 2022 on),1360,81,17,8.189095964656519e-05,0.3816,0.40590380747554167,1356
+robustness (Jan 2021 on),1839,81,23,-0.00023619347369030136,0.881,-0.21051174457219143,1834
