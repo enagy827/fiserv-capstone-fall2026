@@ -226,3 +226,5 @@ Why and what: `docs/strategy_reset_oct28.md`. Headline CPI and PCE work stops; t
 ### 13.3 Track B: restaurant earnings
 
 Not yet specified; waits on Fiserv's OK to point FSBI at public stocks (`docs/strategy_reset_oct28.md`).
+
+**Track C full run (Oct 29, all three series, 139 events): no pass, 1 of 4 criteria.** Longshots (mid ≤ 15¢) won 3.3% vs a 5.7% average mid (gap −2.5 pp; event bootstrap p = 0.017, criterion 1 met; price-null check p = 0.14). Selling them at the bid lost 1.4% after $44 of fees (P(loss) 0.69); negative in the first half and in all three series. Descriptive, not a criterion: on the contracts actually traded, the overpricing at the mid (1.6¢) is about the half-spread (1.7¢), so a taker who crosses the spread keeps nothing (−0.1¢ per contract before fees). The bias pays the side that posts quotes, matching the Kalshi makers-vs-takers literature. A maker version can't be backtested honestly from daily candles (fills unknown), so it is listed as future work, not run.
