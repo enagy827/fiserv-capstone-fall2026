@@ -51,7 +51,7 @@ PAIRS = [
     dict(name="personal care", sector="81", sub="812", cpi="CUUR0000SEGD", check="personal care services", role="primary"),
     dict(name="auto repair", sector="81", sub="811", cpi="CUUR0000SETD", check="maintenance and repair", role="primary"),
     dict(name="lodging", sector="72", sub="721", cpi="CUUR0000SEHB", check="lodging away from home", role="primary"),
-    dict(name="recreation", sector="71", sub="71X", cpi="CUUR0000SARS", check="recreation services", role="primary"),
+    dict(name="recreation", sector="71", sub="71X", cpi="CUUR0000SERF02", check="admissions", role="primary"),
     dict(name="apparel", sector="44-45", sub="458", cpi="CUUR0000SAA", check="apparel", role="primary"),
     dict(name="groceries", sector="44-45", sub="445", cpi="CUUR0000SAF11", check="food at home", role="primary"),
     dict(name="gasoline", sector="44-45", sub="457", cpi="CUUR0000SETB01", check="gasoline", role="control"),
@@ -60,6 +60,10 @@ PAIRS = [
 # stations are 457 (not 447), clothing 458 (not 448), and arts/recreation exists only as 71X (no 713). Mapping fixed
 # to those codes; the sub-sector is now required (no silent fallback to the 2-digit sector, which for gasoline would
 # have been all of retail).
+# Oct 29, still before any CPI data was looked at: recreation services (SARS) is only semiannual on FRED (the
+# monthly id 404s), so the recreation pair uses CPI Admissions (SERF02: movies, theaters, concerts, sporting events),
+# the closest monthly match to NAICS 71. A series FRED doesn't have is skipped at pull and its pair dropped at run;
+# the pair-count criterion is then 'better in >= ceil(0.7 x pairs)' (5 of 7, 5 of 6).
 HEADLINE = dict(cpi="CUUR0000SA0", check="all items")
 TEST_START, HOLDOUT = pd.Timestamp("2023-07-01"), pd.Timestamp("2024-07-01")
 PANDEMIC = (pd.Timestamp("2020-03-01"), pd.Timestamp("2022-06-01"))
@@ -70,11 +74,16 @@ ALPHAS = np.logspace(-2, 3, 30)
 def pull_nokey(out):
     """No FRED key: FRED's public CSV download (no title check possible, so titles are printed for a manual look)."""
     import io
+    import urllib.error
     import urllib.request
     for p in PAIRS + [HEADLINE]:
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={p['cpi']}"
-        with urllib.request.urlopen(url, timeout=60) as r:
-            df = pd.read_csv(io.StringIO(r.read().decode("utf-8")))
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                df = pd.read_csv(io.StringIO(r.read().decode("utf-8")))
+        except urllib.error.HTTPError as e:
+            print(f"{p['cpi']} SKIPPED (FRED says {e.code}) -- was: {p['check']}")
+            continue
         df.columns = ["date", "value"]
         df.to_csv(out / f"{p['cpi']}.csv", index=False)
         print(f"{p['cpi']} ({len(df)} obs) -- should be: {p['check']}")
@@ -139,6 +148,10 @@ def build(root, cpi_dir):
     head = dyoy(load_cpi(cpi_dir, HEADLINE["cpi"]).asfreq("MS"))
     frames, info = [], []
     for p in PAIRS:
+        if not (Path(cpi_dir) / f"{p['cpi']}.csv").exists():
+            print(f"pair {p['name']} dropped: {p['cpi']} not in {cpi_dir}")
+            info.append(dict(pair=p["name"], role=p["role"], fsbi_level="dropped (no CPI series)", cpi=p["cpi"]))
+            continue
         sales, txn, lvl = fsbi_series(panel, p["sector"], p["sub"])
         info.append(dict(pair=p["name"], role=p["role"], fsbi_level=lvl, cpi=p["cpi"]))
         if sales is None:
@@ -223,7 +236,7 @@ def run(root, cpi_dir):
     corr.to_csv(tab / "ra_04_correlations.csv")
 
     rows, fc = [], []
-    for label, pairs, pand, start in [("primary (7 pairs, Jul 2023 on)", prim, "exclude", TEST_START),
+    for label, pairs, pand, start in [(f"primary ({len(prim)} pairs, Jul 2023 on)", prim, "exclude", TEST_START),
                                       ("hold-out (Jul 2024 on)", prim, "exclude", HOLDOUT),
                                       ("pandemic dummy", prim, "dummy", TEST_START),
                                       ("gas control", ["gasoline"], "exclude", TEST_START)]:
@@ -242,7 +255,7 @@ def run(root, cpi_dir):
         "pooled DM p < 0.10, FSBI better": bool(r.iloc[0]["dm_stat"] < 0 and r.iloc[0]["dm_p"] < 0.10),
         "better on the Jul 2024 hold-out": bool(r.iloc[1]["rmse_fsbi"] < r.iloc[1]["rmse_base"]),
         "better with the pandemic dummy": bool(r.iloc[2]["rmse_fsbi"] < r.iloc[2]["rmse_base"]),
-        "better in >= 5 of 7 pairs": bool(r.iloc[0]["pairs_better"] >= 5),
+        f"better in >= {int(np.ceil(0.7 * len(prim)))} of {len(prim)} pairs": bool(r.iloc[0]["pairs_better"] >= np.ceil(0.7 * len(prim))),
         "gas control: >= 20% lower RMSE": bool(gas["rmse_fsbi"] <= 0.8 * gas["rmse_base"]),
     }
     verdict = "PASS" if all(crit.values()) else f"no pass ({sum(crit.values())}/5)"
