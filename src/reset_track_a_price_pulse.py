@@ -52,7 +52,7 @@ PAIRS = [
     dict(name="auto repair", sector="81", sub="811", cpi="CUUR0000SETD", check="maintenance and repair", role="primary"),
     dict(name="lodging", sector="72", sub="721", cpi="CUUR0000SEHB", check="lodging away from home", role="primary"),
     dict(name="recreation", sector="71", sub="71X", cpi="CUUR0000SERF02", check="admissions", role="primary"),
-    dict(name="apparel", sector="44-45", sub="458", cpi="CUUR0000SAA", check="apparel", role="primary"),
+    dict(name="apparel", sector="44-45", sub="458", cpi="CPIAPPNS", check="apparel", role="primary"),
     dict(name="groceries", sector="44-45", sub="445", cpi="CUUR0000SAF11", check="food at home", role="primary"),
     dict(name="gasoline", sector="44-45", sub="457", cpi="CUUR0000SETB01", check="gasoline", role="control"),
 ]
@@ -64,7 +64,10 @@ PAIRS = [
 # monthly id 404s), so the recreation pair uses CPI Admissions (SERF02: movies, theaters, concerts, sporting events),
 # the closest monthly match to NAICS 71. A series FRED doesn't have is skipped at pull and its pair dropped at run;
 # the pair-count criterion is then 'better in >= ceil(0.7 x pairs)' (5 of 7, 5 of 6).
-HEADLINE = dict(cpi="CUUR0000SA0", check="all items")
+# Oct 29 pull: FRED doesn't serve CUUR0000SA0 or CUUR0000SAA; the same BLS series are on FRED as CPIAUCNS (all
+# items, NSA) and CPIAPPNS (apparel, NSA), so the ids are switched. SERF02 isn't on FRED either, so the recreation
+# pair is dropped under the rule above. Decided before running anything on the pulled data.
+HEADLINE = dict(cpi="CPIAUCNS", check="all items")
 TEST_START, HOLDOUT = pd.Timestamp("2023-07-01"), pd.Timestamp("2024-07-01")
 PANDEMIC = (pd.Timestamp("2020-03-01"), pd.Timestamp("2022-06-01"))
 ALPHAS = np.logspace(-2, 3, 30)
