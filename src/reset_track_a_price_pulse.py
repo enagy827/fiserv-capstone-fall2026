@@ -51,11 +51,15 @@ PAIRS = [
     dict(name="personal care", sector="81", sub="812", cpi="CUUR0000SEGD", check="personal care services", role="primary"),
     dict(name="auto repair", sector="81", sub="811", cpi="CUUR0000SETD", check="maintenance and repair", role="primary"),
     dict(name="lodging", sector="72", sub="721", cpi="CUUR0000SEHB", check="lodging away from home", role="primary"),
-    dict(name="recreation", sector="71", sub="713", cpi="CUUR0000SARS", check="recreation services", role="primary"),
-    dict(name="apparel", sector="44-45", sub="448", cpi="CUUR0000SAA", check="apparel", role="primary"),
+    dict(name="recreation", sector="71", sub="71X", cpi="CUUR0000SARS", check="recreation services", role="primary"),
+    dict(name="apparel", sector="44-45", sub="458", cpi="CUUR0000SAA", check="apparel", role="primary"),
     dict(name="groceries", sector="44-45", sub="445", cpi="CUUR0000SAF11", check="food at home", role="primary"),
-    dict(name="gasoline", sector="44-45", sub="447", cpi="CUUR0000SETB01", check="gasoline", role="control"),
+    dict(name="gasoline", sector="44-45", sub="457", cpi="CUUR0000SETB01", check="gasoline", role="control"),
 ]
+# Oct 29, before any CPI component was pulled: the FSBI panel uses 2022 NAICS codes (dim_industry.csv), so gasoline
+# stations are 457 (not 447), clothing 458 (not 448), and arts/recreation exists only as 71X (no 713). Mapping fixed
+# to those codes; the sub-sector is now required (no silent fallback to the 2-digit sector, which for gasoline would
+# have been all of retail).
 HEADLINE = dict(cpi="CUUR0000SA0", check="all items")
 TEST_START, HOLDOUT = pd.Timestamp("2023-07-01"), pd.Timestamp("2024-07-01")
 PANDEMIC = (pd.Timestamp("2020-03-01"), pd.Timestamp("2022-06-01"))
@@ -63,15 +67,31 @@ ALPHAS = np.logspace(-2, 3, 30)
 
 
 # ------------------------------------------------------------------ data
+def pull_nokey(out):
+    """No FRED key: FRED's public CSV download (no title check possible, so titles are printed for a manual look)."""
+    import io
+    import urllib.request
+    for p in PAIRS + [HEADLINE]:
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={p['cpi']}"
+        with urllib.request.urlopen(url, timeout=60) as r:
+            df = pd.read_csv(io.StringIO(r.read().decode("utf-8")))
+        df.columns = ["date", "value"]
+        df.to_csv(out / f"{p['cpi']}.csv", index=False)
+        print(f"{p['cpi']} ({len(df)} obs) -- should be: {p['check']}")
+        time.sleep(1)
+    print(f"wrote {out}")
+
+
 def pull(root):
-    from acquire_fred import PAUSE_SECONDS, api_get, clean_value, fetch_observations, write_csv
-    key = os.environ.get("FRED_API_KEY", "").strip()
-    if not key:
-        sys.exit("FRED_API_KEY is not set (see src/acquire_fred.py).")
     out = Path(root) / "data" / "fred_raw" / f"{datetime.now(timezone.utc):%Y-%m-%d}_reset"
     if out.exists() and any(out.iterdir()):
         sys.exit(f"{out} already has files; raw snapshots are never overwritten.")
     out.mkdir(parents=True)
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if not key:
+        print("FRED_API_KEY not set: using FRED's public CSV download instead.")
+        return pull_nokey(out)
+    from acquire_fred import PAUSE_SECONDS, api_get, clean_value, fetch_observations, write_csv
     for p in PAIRS + [HEADLINE]:
         meta = api_get("series", key, series_id=p["cpi"])["seriess"][0]
         if p["check"].lower() not in meta["title"].lower():
@@ -91,19 +111,22 @@ def load_cpi(cpi_dir, sid):
 def load_panel(root):
     p = Path(root) / "data" / "interim"
     if (p / "fsbi_panel.parquet").exists():
-        return pd.read_parquet(p / "fsbi_panel.parquet")
-    return pd.read_csv(p / "fsbi_panel.csv.gz", parse_dates=["date"], dtype={"sector_code": str, "subsector_code": str})
+        try:
+            d = pd.read_parquet(p / "fsbi_panel.parquet")
+            return d.astype({"sector_code": str, "subsector_code": str})
+        except ImportError:                                 # no pyarrow: use the csv copy
+            pass
+    return pd.read_csv(p / "fsbi_panel.csv.gz", parse_dates=["date"], low_memory=False,
+                       dtype={"sector_code": str, "subsector_code": str})
 
 
 def fsbi_series(panel, sector, sub):
-    us = panel[(panel["geo_code"] == "US")]
-    for lvl, cond in [("subsector", (us["subsector_code"] == sub)),
-                      ("sector", (us["sector_code"] == sector) & (us["subsector_code"].isin(["ALL", None, np.nan])))]:
-        g = us[cond & (us["row_status"] == "observed")] if "row_status" in us else us[cond]
-        if len(g) >= 48:
-            g = g.sort_values("date").set_index("date")
-            return g["fsbi_sales_idx_nsa"].astype(float), g["fsbi_txn_idx_nsa"].astype(float), lvl
-    return None, None, "missing"
+    us = panel[(panel["geo_code"] == "US") & (panel["sector_code"] == sector) & (panel["subsector_code"] == sub)]
+    g = us[us["row_status"] == "observed"] if "row_status" in us else us
+    if len(g) < 48:
+        sys.exit(f"FSBI US sub-sector {sector}/{sub} has {len(g)} months; fix PAIRS (see dim_industry.csv).")
+    g = g.assign(date=pd.to_datetime(g["date"])).sort_values("date").set_index("date")
+    return g["fsbi_sales_idx_nsa"].astype(float), g["fsbi_txn_idx_nsa"].astype(float), "subsector"
 
 
 def dyoy(s):

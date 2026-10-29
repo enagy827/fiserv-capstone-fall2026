@@ -106,6 +106,28 @@ def event_bootstrap(df, stat, reps=REPS, seed=SEED):
     return vals
 
 
+def price_null_p(g, band_mask, side, reps=REPS, seed=SEED):
+    """Check p-value (spec 13.2): simulate outcomes as if quoted prices were exactly right. Per event, the ladder's
+    mids are made non-increasing in the strike (P(print > k)), one uniform draw u settles every strike at once
+    (YES if u < P(> k)), so contracts in an event stay consistent. Returns P(simulated gap as extreme as observed)."""
+    rng = np.random.default_rng(seed)
+    obs = g.loc[band_mask, "won_yes"].mean() - g.loc[band_mask, "mid"].mean()
+    evs = []
+    for _, e in g.groupby("event"):
+        e = e.sort_values("strike")
+        p = np.minimum.accumulate(np.clip(e["mid"].to_numpy(float), 0, 1))
+        evs.append((p, band_mask.loc[e.index].to_numpy(), e["mid"].to_numpy(float)))
+    sims = np.empty(reps)
+    for i in range(reps):
+        wins, mids = [], []
+        for p, m, mid in evs:
+            if m.any():
+                u = rng.random()
+                wins.append((u < p)[m]); mids.append(mid[m])
+        sims[i] = np.concatenate(wins).mean() - np.concatenate(mids).mean()
+    return float(np.mean(sims <= obs)) if side < 0 else float(np.mean(sims >= obs))
+
+
 def calibration(d):
     rows = []
     bins = [0, .02, .05, .10, .15, .25, .50, .75, .85, .90, .95, .98, 1.0001]
@@ -122,9 +144,11 @@ def calibration(d):
             gap = h["won_yes"].mean() - h["mid"].mean()
             boot = event_bootstrap(h, lambda x: x["won_yes"].mean() - x["mid"].mean())
             p = float(np.mean(boot >= 0)) if side < 0 else float(np.mean(boot <= 0))
+            mask = (g["mid"] >= lo) & (g["mid"] <= hi)
             rows.append(dict(snapshot=snap, band=name, contracts=len(h), events=h["event"].nunique(),
                              avg_mid=h["mid"].mean(), win_rate=h["won_yes"].mean(), gap=gap,
-                             p_one_sided=p, ci90_lo=np.percentile(boot, 5), ci90_hi=np.percentile(boot, 95)))
+                             p_one_sided=p, p_price_null=price_null_p(g, mask, side),
+                             ci90_lo=np.percentile(boot, 5), ci90_hi=np.percentile(boot, 95)))
     return pd.DataFrame(rows)
 
 

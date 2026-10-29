@@ -205,3 +205,24 @@ Markets: Kalshi CPI and core CPI contracts (series names to confirm at the pull,
 ### 12.6 Carried over
 
 Sections 6 (Monte Carlo), 8 (failure is a valid result) and 9 (no look-ahead, oracle never in a headline table, every arm on the same events) apply to every strategy above. New checks go in `src/validate_phase4.py`: a scramble test for each new signal, and a check that every trade date is after the FSBI release and before the CPI release it trades.
+
+## 13. Strategy reset (Oct 28, 2026; a suggestion, outside Fiserv's outline)
+
+Why and what: `docs/strategy_reset_oct28.md`. Headline CPI and PCE work stops; the new tests use FSBI's sector **average ticket** (sales / transactions, a price signal) and Kalshi's market structure. Full rules and pass criteria are in each script's docstring, written before any real-data run; this section points to them and records what happened before the runs.
+
+### 13.1 Track A: FSBI price pulse (`src/reset_track_a_price_pulse.py`)
+
+- 7 primary pairs (FSBI US sub-sector ticket → CPI-U component, NSA) plus gasoline stations → gasoline CPI as a **positive control**. Change in YoY growth on both sides, day-5 forecast, pooled walk-forward ridge with pair fixed effects, DM test on per-month summed losses.
+- **Pass (all five):** pooled DM p < 0.10 with FSBI better; better on the Jul 2024 hold-out; better with a pandemic dummy; better in ≥ 5 of 7 pairs; gas control ≥ 20% lower RMSE. If the gas control fails, nothing else is read.
+- **Changed Oct 29, before any CPI component was pulled:** sub-sector codes moved to the 2022 NAICS codes the panel uses (gasoline 457, clothing 458, recreation 71X; `dim_industry.csv`), and a missing sub-sector now stops the script instead of falling back to the 2-digit sector.
+
+### 13.2 Track C: Kalshi longshot bias (`src/reset_track_c_longshot.py`)
+
+- Calibration of settled KXCPI, KXCPICORE and KXPCECORE contracts by price band, at Phase 4's trade dates (robustness: 1, 3 and 10 days before close). Strategy: buy NO on every contract with YES mid ≤ 15¢ (and bid ≥ 2¢) at 1 − bid, Kalshi taker fee, equal stake per event.
+- **Pass (all four):** longshots win less than their price at p < 0.10 (event bootstrap); strategy > 0 after fees with P(loss) < 0.20; positive in both halves; positive in ≥ 2 of 3 series. FSBI is not part of this test; an FSBI filter row is added only after Track A passes.
+- **Run on Oct 29 on KXPCECORE alone** (the CPI pulls in `data/market/2026-10-13/` weren't in the shared data yet): 20 events, longshots won 2.9% vs 5.8% average price (gap −2.9 pp, p = 0.18); strategy −0.1%; 0 of 4 criteria. The verdict is read only from the full three-series run; nothing in the script was changed after this partial run.
+- **Known weakness of the test, noted before the full run:** when every contract in a band settles the same way (all favourites won in the partial run), the event bootstrap has no variation and returns p = 0. The full run reports a second p-value from simulating outcomes at the quoted prices (each contract wins with probability = its mid), as a check, not a new criterion.
+
+### 13.3 Track B: restaurant earnings
+
+Not yet specified; waits on Fiserv's OK to point FSBI at public stocks (`docs/strategy_reset_oct28.md`).
