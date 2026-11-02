@@ -1,0 +1,9 @@
+pair,role,fsbi_level,cpi
+restaurants,primary,subsector,CUUR0000SEFV
+personal care,primary,subsector,CUUR0000SEGD
+auto repair,primary,subsector,CUUR0000SETD
+lodging,primary,subsector,CUUR0000SEHB
+recreation,primary,dropped (no CPI series),CUUR0000SERF02
+apparel,primary,subsector,CPIAPPNS
+groceries,primary,subsector,CUUR0000SAF11
+gasoline,control,subsector,CUUR0000SETB01
