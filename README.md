@@ -148,7 +148,7 @@ Run after the two Phase 4 commands above with `--rule fixed`:
 python src/phase5.py --prices $D/etf_prices.csv --kalshi $D/kalshi_KXPCECORE_markets.csv $D/kalshi_KXPCECORE_quotes.csv   # about 2 minutes, 39 checks
 ```
 
-`--sims 200` gives a quick check. Outputs: `reports/tables/p5_00_checks` to `p5_04_scenarios`, figures `p5_01_skill_dial` and `p5_02_monte_carlo`, and `reports/phase5_results_summary.md`. It reads the CPI contract, sector-pair and reset-track results from their tables in git, so it needs only the Oct 8 market folder.
+Fresh-data check, after a Phase 1 and 3 rebuild on newer data in a separate copy of the repo: `python src/phase5_fresh.py --preds data/fresh_2026-11-08/p3_predictions.csv --market-dir data/market/2026-11-08` (writes `p5_05_fresh`). `--sims 200` gives a quick check. Outputs: `reports/tables/p5_00_checks` to `p5_04_scenarios`, figures `p5_01_skill_dial` and `p5_02_monte_carlo`, and `reports/phase5_results_summary.md`. It reads the CPI contract, sector-pair and reset-track results from their tables in git, so it needs only the Oct 8 market folder.
 
 ## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
 
@@ -193,6 +193,7 @@ src/release_check_cpi.py   Phase 4 redo: CPI release-day check (spec 12.5)
 src/sector_tilt.py         Phase 4: Strategy 3 (sector tilt)
 src/validate_phase4.py     Phase 4: automated checks
 src/phase5.py              Phase 5: comparison, Monte Carlo, sensitivity
+src/phase5_fresh.py        Phase 5: fresh-data paper trade
 data/market/<date>/        Phase 4 market data pulls (not in git)
 tests/make_synthetic_root.py   fake data with the real schema, for smoke tests only
 reports/                   EDA, modeling and trading reports, figures, tables

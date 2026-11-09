@@ -23,6 +23,7 @@ No new strategy, arm, window or parameter was added; Phase 5 re-scores what Phas
   - its gap over always-long fails the multiple-testing adjustment (Holm p = 0.70).
 - **Against the real Kalshi market, P&L depends on forecast accuracy the way it should**, and our accuracy isn't enough. On day 5 the contracts would turn profitable with errors about 25% smaller than ours. On day 19, after CPI and PPI are out, returns hover around zero at any realistic accuracy, and only a near-perfect forecast earns reliably (`p5_03`).
 - **Costs and risk controls don't change any of this** (`p5_04`).
+- **Fresh data (Aug and Sep 2026) agrees.** Every tilt arm went long like always-long and lost 0.8% to 2.0% in the one closed month; the Kalshi contracts won both months, with the FSBI and mean arms placing identical trades (`p5_05_fresh`).
 
 ## 1. Every strategy, both standards (`p5_01`)
 
@@ -124,14 +125,24 @@ The day-5 Kalshi rows are where better PCE forecasting would pay. They're also w
 - Kalshi's fee formula (0.07 × C × P × (1 − P)) is still an assumption to confirm, and ForecastEx prices weren't available, so Kalshi stands in for ForecastEx throughout.
 - FSBI history was restated in Dec 2025, so backtests use cleaner FSBI than a live trader had. This favours FSBI and makes the negative result conservative.
 
-## 6. Still to do: fresh data (spec 14.6)
+## 6. Fresh data: Aug and Sep 2026 (spec 14.6, `p5_05_fresh`)
 
-Paper-trade the sector tilt (and the Kalshi contracts, if quotes allow) on target months from Aug 2026 onward, months no model was chosen on. This needs:
-1. The Nov 8 market pull (`data/market/2026-11-08/`, ETF prices to Nov 6 and Kalshi core PCE; on Manasi's computer).
-2. A new FSBI download and FRED pull, then `python run_all.py` (Phase 1) and the fixed models refit (`python src/run_phase3.py`), so `p3_predictions.csv` covers Aug 2026 onward. Today it stops at Jul 2026.
-3. Re-running `sector_tilt.py` and `run_phase4.py` with the new folder, then scoring only the new months.
+Paper trade on target months after Jul 2026, which no model or rule was chosen on. Same three models (the committed fixed-rule specs), refit by a Phase 1 and Phase 3 rebuild on the Sep 2026 FSBI download and a Nov 8 FRED pull (`python src/phase5_fresh.py`). Two target months only, so this is a sanity check, not a test.
 
-It will be about three months, so it's a sanity check, not a pass/fail test.
+**Sector tilt:** every arm went long both months, the same as always-long, because forecast spending was above its average in both months (and so was actual spending). So the new months can't separate skill from the benchmark.
+
+| Signal month | Held | XLY − XLP | XRT − XLP | Spending call |
+|---|---|---|---|---|
+| Aug 2026 | Sep 21 to Oct 19 | −2.0% | −0.8% | right (above average) |
+| Sep 2026 | Oct 19 to Nov 6, still open | −0.4% | −0.1% | right (above average) |
+
+This is the Phase 5 finding again: the spending call was right, and the trade still lost.
+
+**Kalshi core PCE contracts:** day 19 made +3.3% (Aug) and +1.6% (Sep), and all three arms (main = training mean, FSBI, mean) placed the *same* trades, both on "NO". Both months Kalshi's implied forecast sat above the print (0.275 vs 0.247, 0.331 vs 0.317) and the mean's 0.225 happened to be on the right side of the strike. Day 5: +1.1% for main and mean in Aug (+2.5% FSBI), no trades in Sep. Two winning months with identical trades across arms is luck, not FSBI.
+
+**Restatement check:** with the new FSBI download, the FSBI models' forecasts for the already-scored months moved by up to 0.065 pp (Lasso and mean: no change). That's the Dec 2025-style revision effect from the Limitations, now visible directly.
+
+**Also on the rebuild:** 45 of 47 Phase 1 checks passed. One growth rate is off by 0.52 pp against a 0.5 limit (Fiserv rounding), and Fiserv's inflation-adjusted file has 9 fewer rows than the regular one (US sector rows, Mar 2020 to Jan 2021, inside the pandemic window and unused by any model). Phase 3 validation: 33 of 34 (Phase 2's table 08 no longer reproduces exactly on the restated data, max difference 0.014).
 
 ## 7. Reproducing
 
@@ -141,6 +152,9 @@ python src/sector_tilt.py --prices data/market/2026-10-08/etf_prices.csv --rule 
 python src/validate_phase4.py                                                              # 21 checks
 python src/phase5.py --prices data/market/2026-10-08/etf_prices.csv \
     --kalshi data/market/2026-10-08/kalshi_KXPCECORE_markets.csv data/market/2026-10-08/kalshi_KXPCECORE_quotes.csv   # about 2 minutes, 39 checks
+python src/phase5_fresh.py --preds data/fresh_2026-11-08/p3_predictions.csv --market-dir data/market/2026-11-08     # seconds
 ```
+
+`data/fresh_2026-11-08/p3_predictions.csv` is the Phase 3 output from a rebuild in a separate copy of the repo (new FSBI download, `run_all.py --refresh-fred`, `run_phase3.py`); it and the Nov 8 market folder are on the team Drive, not in git.
 
 `phase5.py` reads the CPI contract, sector-pair, Track B and Track C results from their tables in git, so it doesn't need the Oct 13 Kalshi CPI folder or the earnings pull. Runs are deterministic (fixed seeds).

@@ -2,7 +2,7 @@
 
 Read this first, before touching anything. Then read `README.md` (how to run things), `reports/trading_report.md` (what Phase 4 found), `reports/modeling_report.md` (Phase 3), `reports/eda_report.md` (Phase 2) and `docs/quality_report.md` (what's in the data). This file holds the context that lives outside the code: the project, the decisions already made, the decisions still open, and the rules that keep the results honest.
 
-History: Emma wrote the Phase 1 version on Sep 25, 2026. Manasi updated it at the Phase 2 handoff on Oct 1, 2026. Neha prepared the Phase 3 version (draft Oct 2, 2026). Vidhi added Phase 4 on Oct 9, 2026. Updated Oct 14, 2026 for the Phase 4 redo Fiserv asked for on Oct 13 (section 6d). Manasi added Phase 5 on Nov 8, 2026 (section 6e). Phases 1 to 5 (data, EDA, modeling, trading strategy and simulation, performance evaluation) are done and run on the real data; pull requests #1 to #13 are merged into `main`, and Phase 5 is on the `phase5-evaluation` branch. Phase 5's fresh-data paper trade is still to do (section 10). Two decisions made by Emma on Oct 13 (section 6d: fixed simple models instead of Phase 3's selection rule, and the targets for each strategy set) are used in every committed Phase 4 and 5 table; if the team disagrees, re-run without `--rule fixed`.
+History: Emma wrote the Phase 1 version on Sep 25, 2026. Manasi updated it at the Phase 2 handoff on Oct 1, 2026. Neha prepared the Phase 3 version (draft Oct 2, 2026). Vidhi added Phase 4 on Oct 9, 2026. Updated Oct 14, 2026 for the Phase 4 redo Fiserv asked for on Oct 13 (section 6d). Manasi added Phase 5 on Nov 8, 2026 (section 6e). Phases 1 to 5 (data, EDA, modeling, trading strategy and simulation, performance evaluation) are done and run on the real data; pull requests #1 to #13 are merged into `main`, and Phase 5 is on the `phase5-evaluation` branch. Phase 5's fresh-data paper trade covers Aug and Sep 2026 so far (section 6e). Two decisions made by Emma on Oct 13 (section 6d: fixed simple models instead of Phase 3's selection rule, and the targets for each strategy set) are used in every committed Phase 4 and 5 table; if the team disagrees, re-run without `--rule fixed`.
 
 ## 1. The project
 
@@ -230,7 +230,11 @@ Written for the person taking Phase 6. Read `reports/phase5_report.md`; numbers 
 
 **Checks.** `p5_00_checks.csv`, 39 of 39 pass. Every rebuilt row reproduces its Phase 4 table, the S3 returns ignore later forecasts (scramble test), the Holm family is every scored row, and there's no oracle row.
 
-**Still to do: fresh data (spec 14.6).** Paper-trade from Aug 2026 onward. This needs the Nov 8 market pull (`data/market/2026-11-08/`, on Manasi's computer), a new FSBI download and FRED pull, then `run_all.py` and `run_phase3.py`, since `p3_predictions.csv` stops at Jul 2026.
+**Fresh data (spec 14.6, done Nov 8; `p5_05_fresh`, `src/phase5_fresh.py`).** Aug and Sep 2026 target months, the same committed models refit on a Sep 2026 FSBI download and a Nov 8 FRED pull (rebuilt in a separate copy of the repo, so the committed tables are untouched).
+- **Sector tilt:** every arm went long, the same as always-long. Aug closed at −2.0% (XLY − XLP) and −0.8% (XRT − XLP), even though the spending call was right; Sep is still open.
+- **Kalshi day 19:** +3.3% and +1.6%, with identical trades for the FSBI and mean arms, so it's luck, not FSBI.
+- **Rebuild checks:** 45 of 47 (a 0.52 pp rounding gap, and 9 missing inflation-adjusted US sector rows in the pandemic window) and Phase 3's 33 of 34 (table 08 shifts by 0.014 on the restated data).
+- **Files outside git:** `data/fresh_2026-11-08/p3_predictions.csv` and `data/market/2026-11-08/` belong on the team Drive. Re-run when more months settle.
 
 ## 7. Decisions (Phase 2 recommendations; confirm with the team)
 
@@ -282,7 +286,7 @@ The Phase 3 plan that used to be here is implemented as described in section 6b;
 ## 10. Loose ends
 
 **Phase 5 (Nov 8):**
-- Fresh-data paper trade (spec 14.6): needs the `data/market/2026-11-08/` pull from Manasi's computer on the Drive, plus a new FSBI and FRED pull and a Phase 1 and 3 rebuild.
+- ~~Fresh-data paper trade~~ Done Nov 8 for Aug and Sep 2026 (section 6e). Put `data/market/2026-11-08/` and `data/fresh_2026-11-08/` on the team Drive. Optional: re-run after Nov 19 and the Oct PCE release, for a third month.
 
 **Before the Fiserv update on Oct 16 (Phase 4 redo):**
 - Team to confirm the two decisions in section 6d (or object now). Phase 5 treats them as confirmed.

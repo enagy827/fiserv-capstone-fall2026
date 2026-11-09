@@ -1,0 +1,25 @@
+strategy,case,arm,t,forecast,kalshi_implied,actual,trade,won,return_pct,status,forecast_minus_mean,actual_minus_mean,side,entry,exit
+S1 core PCE contracts vs Kalshi,day19,main,2026-08-01,0.225,0.275,0.247,NO >0.2% at 0.32,1.0,3.324,settled,,,,,
+S1 core PCE contracts vs Kalshi,day19,main,2026-09-01,0.225,0.331,0.317,NO >0.3% at 0.65,1.0,1.617,settled,,,,,
+S1 core PCE contracts vs Kalshi,day19,FSBI,2026-08-01,0.222,0.275,0.247,NO >0.2% at 0.32,1.0,3.324,settled,,,,,
+S1 core PCE contracts vs Kalshi,day19,FSBI,2026-09-01,0.288,0.331,0.317,NO >0.3% at 0.65,1.0,1.617,settled,,,,,
+S1 core PCE contracts vs Kalshi,day19,mean,2026-08-01,0.225,0.275,0.247,NO >0.2% at 0.32,1.0,3.324,settled,,,,,
+S1 core PCE contracts vs Kalshi,day19,mean,2026-09-01,0.225,0.331,0.317,NO >0.3% at 0.65,1.0,1.617,settled,,,,,
+S1 core PCE contracts vs Kalshi,day5,main,2026-08-01,0.225,0.278,0.247,NO >0.3% at 0.76,1.0,1.136,settled,,,,,
+S1 core PCE contracts vs Kalshi,day5,main,2026-09-01,0.225,0.239,0.317,no trade,,0.0,settled,,,,,
+S1 core PCE contracts vs Kalshi,day5,FSBI,2026-08-01,0.209,0.278,0.247,NO >0.2% at 0.48,1.0,2.513,settled,,,,,
+S1 core PCE contracts vs Kalshi,day5,FSBI,2026-09-01,0.226,0.239,0.317,no trade,,0.0,settled,,,,,
+S1 core PCE contracts vs Kalshi,day5,mean,2026-08-01,0.225,0.278,0.247,NO >0.3% at 0.76,1.0,1.136,settled,,,,,
+S1 core PCE contracts vs Kalshi,day5,mean,2026-09-01,0.225,0.239,0.317,no trade,,0.0,settled,,,,,
+S3 sector tilt,XLY-XLP,main,2026-08-01,,,,,,-1.98,closed,0.4169,0.4434,1.0,2026-09-21,2026-10-19
+S3 sector tilt,XLY-XLP,main,2026-09-01,,,,,,-0.357,"open, marked to 2026-11-06 (stops not applied)",0.2917,0.0911,1.0,2026-10-19,2026-11-06
+S3 sector tilt,XLY-XLP,FSBI,2026-08-01,,,,,,-1.98,closed,0.5875,0.4434,1.0,2026-09-21,2026-10-19
+S3 sector tilt,XLY-XLP,FSBI,2026-09-01,,,,,,-0.357,"open, marked to 2026-11-06 (stops not applied)",0.3298,0.0911,1.0,2026-10-19,2026-11-06
+S3 sector tilt,XLY-XLP,always long (benchmark),2026-08-01,,,,,,-1.98,closed,,0.4434,1.0,2026-09-21,2026-10-19
+S3 sector tilt,XLY-XLP,always long (benchmark),2026-09-01,,,,,,-0.357,"open, marked to 2026-11-06 (stops not applied)",,0.0911,1.0,2026-10-19,2026-11-06
+S3 sector tilt,XRT-XLP,main,2026-08-01,,,,,,-0.845,closed,0.4169,0.4434,1.0,2026-09-21,2026-10-19
+S3 sector tilt,XRT-XLP,main,2026-09-01,,,,,,-0.128,"open, marked to 2026-11-06 (stops not applied)",0.2917,0.0911,1.0,2026-10-19,2026-11-06
+S3 sector tilt,XRT-XLP,FSBI,2026-08-01,,,,,,-0.845,closed,0.5875,0.4434,1.0,2026-09-21,2026-10-19
+S3 sector tilt,XRT-XLP,FSBI,2026-09-01,,,,,,-0.128,"open, marked to 2026-11-06 (stops not applied)",0.3298,0.0911,1.0,2026-10-19,2026-11-06
+S3 sector tilt,XRT-XLP,always long (benchmark),2026-08-01,,,,,,-0.845,closed,,0.4434,1.0,2026-09-21,2026-10-19
+S3 sector tilt,XRT-XLP,always long (benchmark),2026-09-01,,,,,,-0.128,"open, marked to 2026-11-06 (stops not applied)",,0.0911,1.0,2026-10-19,2026-11-06
