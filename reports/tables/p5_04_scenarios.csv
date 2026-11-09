@@ -1,0 +1,53 @@
+strategy,case,arm,model,scenario,cum_return_pct,sharpe,max_drawdown_pct,trades,rmse,sortino
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,base,1.2386,0.1303,6.7048,21.0,0.0942,
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,optimistic PCE: errors halved (lambda 0.5),-6.115,-0.4113,11.8461,19.0,0.0471,
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,pessimistic PCE: errors +50% (lambda 1.5),-7.7556,-0.6439,15.4989,21.0,0.1414,
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,fee rate 0.10 (base 0.07),0.6554,0.0854,6.8468,21.0,0.0942,
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,Kalshi spread +1c each side,0.1609,0.0473,7.0379,21.0,0.0942,
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,base,2.032,0.2117,7.1175,19.0,0.1036,
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,optimistic PCE: errors halved (lambda 0.5),3.0153,0.2641,9.2436,20.0,0.0518,
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,pessimistic PCE: errors +50% (lambda 1.5),-6.3566,-0.5387,14.1741,21.0,0.1553,
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,fee rate 0.10 (base 0.07),1.4674,0.1615,7.2707,19.0,0.1036,
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,Kalshi spread +1c each side,1.0672,0.1256,7.3998,19.0,0.1036,
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,base,-11.2651,-0.6716,16.8419,17.0,0.0942,
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,optimistic PCE: errors halved (lambda 0.5),20.6578,1.7469,2.9645,19.0,0.0471,
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,pessimistic PCE: errors +50% (lambda 1.5),-15.2575,-1.3898,16.007,18.0,0.1414,
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,fee rate 0.10 (base 0.07),-11.8068,-0.7052,17.2666,17.0,0.0942,
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,Kalshi spread +1c each side,-12.118,-0.7251,17.4937,17.0,0.0942,
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,base,-2.2634,-0.0937,10.7246,18.0,0.0987,
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,optimistic PCE: errors halved (lambda 0.5),10.9028,0.8081,6.8903,19.0,0.0494,
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,pessimistic PCE: errors +50% (lambda 1.5),-6.5167,-0.6366,11.2163,17.0,0.1481,
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,fee rate 0.10 (base 0.07),-2.847,-0.129,10.9013,18.0,0.0987,
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,Kalshi spread +1c each side,-3.1685,-0.149,10.9739,18.0,0.0987,
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,base,8.9782,0.4296,9.1397,,0.1369,0.735
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,optimistic PCE: errors halved (lambda 0.5),8.9782,0.4296,9.1397,,0.0685,0.735
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,pessimistic PCE: errors +50% (lambda 1.5),-2.4502,-0.0484,12.299,,0.2054,-0.0724
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,costs 0 bps per leg,10.109,0.4737,8.872,,0.1369,0.82
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,costs 10 bps per leg,7.8582,0.3853,9.4068,,0.1369,0.6514
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,costs 20 bps per leg,5.6498,0.2957,9.9393,,0.1369,0.4884
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,stops off,10.0785,0.4809,8.2224,,0.1369,0.8506
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,vol target 5%,5.2115,0.4803,4.1113,,0.1369,0.8459
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,base,31.987,1.3757,4.4154,,0.2019,3.1433
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,optimistic PCE: errors halved (lambda 0.5),23.851,1.0434,7.3433,,0.101,2.2175
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,pessimistic PCE: errors +50% (lambda 1.5),31.987,1.3757,4.4154,,0.3029,3.1433
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,costs 0 bps per leg,33.0655,1.41,4.4082,,0.2019,3.2458
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,costs 10 bps per leg,30.9165,1.3409,4.4227,,0.2019,3.0411
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,costs 20 bps per leg,28.7989,1.27,4.4371,,0.2019,2.8373
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,stops off,31.987,1.3757,4.4154,,0.2019,3.1433
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,vol target 5%,15.2063,1.38,2.205,,0.2019,3.1399
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,base,15.5499,0.6824,7.3554,,0.1369,1.1202
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,optimistic PCE: errors halved (lambda 0.5),15.5499,0.6824,7.3554,,0.0685,1.1202
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,pessimistic PCE: errors +50% (lambda 1.5),-1.0521,0.0123,16.7157,,0.2054,0.0182
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,costs 0 bps per leg,16.9042,0.7311,7.2992,,0.1369,1.2169
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,costs 10 bps per leg,14.2101,0.6333,7.4116,,0.1369,1.0254
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,costs 20 bps per leg,11.5737,0.5339,7.7069,,0.1369,0.8414
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,stops off,15.6152,0.679,7.2919,,0.1369,1.0987
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,vol target 5%,7.8191,0.6741,3.7038,,0.1369,1.0833
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,base,35.2916,1.4313,4.6931,,0.2019,2.9366
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,optimistic PCE: errors halved (lambda 0.5),25.7353,1.1226,6.0923,,0.101,2.0472
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,pessimistic PCE: errors +50% (lambda 1.5),35.2916,1.4313,4.6931,,0.3029,2.9366
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,costs 0 bps per leg,36.4057,1.4622,4.6929,,0.2019,3.0194
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,costs 10 bps per leg,34.1856,1.3999,4.6933,,0.2019,2.8537
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,costs 20 bps per leg,31.9979,1.3354,4.6937,,0.2019,2.688
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,stops off,35.2916,1.4313,4.6931,,0.2019,2.9366
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,vol target 5%,16.6315,1.4317,2.3654,,0.2019,2.9125

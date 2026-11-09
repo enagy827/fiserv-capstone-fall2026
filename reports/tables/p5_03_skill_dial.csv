@@ -1,0 +1,65 @@
+strategy,case,arm,model,lambda,rmse,events,trades,win_rate,net_pnl,fees,return_pct,roi_on_cost_pct,sharpe_ann,max_drawdown_pct,avg_edge
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,0.0,0.0,21.0,21.0,0.8571,2908.04,151.96,29.0804,48.9569,2.9721,2.387,0.2557
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,0.25,0.0236,21.0,20.0,0.6,98.13,141.32,0.9813,1.7067,0.109,7.9548,0.2472
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,0.5,0.0471,21.0,19.0,0.4211,-611.5,146.1,-6.115,-14.5098,-0.4113,11.8461,0.2561
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,0.75,0.0707,21.0,21.0,0.3333,-71.46,141.46,-0.7146,-2.0834,-0.0168,8.4503,0.2663
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,1.0,0.0942,21.0,21.0,0.3333,123.86,136.14,1.2386,3.8228,0.1303,6.7048,0.3057
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,1.25,0.1178,21.0,21.0,0.1905,-775.56,120.56,-7.7556,-29.2113,-0.6439,15.4989,0.3402
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,1.5,0.1414,21.0,21.0,0.1905,-775.56,120.56,-7.7556,-29.2113,-0.6439,15.4989,0.3673
+S1 core PCE contracts vs Kalshi,day19,main,mean | - | exclude,2.0,0.1885,21.0,21.0,0.1905,-775.56,120.56,-7.7556,-29.2113,-0.6439,15.4989,0.4001
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.0,0.0,21.0,21.0,0.8571,2908.04,151.96,29.0804,48.9569,2.9721,2.387,0.2557
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.25,0.0259,21.0,21.0,0.7143,1146.96,148.04,11.4696,18.4844,0.9009,7.4638,0.2782
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.5,0.0518,21.0,20.0,0.6,301.53,148.47,3.0153,5.433,0.2641,9.2436,0.2794
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.75,0.0777,21.0,19.0,0.4737,217.7,137.3,2.177,5.2521,0.2117,7.2678,0.307
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,1.0,0.1036,21.0,19.0,0.4211,203.2,131.8,2.032,5.5443,0.2117,7.1175,0.3317
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,1.25,0.1294,21.0,21.0,0.381,331.08,133.92,3.3108,9.3658,0.2982,7.0324,0.3267
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,1.5,0.1553,21.0,21.0,0.2381,-635.66,120.66,-6.3566,-21.0833,-0.5387,14.1741,0.3551
+S1 core PCE contracts vs Kalshi,day19,FSBI,GradientBoosting | AR+public+FSBI | dummy,2.0,0.2071,21.0,21.0,0.2381,-635.66,120.66,-6.3566,-21.0833,-0.5387,14.1741,0.395
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,0.0,0.0,21.0,19.0,0.9474,4114.69,130.31,41.1469,86.534,3.6973,2.4874,0.4277
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,0.25,0.0236,21.0,19.0,0.9474,3465.87,139.13,34.6587,64.2423,3.727,2.4874,0.3686
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,0.5,0.0471,21.0,19.0,0.8421,2065.78,129.22,20.6578,35.5862,1.7469,2.9645,0.2452
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,0.75,0.0707,21.0,18.0,0.6111,459.96,130.04,4.5996,9.3678,0.3533,7.066,0.1937
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,1.0,0.0942,21.0,17.0,0.3529,-1126.51,126.51,-11.2651,-28.1628,-0.6716,16.8419,0.1786
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,1.25,0.1178,21.0,18.0,0.2222,-1055.89,116.4,-10.5589,-35.9209,-0.7431,14.3412,0.184
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,1.5,0.1414,21.0,18.0,0.1111,-1525.75,115.75,-15.2575,-63.3091,-1.3898,16.007,0.2232
+S1 core PCE contracts vs Kalshi,day5,main,mean | - | exclude,2.0,0.1885,21.0,19.0,0.1053,-1353.65,113.65,-13.5365,-60.4308,-1.3113,13.5365,0.293
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,0.0,0.0,21.0,19.0,0.9474,4114.69,130.31,41.1469,86.534,3.6973,2.4874,0.4277
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,0.25,0.0247,21.0,19.0,0.8947,2993.63,141.37,29.9363,55.7993,2.7951,2.4874,0.3566
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,0.5,0.0494,21.0,19.0,0.7368,1090.28,124.72,10.9028,18.8467,0.8081,6.8903,0.2783
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,0.75,0.074,21.0,18.0,0.5556,205.69,129.31,2.0569,4.4092,0.1684,11.6477,0.2474
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,1.0,0.0987,21.0,18.0,0.4444,-226.34,136.34,-2.2634,-5.534,-0.0937,10.7246,0.2434
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,1.25,0.1234,21.0,18.0,0.2222,-1081.28,126.28,-10.8128,-36.5915,-0.8781,15.5124,0.2463
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,1.5,0.1481,21.0,17.0,0.1765,-651.67,101.67,-6.5167,-31.7888,-0.6366,11.2163,0.2894
+S1 core PCE contracts vs Kalshi,day5,FSBI,RandomForest | AR+public+FSBI | exclude,2.0,0.1974,21.0,19.0,0.1053,-1252.25,110.43,-12.5225,-58.4666,-1.3105,17.2221,0.3288
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,0.0,0.0,,,,,,-3.0687,,-0.0797,9.1397,
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,0.25,0.0342,,,,,,1.1316,,0.1036,9.1397,
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,0.5,0.0685,,,,,,8.9782,,0.4296,9.1397,
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,0.75,0.1027,,,,,,8.9782,,0.4296,9.1397,
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,1.0,0.1369,,,,,,8.9782,,0.4296,9.1397,
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,1.25,0.1712,,,,,,16.7624,,0.7389,5.1796,
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,1.5,0.2054,,,,,,-2.4502,,-0.0484,12.299,
+S3 sector tilt,XLY-XLP,main,Lasso | AR+public | exclude,2.0,0.2738,,,,,,-16.0705,,-0.7035,16.6751,
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.0,0.0,,,,,,-3.0687,,-0.0797,9.1397,
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.25,0.0505,,,,,,20.7071,,0.9173,5.3976,
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.5,0.101,,,,,,23.851,,1.0434,7.3433,
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.75,0.1514,,,,,,22.8609,,0.9997,8.2977,
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,1.0,0.2019,,,,,,31.987,,1.3757,4.4154,
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,1.25,0.2524,,,,,,31.987,,1.3757,4.4154,
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,1.5,0.3029,,,,,,31.987,,1.3757,4.4154,
+S3 sector tilt,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,2.0,0.4038,,,,,,41.1124,,1.7664,4.4154,
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,0.0,0.0,,,,,,5.0481,,0.2655,7.3554,
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,0.25,0.0342,,,,,,10.5124,,0.4845,7.3554,
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,0.5,0.0685,,,,,,15.5499,,0.6824,7.3554,
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,0.75,0.1027,,,,,,15.5499,,0.6824,7.3554,
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,1.0,0.1369,,,,,,15.5499,,0.6824,7.3554,
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,1.25,0.1712,,,,,,11.94,,0.5383,8.1915,
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,1.5,0.2054,,,,,,-1.0521,,0.0123,16.7157,
+S3 sector tilt,XRT-XLP,main,Lasso | AR+public | exclude,2.0,0.2738,,,,,,-18.3951,,-0.811,26.3142,
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.0,0.0,,,,,,5.0481,,0.2655,7.3554,
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.25,0.0505,,,,,,30.2179,,1.308,5.4919,
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.5,0.101,,,,,,25.7353,,1.1226,6.0923,
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,0.75,0.1514,,,,,,18.5926,,0.8299,10.0184,
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,1.0,0.2019,,,,,,35.2916,,1.4313,4.6931,
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,1.25,0.2524,,,,,,35.2916,,1.4313,4.6931,
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,1.5,0.3029,,,,,,35.2916,,1.4313,4.6931,
+S3 sector tilt,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,2.0,0.4038,,,,,,45.5525,,1.8468,4.6931,

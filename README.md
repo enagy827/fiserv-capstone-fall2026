@@ -99,14 +99,14 @@ python src/market_data.py etf           # daily closes for 12 ETFs (Yahoo via yf
 Then, with `D=data/market/2026-10-08`:
 
 ```
-python src/run_phase4.py --kalshi $D/kalshi_KXPCECORE_markets.csv $D/kalshi_KXPCECORE_quotes.csv   # Strategy 1, about a minute
+python src/run_phase4.py --rule fixed --kalshi $D/kalshi_KXPCECORE_markets.csv $D/kalshi_KXPCECORE_quotes.csv   # Strategy 1, about 30 seconds
 python src/release_check.py --market-dir $D                                                          # Strategy 2 check, seconds
 python src/release_check_cpi.py --market-dir data/market/2026-10-13 --etf-prices $D/etf_prices.csv  # CPI release-day check (spec 12.5), seconds
-python src/sector_tilt.py --prices $D/etf_prices.csv                                                 # Strategy 3, about 6 minutes
+python src/sector_tilt.py --prices $D/etf_prices.csv --rule fixed                                    # Strategy 3, about 4 minutes
 python src/validate_phase4.py                                                                        # automated checks (21)
 ```
 
-On Windows, write the paths out instead of using `$D`. `--rule fixed` (on `run_phase4.py` and `sector_tilt.py`) runs the alternative model-choice rule from the Phase 3 report; `--quick` skips the Monte Carlo. Without `--kalshi`, Strategy 1 runs against the stand-in markets only.
+On Windows, write the paths out instead of using `$D`. `--rule fixed` (on `run_phase4.py` and `sector_tilt.py`) uses the fixed simple models chosen on Oct 13 (spec 12.1), which the committed tables use since Nov 8; leave it out to get Phase 3's selection rule (the Oct 9 results are kept as `p4_02_summary_p3rule.csv` and `p4_06_sector_summary_p3rule.csv`). `validate_phase4.py` detects which rule the tables were made with; `--quick` skips the Monte Carlo. Without `--kalshi`, Strategy 1 runs against the stand-in markets only.
 
 Outputs (all under `reports/`): `tables/p4_01_trades` (every contract trade), `p4_02_summary` (Strategy 1 metrics, bootstrap and verdict per arm and market), `p4_03_skill_dial`, `p4_04_market_noise`, `p4_05_oracle` (upper bound only), `p4_06_sector_summary` and `p4_07_sector_months` (Strategy 3), `p4_08_release_day` and `p4_09_release_corr` (Strategy 2), figures `p4_01_equity`, `p4_02_skill_dial` (each also as `_kalshi`) and `p4_03_sector_equity`, and `p4_results_summary.md`. Runs are deterministic (fixed seeds): re-running from a clean checkout reproduced every committed table exactly.
 
@@ -137,6 +137,18 @@ Write-up: section 9 of `reports/modeling_report.md`.
 ```
 python src/sector_window.py --prices data/market/2026-10-08/etf_prices.csv     # seconds; writes p4c_* and reports/p4c_results_summary.md
 ```
+
+## Phase 5: performance evaluation and sensitivity
+
+Re-scores every strategy from Phase 4, the redo and the Oct 28 reset: one comparison table with the same metric definitions (cumulative return, volatility, Sharpe, Sortino, max drawdown, win/loss), scored against the brief's naive or historical benchmarks and against each strategy's own pre-set criteria; a Monte Carlo on PCE forecast uncertainty for the sector tilt; a skill dial and optimistic, pessimistic, cost and risk-control scenarios. Rules: `docs/phase4_spec.md` section 14 (fixed before running). Write-up: `reports/phase5_report.md`.
+
+Run after the two Phase 4 commands above with `--rule fixed`:
+
+```
+python src/phase5.py --prices $D/etf_prices.csv --kalshi $D/kalshi_KXPCECORE_markets.csv $D/kalshi_KXPCECORE_quotes.csv   # about 2 minutes, 39 checks
+```
+
+`--sims 200` gives a quick check. Outputs: `reports/tables/p5_00_checks` to `p5_04_scenarios`, figures `p5_01_skill_dial` and `p5_02_monte_carlo`, and `reports/phase5_results_summary.md`. It reads the CPI contract, sector-pair and reset-track results from their tables in git, so it needs only the Oct 8 market folder.
 
 ## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
 
@@ -180,6 +192,7 @@ src/release_check.py       Phase 4: Strategy 2 feasibility check
 src/release_check_cpi.py   Phase 4 redo: CPI release-day check (spec 12.5)
 src/sector_tilt.py         Phase 4: Strategy 3 (sector tilt)
 src/validate_phase4.py     Phase 4: automated checks
+src/phase5.py              Phase 5: comparison, Monte Carlo, sensitivity
 data/market/<date>/        Phase 4 market data pulls (not in git)
 tests/make_synthetic_root.py   fake data with the real schema, for smoke tests only
 reports/                   EDA, modeling and trading reports, figures, tables
