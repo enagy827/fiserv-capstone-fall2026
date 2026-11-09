@@ -41,18 +41,29 @@ def leaky_scale(mu, y, cfg):
                          for t in mu.index}, index=["scale", "df"]).T
 
 
+def detect_rule(tab, su):
+    """'fixed' if the main arms in p4_02 are the fixed models (spec 12.1), else 'p3' (Phase 3's rule)."""
+    for date, base in [("day19", "pce"), ("day19", "pcepilfe"), ("day5", "pcepi")]:
+        got = su[(su.date == date) & (su.target == T.LABEL[base]) & (su.arm == "main")].model
+        if len(got) and got.iloc[0] != " | ".join(T.FIXED_RULE.get((date, base), T.MEAN_ARM)):
+            return "p3"
+    return "fixed"
+
+
 def main(root=ROOT):
     tab = Path(root) / "reports" / "tables"
     cfg = T.Config()
     preds = T.load_predictions(tab)
     tr = pd.read_csv(tab / "p4_01_trades.csv", parse_dates=["t"])
     su = pd.read_csv(tab / "p4_02_summary.csv")
+    rule = detect_rule(tab, su)
+    print(f"model-choice rule the tables were made with: {rule}")
 
     # 1-2. no look-ahead: scrambling actuals for months >= t-1 leaves the decision at t unchanged ... and a leak is caught
     rng = np.random.default_rng(0)
     stable, caught, n = 0, 0, 0
     for date, base in [("day19", "pcepi"), ("day19", "pce"), ("day19", "pcepilfe"), ("day5", "pce")]:
-        spec = T.arm_specs(tab, date, base)["main"]
+        spec = T.arm_specs(tab, date, base, rule)["main"]
         mu, y = T.series(preds, date, base, spec)
         mkt, _ = T.series(preds, date, base, T.PUBLIC_MARKET)
         for t in [pd.Timestamp("2024-10-01"), pd.Timestamp("2025-06-01"), pd.Timestamp("2026-03-01")]:
@@ -122,7 +133,7 @@ def main(root=ROOT):
     if s3.exists() and m3.exists():
         import sector_tilt as ST
         S, M = pd.read_csv(s3), pd.read_csv(m3, parse_dates=["t", "entry", "exit"])
-        sigs = ST.arm_signals(tab, preds, "p3")
+        sigs = ST.arm_signals(tab, preds, rule)
         ok_side = all((np.sign(sigs[a][0].reindex(g.t).to_numpy()) == g.side.to_numpy()).all()
                       for a, g in M.groupby("arm"))
         check("Strategy 3: every side equals the sign of the walk-forward signal", ok_side)

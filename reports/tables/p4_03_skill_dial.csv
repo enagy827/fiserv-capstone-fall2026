@@ -1,43 +1,43 @@
 date,target,market,model,lambda,rmse,events,trades,win_rate,net_pnl,fees,return_pct,roi_on_cost_pct,sharpe_ann,max_drawdown_pct,avg_edge
-day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,0.0,0.0,24,24,1.0,6479.45,165.55,64.7945,120.9981,7.2369,0.0,0.4518
-day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,0.25,0.0244,24,24,0.9167,4657.99,172.01,46.5799,75.4942,3.6017,2.6333,0.3902
-day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,0.5,0.0488,24,24,0.8333,3290.21,184.79,32.9021,50.4247,2.2117,5.7896,0.2883
-day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,0.75,0.0732,24,24,0.75,1209.73,180.27,12.0973,15.8966,0.8888,5.9105,0.1921
-day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,1.0,0.0976,24,21,0.4762,-1208.86,160.66,-12.0886,-20.7345,-0.7019,16.4715,0.1719
-day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,1.25,0.122,24,24,0.1667,-2393.06,150.59,-23.9306,-59.198,-2.749,25.2885,0.1966
-day19,Core PCEPI MoM,public,GradientBoosting | AR+public | dummy,1.5,0.1464,24,23,0.0435,-2584.33,144.33,-25.8433,-87.9024,-3.3902,28.6571,0.271
-day19,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,0.0,0.0,21,21,0.8571,2908.04,151.96,29.0804,48.9569,2.9721,2.387,0.2557
-day19,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,0.25,0.0254,21,21,0.6667,645.6,149.4,6.456,10.4045,0.542,7.5903,0.2749
-day19,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,0.5,0.0507,21,19,0.5263,-196.06,146.06,-1.9606,-3.8824,-0.1078,10.8894,0.2993
-day19,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,0.75,0.0761,21,21,0.4762,-3.33,148.33,-0.0333,-0.0686,0.0321,9.0191,0.2967
-day19,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,1.0,0.1015,21,20,0.4,-50.55,140.55,-0.5055,-1.2928,-0.0106,7.2927,0.3376
-day19,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,1.25,0.1268,21,21,0.381,331.08,133.92,3.3108,9.3658,0.2982,7.0324,0.3461
-day19,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,1.5,0.1522,21,21,0.2381,-635.66,120.66,-6.3566,-21.0833,-0.5387,14.1741,0.3742
-day19,PCE spending MoM,public,RandomForest | AR+public | exclude,0.0,0.0,24,24,1.0,6088.53,176.47,60.8853,106.1644,7.7762,0.0,0.448
-day19,PCE spending MoM,public,RandomForest | AR+public | exclude,0.25,0.0493,24,24,1.0,4971.88,173.12,49.7188,72.5292,6.8911,0.0,0.3238
-day19,PCE spending MoM,public,RandomForest | AR+public | exclude,0.5,0.0987,24,24,0.9167,2969.22,165.78,29.6922,37.7523,2.6203,3.622,0.2
-day19,PCE spending MoM,public,RandomForest | AR+public | exclude,0.75,0.148,24,23,0.6522,553.71,166.29,5.5371,8.1668,0.3742,7.5968,0.1504
-day19,PCE spending MoM,public,RandomForest | AR+public | exclude,1.0,0.1973,24,21,0.2381,-746.88,127.78,-7.4688,-25.2828,-0.6439,13.3194,0.1905
-day19,PCE spending MoM,public,RandomForest | AR+public | exclude,1.25,0.2467,24,24,0.125,-932.63,122.63,-9.3263,-40.3736,-0.8831,15.3175,0.2291
-day19,PCE spending MoM,public,RandomForest | AR+public | exclude,1.5,0.296,24,24,0.0417,-1633.46,113.46,-16.3346,-80.8644,-1.9802,19.6411,0.2838
-day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,0.0,0.0,24,24,1.0,5958.35,166.65,59.5835,101.4187,7.2185,0.0,0.4369
-day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,0.25,0.0199,24,24,1.0,5241.41,183.59,52.4141,79.7173,8.1964,0.0,0.3741
-day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,0.5,0.0398,24,24,1.0,4374.82,160.18,43.7482,58.6044,5.7295,0.0,0.2603
-day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,0.75,0.0598,24,24,0.9167,2751.14,168.86,27.5114,34.0488,2.9664,4.823,0.1526
-day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,1.0,0.0797,24,15,0.6,442.57,106.94,4.4257,12.1302,0.3965,5.8271,0.1179
-day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,1.25,0.0996,24,21,0.0952,-2026.74,130.62,-20.2674,-69.9812,-1.8684,20.2674,0.1255
-day19,PCEPI MoM,public,SARIMAX | AR+public | dummy,1.5,0.1195,24,24,0.0833,-1622.37,127.37,-16.2237,-65.0248,-1.3531,16.2237,0.1772
-day5,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,0.0,0.0,21,19,0.9474,4114.69,130.31,41.1469,86.534,3.6973,2.4874,0.4277
-day5,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,0.25,0.0316,21,19,0.8947,3206.93,143.07,32.0693,62.2705,2.8507,2.4874,0.3863
-day5,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,0.5,0.0633,21,19,0.6316,669.2,130.8,6.692,12.8692,0.4947,8.9847,0.345
-day5,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,0.75,0.0949,21,18,0.4444,-285.73,135.73,-2.8573,-6.8851,-0.1507,10.3788,0.3398
-day5,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,1.0,0.1265,21,18,0.3889,-265.41,135.41,-2.6541,-7.3116,-0.1229,9.8013,0.3473
-day5,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,1.25,0.1582,21,18,0.3333,-127.02,122.02,-1.2702,-4.227,-0.0473,7.1645,0.3537
-day5,Core PCEPI MoM,kalshi,GradientBoosting | AR+public | dummy,1.5,0.1898,21,18,0.3333,504.6,110.4,5.046,21.1572,0.428,4.6479,0.3739
-day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,0.0,0.0,24,24,1.0,6682.66,172.34,66.8266,129.8865,9.4725,0.0,0.5301
-day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,0.25,0.0605,24,24,0.9583,5628.48,171.52,56.2848,98.7453,5.4641,1.9323,0.4422
-day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,0.5,0.121,24,24,0.9583,4598.76,171.24,45.9876,68.3322,4.8858,2.0377,0.3292
-day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,0.75,0.1815,24,24,0.875,3117.3,167.7,31.173,43.2058,2.54,3.5232,0.2248
-day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,1.0,0.2419,24,21,0.5238,646.77,156.79,6.4677,13.992,0.4086,5.4915,0.2065
-day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,1.25,0.3024,24,24,0.25,-168.84,148.51,-1.6884,-5.5901,-0.0667,10.1354,0.1944
-day5,PCE spending MoM,public,Ridge | WIDE-noFSBI | dummy,1.5,0.3629,24,24,0.2083,443.93,111.07,4.4393,22.8242,0.3327,6.1366,0.2318
+day19,Core PCEPI MoM,public,mean | - | exclude,0.0,0.0,24,24,1.0,6479.45,165.55,64.7945,120.9981,7.2369,0.0,0.4518
+day19,Core PCEPI MoM,public,mean | - | exclude,0.25,0.0228,24,24,1.0,5444.26,170.74,54.4426,85.2664,6.8618,0.0,0.361
+day19,Core PCEPI MoM,public,mean | - | exclude,0.5,0.0455,24,24,0.9583,4272.55,172.45,42.7255,60.5606,5.0485,1.7935,0.2344
+day19,Core PCEPI MoM,public,mean | - | exclude,0.75,0.0683,24,22,0.8182,2723.78,164.66,27.2378,47.2504,2.0659,2.6883,0.1277
+day19,Core PCEPI MoM,public,mean | - | exclude,1.0,0.0911,24,22,0.4091,1345.82,141.44,13.4582,45.4863,0.8548,4.5297,0.0965
+day19,Core PCEPI MoM,public,mean | - | exclude,1.25,0.1138,24,24,0.0833,-1366.37,121.37,-13.6637,-60.8628,-1.3985,14.0221,0.1481
+day19,Core PCEPI MoM,public,mean | - | exclude,1.5,0.1366,24,24,0.0,-2095.51,110.51,-20.9551,-105.5673,-6.7875,20.9551,0.2178
+day19,Core PCEPI MoM,kalshi,mean | - | exclude,0.0,0.0,21,21,0.8571,2908.04,151.96,29.0804,48.9569,2.9721,2.387,0.2557
+day19,Core PCEPI MoM,kalshi,mean | - | exclude,0.25,0.0236,21,20,0.6,98.13,141.32,0.9813,1.7067,0.109,7.9548,0.2472
+day19,Core PCEPI MoM,kalshi,mean | - | exclude,0.5,0.0471,21,19,0.4211,-611.5,146.1,-6.115,-14.5098,-0.4113,11.8461,0.2561
+day19,Core PCEPI MoM,kalshi,mean | - | exclude,0.75,0.0707,21,21,0.3333,-71.46,141.46,-0.7146,-2.0834,-0.0168,8.4503,0.2663
+day19,Core PCEPI MoM,kalshi,mean | - | exclude,1.0,0.0942,21,21,0.3333,123.86,136.14,1.2386,3.8228,0.1303,6.7048,0.3057
+day19,Core PCEPI MoM,kalshi,mean | - | exclude,1.25,0.1178,21,21,0.1905,-775.56,120.56,-7.7556,-29.2113,-0.6439,15.4989,0.3402
+day19,Core PCEPI MoM,kalshi,mean | - | exclude,1.5,0.1414,21,21,0.1905,-775.56,120.56,-7.7556,-29.2113,-0.6439,15.4989,0.3673
+day19,PCE spending MoM,public,Lasso | AR+public | exclude,0.0,0.0,24,24,1.0,6088.53,176.47,60.8853,106.1644,7.7762,0.0,0.448
+day19,PCE spending MoM,public,Lasso | AR+public | exclude,0.25,0.0342,24,24,1.0,4618.06,171.94,46.1806,64.0508,6.4776,0.0,0.3098
+day19,PCE spending MoM,public,Lasso | AR+public | exclude,0.5,0.0685,24,24,1.0,3805.02,159.98,38.0502,47.3556,5.8384,0.0,0.1954
+day19,PCE spending MoM,public,Lasso | AR+public | exclude,0.75,0.1027,24,24,1.0,2735.69,139.31,27.3569,29.9802,6.3927,0.0,0.0815
+day19,PCE spending MoM,public,Lasso | AR+public | exclude,1.0,0.1369,24,0,,0.0,0.0,0.0,,,0.0,
+day19,PCE spending MoM,public,Lasso | AR+public | exclude,1.25,0.1712,24,24,0.0,-2273.64,115.5,-22.7364,-105.3518,-7.5775,22.7364,0.0603
+day19,PCE spending MoM,public,Lasso | AR+public | exclude,1.5,0.2054,24,24,0.0,-2080.34,110.34,-20.8034,-105.601,-7.0434,20.8034,0.131
+day19,PCEPI MoM,public,Lasso | AR+public | exclude,0.0,0.0,24,24,1.0,5958.35,166.65,59.5835,101.4187,7.2185,0.0,0.4369
+day19,PCEPI MoM,public,Lasso | AR+public | exclude,0.25,0.0201,24,24,1.0,4864.29,180.71,48.6429,69.9395,7.7026,0.0,0.372
+day19,PCEPI MoM,public,Lasso | AR+public | exclude,0.5,0.0402,24,24,1.0,4419.85,170.15,44.1985,59.6471,6.6116,0.0,0.2417
+day19,PCEPI MoM,public,Lasso | AR+public | exclude,0.75,0.0603,24,24,1.0,3743.94,166.11,37.4394,46.4973,8.169,0.0,0.0952
+day19,PCEPI MoM,public,Lasso | AR+public | exclude,1.0,0.0803,24,0,,0.0,0.0,0.0,,,0.0,
+day19,PCEPI MoM,public,Lasso | AR+public | exclude,1.25,0.1004,24,23,0.0,-2340.1,116.73,-23.401,-105.2501,-6.1907,23.401,0.0738
+day19,PCEPI MoM,public,Lasso | AR+public | exclude,1.5,0.1205,24,24,0.0,-2390.87,120.47,-23.9087,-105.3061,-7.6679,23.9087,0.1501
+day5,Core PCEPI MoM,kalshi,mean | - | exclude,0.0,0.0,21,19,0.9474,4114.69,130.31,41.1469,86.534,3.6973,2.4874,0.4277
+day5,Core PCEPI MoM,kalshi,mean | - | exclude,0.25,0.0236,21,19,0.9474,3465.87,139.13,34.6587,64.2423,3.727,2.4874,0.3686
+day5,Core PCEPI MoM,kalshi,mean | - | exclude,0.5,0.0471,21,19,0.8421,2065.78,129.22,20.6578,35.5862,1.7469,2.9645,0.2452
+day5,Core PCEPI MoM,kalshi,mean | - | exclude,0.75,0.0707,21,18,0.6111,459.96,130.04,4.5996,9.3678,0.3533,7.066,0.1937
+day5,Core PCEPI MoM,kalshi,mean | - | exclude,1.0,0.0942,21,17,0.3529,-1126.51,126.51,-11.2651,-28.1628,-0.6716,16.8419,0.1786
+day5,Core PCEPI MoM,kalshi,mean | - | exclude,1.25,0.1178,21,18,0.2222,-1055.89,116.4,-10.5589,-35.9209,-0.7431,14.3412,0.184
+day5,Core PCEPI MoM,kalshi,mean | - | exclude,1.5,0.1414,21,18,0.1111,-1525.75,115.75,-15.2575,-63.3091,-1.3898,16.007,0.2232
+day5,PCE spending MoM,public,mean | - | exclude,0.0,0.0,24,24,1.0,6682.66,172.34,66.8266,129.8865,9.4725,0.0,0.5301
+day5,PCE spending MoM,public,mean | - | exclude,0.25,0.0594,24,24,0.9583,5448.66,166.34,54.4866,92.5856,5.1162,1.9582,0.4377
+day5,PCE spending MoM,public,mean | - | exclude,0.5,0.1188,24,24,0.9167,4231.91,173.09,42.3191,64.1685,4.0838,3.324,0.3151
+day5,PCE spending MoM,public,mean | - | exclude,0.75,0.1782,24,24,0.9167,3415.04,164.96,34.1504,46.0248,3.6146,3.4412,0.2048
+day5,PCE spending MoM,public,mean | - | exclude,1.0,0.2376,24,20,0.5,482.73,145.61,4.8273,11.3087,0.3148,5.9171,0.175
+day5,PCE spending MoM,public,mean | - | exclude,1.25,0.297,24,24,0.1667,-812.73,137.73,-8.1273,-30.3824,-0.5291,12.2639,0.1786
+day5,PCE spending MoM,public,mean | - | exclude,1.5,0.3564,24,24,0.1667,-155.33,115.33,-1.5533,-7.6142,-0.0771,7.9112,0.2249
