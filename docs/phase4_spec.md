@@ -236,3 +236,56 @@ Why and what: `docs/strategy_reset_oct28.md`. Headline CPI and PCE work stops; t
 **Track A run (Oct 29, 6 primary pairs + gas control, test months Jul 2023 on): no pass, 1 of 5 criteria.** The gas control passes: gasoline-station ticket cuts the gasoline CPI error by half (RMSE 6.99 → 3.52 pp of YoY change, DM p = 0.03; correlation 0.92), so FSBI tickets do carry price information. The six services and goods pairs don't: pooled RMSE 1.263 → 1.255 (DM p = 0.65), worse on the hold-out (p = 0.54) and significantly worse with the pandemic dummy (p = 0.04); FSBI better in 3 of 6 pairs, by 1 to 3% (restaurants −3.2%, lodging −1.5%, personal care −1.3%; groceries +21.7%). Ticket's correlation with its CPI component is between −0.20 and +0.35 outside gasoline. Noted, not acted on: the pooled loss is dominated by lodging (RMSE about 2.5, ten times restaurants'), so a scale-free pooled loss could read differently; it isn't run because it wasn't fixed in advance, and no single pair beats its base by more than 3.2% anyway. The gas result is against a base without daily pump prices, which are public, so it validates the data, not a trading edge.
 
 **Track B run (Oct 29; 1,360 announcements, 81 firms, 17 quarters from Jul 2022): no pass, 2 of 5 criteria.** The slope of the earnings reaction on FSBI sub-sector acceleration is about zero (permutation p = 0.38; from Jan 2021, negative, p = 0.88). The long/short trade loses 13 bps a trade after costs (hit rate 49.5%, P(loss) 0.66), positive in the first half (+10 bps) and negative in the second (−36 bps). Passed: within-sector correlation positive in 7 of 14 sub-sectors (all between −0.45 and +0.25), and the EPS-surprise slope is positive in the primary sample (negative from Jan 2021). Yahoo had no data for DENN, BOWL and SCVL (delisted or taken private), so 85 of 88 firms were pulled, and 81 have events in the primary window.
+
+## 14. Phase 5: performance evaluation and sensitivity (Nov 8, 2026)
+
+Fiserv outline, Phase 5 (Nov 2 to 15): evaluate trading performance (ROI, Sharpe, max drawdown, volatility, win/loss), compare strategies and benchmark against naive or historical strategies, analyse sensitivity to PCE forecast accuracy, and test robustness under optimistic and pessimistic PCE scenarios. The brief's simulation section also asks for cumulative return and the Sortino ratio, and Monte Carlo on market volatility and PCE forecast uncertainty. Plan proposed by Vidhi on Nov 3; Fiserv agreed on Nov 6 to scoring every result both ways. Owner: Manasi. Script: `src/phase5.py`; tables `p5_*`; report `reports/phase5_report.md`.
+
+**What had been seen when this section was written.** Every Phase 4 result through section 13, and the Strategy 1 re-run with `--rule fixed` (section 12.5; done Nov 8 just before this section, `p4_02`). The Strategy 3 re-run with `--rule fixed` was running and not yet seen. No Phase 5 statistic below had been computed. Phase 5 adds no strategy, arm, window or parameter: it re-scores what exists.
+
+### 14.1 Rows (strategies and arms in the comparison)
+
+| Family | Rows scored | Brief's benchmark (naive or historical) | Window |
+|---|---|---|---|
+| S1 core PCE contracts vs Kalshi | day 19 and day 5 × main, FSBI | the training-mean arm, same events | Nov 2024 to Jul 2026 |
+| S3 sector tilt (`--rule fixed`) | XLY−XLP, XRT−XLP × main, FSBI, public Lasso | always long the same pair (same vol target, stops, costs) | headline, Aug 2024 to Jul 2026 |
+| S4C CPI and core CPI contracts vs Kalshi (day 5) | CPI, core CPI × main, FSBI | the training-mean arm | Aug 2024 to Aug 2026 |
+| S5 FSBI sector pairs before CPI | the four pairs in `p4c_02` | always long the same pair | headline, Jul 2022 on |
+| Track C: sell Kalshi longshots | primary snapshot, all series | do nothing (0) | as in `rc_03` |
+| Track B: earnings trade | primary, FSBI signal | always long vs SPY on the same announcements | Jul 2022 on |
+
+Also shown, not scored: SPY buy-and-hold (context), stand-in-market rows for PCEPI and PCE spending (secondary, because they aren't a real market), and strategies stopped at a feasibility check (S2, release days; spec 12.5 CPI release day). The oracle stays out of every headline table. Where the fixed-rule main arm is the training mean (core PCE), the main row equals its benchmark and is shown as such.
+
+### 14.2 Metrics (one definition for every row)
+
+All computed from per-period returns: per event for contracts, per rebalance for the tilt, per trade for S5, per event for Track C, per quarter (equal-weight mean of that quarter's trades) for Track B. A period with no trade counts as a 0 return.
+- **Cumulative return:** product of (1 + r) − 1. **ROI on capital at risk** where the source table has it.
+- **Annualised volatility** and **Sharpe**: mean / std × √(periods per year), with 12 periods a year for monthly strategies, 4 for Track B and the realised count per year for S5 and Track C. Risk-free rate 0 (as in Phase 4).
+- **Sortino:** mean / downside deviation × √(periods per year), downside deviation = √(mean(min(r, 0)²)) over all periods (target 0). This replaces the Strategy 3 Sortino in `p4_06`, which used the std of negative daily returns; both are kept and labelled.
+- **Max drawdown** of the compounded equity curve, **win rate** (share of periods with r > 0, among periods with a position), **win/loss ratio** (number of winning ÷ losing periods) and **payoff ratio** (average win ÷ average loss).
+- These may differ slightly from Phase 4's tables, which annualised Strategy 3 from daily returns; Phase 4's numbers stay the source for Phase 4's verdicts.
+
+### 14.3 Two standards
+
+- **Strict standard:** each row's own pre-set criteria and verdict from sections 5, 8, 12 and 13, carried over unchanged (beat the informed market or random timing, plus the robustness checks).
+- **Brief's standard:** a row passes if all four hold: (1) cumulative return > 0 after costs; (2) cumulative return above its naive or historical benchmark in 14.1; (3) at least 10 periods; (4) Holm-adjusted one-sided p < 0.10 for "mean excess return over the benchmark > 0", where p is the share of 10,000 moving-block bootstrap means (block 3, seed 0) of the per-period excess returns that are ≤ 0. The Holm family is every scored row in 14.1 (benchmark-identical rows get p = 1).
+- Each check is reported on its own, not only the verdict.
+
+### 14.4 Monte Carlo
+
+- **S3, PCE forecast uncertainty:** 2,000 simulations. In each, every month's forecast gets an error drawn (with replacement) from that arm's own walk-forward errors for months ≤ t − 2 (the same information rule as `trading.rolling_scale`); the signal is recomputed and the strategy re-run with real prices. Reported: distribution of cumulative return (5th, 50th, 95th percentiles), P(loss) and share of simulations beating always-long.
+- **S3, market volatility:** the moving-block bootstrap of monthly returns already in `p4_06` (block 3).
+- **S3, both together:** each forecast-noise simulation's monthly returns are then block-bootstrapped once.
+- **S1:** the existing bootstrap and skill dial (`p4_02`, `p4_03`) after the fixed-rule re-run. Seeds fixed in the script.
+
+### 14.5 Sensitivity and scenarios (PCE only, as the outline asks)
+
+- **Forecast accuracy (skill dial):** forecast_λ = actual + λ × (forecast − actual), λ ∈ {0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2}. S1 core PCE vs Kalshi (both dates) and S3 (both pairs, main and FSBI arms). λ = 0 is the oracle and is shown only on the curve.
+- **Optimistic and pessimistic PCE scenarios:** λ = 0.5 (forecast errors halved) and λ = 1.5 (errors 50% larger).
+- **Costs (S3):** 0, 5 (base), 10 and 20 bps per leg. **Costs (S1):** fee rate 0.07 (base) and 0.10; Kalshi spread widened by 1¢ each side.
+- **Risk controls (S3):** stops on (base) and off; vol target 10% (base) and 5%.
+- Results are descriptive: no scenario changes a verdict, and none is used to pick a strategy.
+
+### 14.6 Fresh data (pending the Nov 8 market pull)
+
+Paper-trade S3 (and S1 if Kalshi quotes allow) on target months from Aug 2026 onward with the same fixed models refit on the newest data. Not a pass/fail test (about three months); reported as a sanity check. Needs the `data/market/2026-11-08/` pull and a Phase 1 and Phase 3 rebuild with the latest FSBI and FRED data.
