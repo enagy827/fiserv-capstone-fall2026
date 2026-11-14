@@ -150,6 +150,16 @@ python src/phase5.py --prices $D/etf_prices.csv --kalshi $D/kalshi_KXPCECORE_mar
 
 Fresh-data check, after a Phase 1 and 3 rebuild on newer data in a separate copy of the repo: `python src/phase5_fresh.py --preds data/fresh_2026-11-08/p3_predictions.csv --market-dir data/market/2026-11-08` (writes `p5_05_fresh`). `--sims 200` gives a quick check. Outputs: `reports/tables/p5_00_checks` to `p5_04_scenarios`, figures `p5_01_skill_dial` and `p5_02_monte_carlo`, and `reports/phase5_results_summary.md`. It reads the CPI contract, sector-pair and reset-track results from their tables in git, so it needs only the Oct 8 market folder.
 
+## Phase 6: dashboard
+
+```
+pip install dash plotly
+python -m dashboard.app                                            # then open http://127.0.0.1:8050
+python -m dashboard.app --export reports/dashboard_snapshot.html   # static copy, default selections
+```
+
+Four tabs: summary, forecasts vs actuals, FSBI indicators, trading results. It reads the tables in `reports/tables/` (in git), so it runs on a fresh clone. The FSBI time-series panel also needs `data/interim/monthly_national.csv`; without `data/` that panel shows a note. Don't commit a snapshot made with `data/` present (it's gitignored).
+
 ## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
 
 `notebooks/03_bonus_fsbi.ipynb` (source `03_bonus_fsbi.py`, helpers in `src/bonus_helpers.py`) tests five angles Phases 2 and 3 did not cover: FSBI services sectors vs PCE services, FSBI vs Kalshi's forecast miss, regional FSBI vs regional CPI, direction and big-month calls, and FSBI vs the advance retail sales report. Tests and pass criteria are fixed in the notebook header. It needs the regional CPI pull first:
@@ -194,6 +204,7 @@ src/sector_tilt.py         Phase 4: Strategy 3 (sector tilt)
 src/validate_phase4.py     Phase 4: automated checks
 src/phase5.py              Phase 5: comparison, Monte Carlo, sensitivity
 src/phase5_fresh.py        Phase 5: fresh-data paper trade
+dashboard/                 Phase 6: Plotly Dash app (app.py, figures.py, data.py)
 data/market/<date>/        Phase 4 market data pulls (not in git)
 tests/make_synthetic_root.py   fake data with the real schema, for smoke tests only
 reports/                   EDA, modeling and trading reports, figures, tables

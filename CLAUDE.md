@@ -2,7 +2,7 @@
 
 Read this first, before touching anything. Then read `README.md` (how to run things), `reports/trading_report.md` (what Phase 4 found), `reports/modeling_report.md` (Phase 3), `reports/eda_report.md` (Phase 2) and `docs/quality_report.md` (what's in the data). This file holds the context that lives outside the code: the project, the decisions already made, the decisions still open, and the rules that keep the results honest.
 
-History: Emma wrote the Phase 1 version on Sep 25, 2026. Manasi updated it at the Phase 2 handoff on Oct 1, 2026. Neha prepared the Phase 3 version (draft Oct 2, 2026). Vidhi added Phase 4 on Oct 9, 2026. Updated Oct 14, 2026 for the Phase 4 redo Fiserv asked for on Oct 13 (section 6d). Manasi added Phase 5 on Nov 8, 2026 (section 6e). Phases 1 to 5 (data, EDA, modeling, trading strategy and simulation, performance evaluation) are done and run on the real data; pull requests #1 to #13 are merged into `main`, and Phase 5 is on the `phase5-evaluation` branch. Phase 5's fresh-data paper trade covers Aug and Sep 2026 so far (section 6e). Two decisions made by Emma on Oct 13 (section 6d: fixed simple models instead of Phase 3's selection rule, and the targets for each strategy set) are used in every committed Phase 4 and 5 table; if the team disagrees, re-run without `--rule fixed`.
+History: Emma wrote the Phase 1 version on Sep 25, 2026. Manasi updated it at the Phase 2 handoff on Oct 1, 2026. Neha prepared the Phase 3 version (draft Oct 2, 2026). Vidhi added Phase 4 on Oct 9, 2026. Updated Oct 14, 2026 for the Phase 4 redo Fiserv asked for on Oct 13 (section 6d). Manasi added Phase 5 on Nov 8, 2026 (section 6e). Vidhi started Phase 6 on Nov 14, 2026 (section 6f). Phases 1 to 5 (data, EDA, modeling, trading strategy and simulation, performance evaluation) are done and run on the real data; pull requests #1 to #13 are merged into `main`, and Phase 5 is on the `phase5-evaluation` branch. Phase 5's fresh-data paper trade covers Aug and Sep 2026 so far (section 6e). Two decisions made by Emma on Oct 13 (section 6d: fixed simple models instead of Phase 3's selection rule, and the targets for each strategy set) are used in every committed Phase 4 and 5 table; if the team disagrees, re-run without `--rule fixed`.
 
 ## 1. The project
 
@@ -19,12 +19,13 @@ The team plan follows Fiserv's outline only, which has 7 phases. Don't add phase
 
 ## 2. The phases
 
-Phase 3 (modeling) is covered in section 6b, Phase 4 (trading) in section 6c and the Oct 13 Phase 4 redo in section 6d. After the redo, the next phase is Phase 5.
+Phase 3 (modeling) is covered in section 6b, Phase 4 (trading) in section 6c and the Oct 13 Phase 4 redo in section 6d. Phase 5 is in section 6e. The current phase is Phase 6, the dashboard (section 6f).
 
 | Phase | Dates (2026) | Deliverable (from Fiserv's outline) |
 |---|---|---|
 | 4. Trading Strategy Design & Simulation | Oct 19 to Nov 1 | Trading simulation framework and preliminary performance results (done early, Oct 9; redo in two strategy sets requested Oct 13, due at the Oct 16 update) |
-| 5. Performance Evaluation & Sensitivity Analysis | Nov 2 to Nov 15 | Detailed performance analysis and strategy comparison report |
+| 5. Performance Evaluation & Sensitivity Analysis | Nov 2 to Nov 15 | Detailed performance analysis and strategy comparison report (done Nov 8) |
+| 6. Visualization & Dashboard Development | Nov 16 to Nov 29 | Fully functional interactive dashboard and visual analytics (first version Nov 14) |
 
 Phase 5 scope from the outline:
 - evaluate trading performance (ROI, Sharpe ratio, max drawdown, volatility, win/loss ratio)
@@ -32,7 +33,11 @@ Phase 5 scope from the outline:
 - analyse sensitivity of outcomes to PCE forecast accuracy
 - assess robustness under optimistic and pessimistic PCE scenarios
 
-Later phases, for context: 6 dashboard (Nov 16 to 29), 7 final report (Nov 30 to Dec 6).
+Phase 6 scope from the outline:
+- interactive dashboards (Plotly/Dash or Power BI) showing PCE forecasts vs actuals, FSBI indicators, and trading simulation results and portfolio performance
+- visual storytelling elements to support decision-making insights
+
+After that: 7 final report (Nov 30 to Dec 6).
 
 ## 3. Setup
 
@@ -95,6 +100,9 @@ Git: everything through the Oct 28 strategy reset is merged into `main` (pull re
 - `docs/phase4_spec.md` section 14: Phase 5's rows, metric definitions, the two standards, Monte Carlo and scenarios, committed before any Phase 5 number.
 - `src/phase5.py` writes `p5_00_checks` to `p5_04_scenarios`, figures `p5_01_skill_dial` and `p5_02_monte_carlo`, and `reports/phase5_results_summary.md`. Write-up: `reports/phase5_report.md`.
 - **Phase 6's main input:** `p5_01_comparison.csv` (every strategy, both standards), plus `p5_03` and `p5_04` for the sensitivity panels.
+
+**From Phase 6 (started Nov 14), details in section 6f:**
+- `dashboard/app.py` (layout, callbacks, static export), `dashboard/figures.py` (one function per chart) and `dashboard/data.py` (loaders). Run with `python -m dashboard.app`.
 
 ## 5. Rules that must not be broken
 
@@ -236,6 +244,20 @@ Written for the person taking Phase 6. Read `reports/phase5_report.md`; numbers 
 - **Rebuild checks:** 45 of 47 (a 0.52 pp rounding gap, and 9 missing inflation-adjusted US sector rows in the pandemic window) and Phase 3's 33 of 34 (table 08 shifts by 0.014 on the restated data).
 - **Files outside git:** `data/fresh_2026-11-08/p3_predictions.csv` and `data/market/2026-11-08/` belong on the team Drive. Re-run when more months settle.
 
+## 6f. Phase 6 (started Nov 14): dashboard
+
+A Plotly Dash app in `dashboard/`, as the outline asks. Run `python -m dashboard.app` from the repo root and open http://127.0.0.1:8050. `python -m dashboard.app --export FILE.html` writes a static copy at the default selections.
+
+**What it shows.** Four tabs: a summary (four headline numbers and the two charts that carry the argument), forecasts vs actuals (any target, forecast date and model family, with and without the FSBI core), FSBI indicators (the index against public series, and the Phase 2 lead/lag correlations), and trading results (the Phase 5 comparison table, equity curves, the skill dial, the Monte Carlo, scenarios and the fresh-data months).
+
+**Rules it follows.**
+- It reads `reports/tables/` and computes nothing new, apart from RMSEs recomputed from `p3_predictions.csv` on the months all shown models cover (so they can differ slightly from the Phase 3 tables, which use their own month sets). Re-run the phase scripts and the dashboard updates.
+- The oracle is never drawn as a strategy. A perfect forecast only appears as λ = 0 on the skill dial, labelled as a reference.
+- Colours mean the same thing everywhere: blue for the main arm or the model without FSBI, orange for FSBI, grey for benchmarks, black for actual values.
+- The FSBI time-series panel needs `data/interim/monthly_national.csv`. Without `data/` it shows a note and everything else works. **Don't commit an export made with `data/` present** (it would contain FSBI values; terms of use are still unconfirmed, section 9). `reports/dashboard_snapshot.html` is gitignored for that reason.
+
+**Not done yet (first version).** The pre-CPI strategies (CPI contracts, sector pairs) and Tracks B and C are in the comparison table and chart but have no equity curve; the dashboard has only been run with the tables on the `phase5-evaluation` branch; no dark theme; not deployed anywhere (it runs locally).
+
 ## 7. Decisions (Phase 2 recommendations; confirm with the team)
 
 These were the open decisions in the Phase 1 version of this file.
@@ -257,7 +279,7 @@ These were the open decisions in the Phase 1 version of this file.
 | Kalshi data rules | Settle on Kalshi's result; quotes at most 5 days old; strikes read from the ticker | Fixed Oct 8, before the backtest (spec section 4) |
 | Strategy 2 | Stop at the feasibility check | Done: nothing to trade (spec section 5) |
 
-## 8. Suggested Phase 5 plan (done Nov 8, except item 4; see section 6e)
+## 8. Suggested Phase 5 plan (done Nov 8, including item 4; see section 6e)
 
 The Phase 3 plan that used to be here is implemented as described in section 6b; the Phase 3 version of this file is in git history.
 

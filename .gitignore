@@ -19,3 +19,6 @@ data/
 Thumbs.db
 .vscode/
 .idea/
+
+# Phase 6: a static dashboard export can contain FSBI values when data/ is present
+reports/dashboard_snapshot.html
