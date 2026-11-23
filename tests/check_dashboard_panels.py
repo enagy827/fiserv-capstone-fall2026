@@ -53,8 +53,9 @@ for _, r in t9.iterrows():
 check("key factors  CPI target shows a note, not bars", D.key_factors("CPI MoM", "day5") == (None, None))
 labels = [D.feature_label(c) for c in ["rsafs_mom_l0", "pcepilfe_yoy_l2", "fsbi_implied_mom_sa", "umcsent_chg1_l1"]]
 check("key factors  column names are readable",
-      labels == ["Retail sales MoM, same month", "Core PCE price index YoY, 2 months earlier",
-                 "FSBI implied price index MoM SA", "Consumer sentiment 1-month change, 1 month earlier"], str(labels))
+      labels == ["Retail sales, monthly change, same month", "Core PCE price index, yearly change, 2 months earlier",
+                 "FSBI implied price index, monthly change, seasonally adjusted",
+                 "Consumer sentiment, 1-month change, 1 month earlier"], str(labels))
 
 # ---- partial correlations: every point and interval equals table 07
 t7 = D.table("07_partial_correlations")
@@ -64,7 +65,7 @@ for value, _ in D.partial_options():
     fig = F.partial_correlation(D.partial_correlations(target, date), target, date)
     n, ok = 0, True
     for tr in fig.data:
-        m = tr.name.replace("FSBI ", "")
+        m = tr.meta                                       # the table-07 measure the trace was drawn from
         s = src[src.FSBI == m].set_index("controls").reindex(["none", "AR", "AR + public"]).dropna(subset=["r"])
         ok &= np.allclose(tr.y, s.r) and np.allclose(np.asarray(tr.y) + np.asarray(tr.error_y.array), s.hi90) \
             and np.allclose(np.asarray(tr.y) - np.asarray(tr.error_y.arrayminus), s.lo90)
@@ -97,7 +98,7 @@ check("scenarios    every p5_04 scenario is in a group",
 # ---- no oracle: the scenario chart has no lambda = 0 point and the text calls it an upper bound
 check("no oracle    scenario chart uses only lambda 0.5 and 1.5", not any("lambda 0)" in s for s in grouped))
 text = " ".join([S.answer()] + [p for tab in ["summary", "forecasts", "fsbi", "trading"] for p in S.takeaway(tab)[1]]
-                + [x for _, intro, bullets in S.insights() for x in [intro] + bullets])
+                + [x for _, _, intro, bullets in S.insights() for x in [intro] + bullets])
 check("no oracle    perfect forecast is labelled an upper bound in the text",
       "upper bound" in text and "perfect" in text)
 
@@ -150,6 +151,35 @@ check("text agrees with the Phase 5 report's headline counts",
       (n["rows_pass_brief"], n["rows_scored"], n["rows_both"], round(n["min_holm_p"], 2)) == (0, 20, 9, 0.70)
       and (n["fsbi_helped"], n["fsbi_cases"], n["significant_worse"]) == (0, 8, 2))
 check("no unfilled or NaN number in the text", not re.search(r"\bnan\b|\{|\}", text))
+
+# ---- written for Fiserv: grouping by the two windows Fiserv asked for, plain words, ForecastEx explained
+pc = D.plain_comparison()
+want_sets = {("S1 core PCE contracts vs Kalshi", "day5"): D.SETS[0], ("S1 core PCE contracts vs Kalshi", "day19"): D.SETS[1]}
+ok = len(pc) == len(sc) and pc.set.isin(D.SETS).all()
+ok &= all(D.strategy_set(f, r) == v for (f, r), v in want_sets.items())
+ok &= (pc[pc.family.str.startswith(("S4C", "S5"))].set == D.SETS[0]).all()
+ok &= (pc[pc.family.str.startswith("S3")].set == D.SETS[1]).all()
+check("windows      every scored row sits in the right window (before / after CPI / other)", bool(ok),
+      ", ".join(f"{(pc.set == st).sum()} {st.split(':')[0].lower()}" for st in D.SETS))
+fig = F.strategy_returns()
+drawn = {}
+for tr in fig.data:
+    if tr.mode == "markers" and tr.name.startswith("Strategy"):
+        drawn.update(dict(zip(tr.y, tr.x)))
+shown = pc[~pc.duplicate]
+lab = shown.strategy.str.replace("Core PCE contracts on Kalshi, ", "Core PCE contracts, ", regex=False) + ", " + shown.arm_plain
+ok = len(drawn) == len(shown) and all(close(drawn[l], v, 1e-9) for l, v in zip(lab, shown.cum_return_pct))
+check("windows      summary chart returns equal p5_01 (duplicate rows left out)", ok,
+      f"{len(drawn)} of {len(pc)} rows drawn")
+from dashboard import app as A                              # noqa: E402
+pieces = [v if isinstance(v, str) else " ".join(v) for v in A.TEXT.values()]
+visible = " ".join([text] + pieces + [" ".join(t) for t in A.tile_specs()])
+jargon = [w for w in ["Holm", "λ", "Lasso", "Diebold", "table p", "table 0", "brief's standard", "AR+public", "MoM"]
+          if w in visible]
+check("plain words  no statistics jargon or table names in the text", not jargon, ", ".join(jargon))
+check("plain words  ForecastEx is explained", "ForecastEx" in visible and "Kalshi" in visible)
+check("plain words  every section with data has a source note",
+      all(k in A.SOURCES for k in A.TEXT if not k.startswith(("tr_table_how", "tr_scen_table", "footer", "ins_"))))
 
 # ---- static export: same panels with and without the FSBI data file
 try:

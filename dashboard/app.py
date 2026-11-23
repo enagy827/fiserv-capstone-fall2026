@@ -33,74 +33,96 @@ from . import story as S
 
 TITLE = "Does the Fiserv Small Business Index lead PCE and CPI, and can it be traded?"
 PROJECT = "Georgia Tech QCF capstone with Fiserv, fall 2026"
-SOURCE = "Every number comes from a table in reports/tables/. Simulated results; not investment advice."
+SOURCE = "Simulated results after costs; not investment advice."
 NO_BAR = {"displayModeBar": False}
 
 # ---------------------------------------------------------------- text shared by the app and the static export
 
 TEXT = {
-    "sum_q1": ("Is FSBI a leading predictor of PCE and CPI?",
-               "Each row is one target and forecast date. Blue is a model on the target's own history plus public "
-               "data; orange adds the FSBI core. If FSBI helped, orange would sit to the left of blue. It doesn't "
-               "in any of the eight cases."),
-    "sum_q2": ("Can a forecast-based strategy beat its benchmark?",
-               "Each row is one strategy and arm from Phases 4 and 5, with its naive or historical benchmark as a "
-               "grey tick. Nine rows make money and beat their benchmark, but none of those gaps survives the "
-               "multiple-testing adjustment. The FSBI sector tilt looks best; the Trading results tab shows why "
-               "it isn't read as a forecasting edge."),
+    "sum_q1": ("Does FSBI improve PCE and CPI forecasts?",
+               "Each row is one target and forecast date. Blue is a forecast from the official data out by that "
+               "date; orange adds FSBI; the grey tick is simply using the average. If FSBI helped, orange would sit "
+               "to the left of blue. It doesn't in any of the eight cases."),
+    "sum_q2": ("Can a strategy built on these forecasts beat its benchmark?",
+               "Every simulated strategy, grouped the way Fiserv asked for them: before CPI is published and after. "
+               "Orange uses FSBI, blue doesn't, and the grey tick is the simple benchmark it has to beat (such as "
+               "always holding the same pair). Some beat their benchmark, but none by more than luck alone would "
+               "explain once the number of tests is allowed for."),
     "fc_intro": ("Forecast against the published value",
-                 "Walk-forward, out-of-sample forecasts from Phase 3 (PCE) and the Phase 4 redo (CPI), Jul 2023 "
-                 "onward. Pick a target and a model family; the chart shows the same model with and without the "
-                 "FSBI core, on the months all shown models cover. Black is the published value."),
-    "fc_abl": ("Does adding FSBI lower the error, for any model?",
-               "The same comparison for every model family at once. Blue is without FSBI, orange with; the dotted "
-               "line is the training mean. Orange to the left of blue would mean FSBI helps."),
+                 "Forecasts made month by month using only data available at the time, Jul 2023 onward. Pick a "
+                 "target and a model type; the chart shows the same model with and without FSBI. Black is what was "
+                 "actually published."),
+    "fc_abl": ("Does adding FSBI lower the error, for any model type?",
+               "The same comparison for every model type at once. Blue is without FSBI, orange with; the dotted "
+               "line is simply using the average. Orange to the left of blue would mean FSBI helps."),
     "fc_kf": ("Key factors: what the forecast is built from",
-              "Which columns a Lasso keeps when it can choose among every public and FSBI column available on the "
-              "forecast date. Bars to the right push the forecast up when the column is high. Follows the target "
-              "chosen above."),
-    "ix_lines": ("FSBI against the public series",
-                 "The index against the public series it's meant to lead. Growth rates only: levels trend together "
-                 "and say nothing about a lead."),
+              "When a model can choose among every official and FSBI series available on the forecast date, these "
+              "are the ones it keeps. A bar to the right pushes the forecast up when that series is high. Follows "
+              "the target chosen above."),
+    "ix_lines": ("FSBI against the official series",
+                 "FSBI against the official series it's meant to lead, as growth rates: index levels trend "
+                 "together and say nothing about which moves first."),
     "ix_scatter": ("How closely do they move together?",
-                   "The same two series, one point per month. A tight upward cloud would mean FSBI growth and the "
-                   "public series move together; set a lead to ask whether FSBI growth k months earlier lines up "
-                   "with the public series later. The correlation in the subtitle is descriptive: it has no "
-                   "controls, so it can't say whether FSBI adds anything to what's already public. The next chart "
-                   "does."),
-    "ix_partial": ("What is left once public data is known?",
-                   "FSBI's correlation with a target with no controls, after the target's own lags, and after own "
-                   "lags plus the public data out on the forecast date, each with a 90% bootstrap interval (Phase "
-                   "2, table 07). A useful predictor would stay clearly away from zero in the right-hand group."),
-    "ix_lead": ("Does it lead?",
-                "Correlation between FSBI k months earlier and the target, with 90% bootstrap intervals (Phase 2, "
-                "table 06). A lead would show as a correlation that stays clearly above zero for k of 1 or more "
-                "outside the pandemic. YoY pairs are flat across k, which is a shared trend, not a lead."),
+                   "The same two series, one point per month. A tight upward cloud means they move together. Set a "
+                   "lead to ask whether FSBI growth a few months earlier lines up with the official series later. "
+                   "This view doesn't account for what else is known by the forecast date; the next chart does."),
+    "ix_partial": ("What is left once official data is known?",
+                   "How strongly FSBI relates to each target on its own, after allowing for the target's own recent "
+                   "history, and after also allowing for the official data out by the forecast date. Bars show the "
+                   "90% range. A useful predictor would stay clearly away from zero in the right-hand group."),
+    "ix_lead": ("Does FSBI move first?",
+                "How strongly FSBI k months earlier relates to the target, with 90% ranges. A lead would show as a "
+                "relationship that stays clearly above zero for k of 1 or more, outside the pandemic. "
+                "Year-over-year pairs are flat across k, which is a shared trend, not a lead."),
     "tr_table": ("Performance, all strategies",
-                 "Every scored row from Phase 5 (table p5_01): cumulative return after costs, risk measures, its "
-                 "naive or historical benchmark, and the verdict on both standards: the brief's (beat a naive or "
-                 "historical benchmark) and each strategy's own stricter, pre-set criteria."),
-    "tr_table_how": "Click a header to sort (shift-click to sort by several). Type in the row under the headers "
-                    "to filter: text matches part of a value, and numeric columns take comparisons such as > 5 or "
-                    "< 0.10.",
+                 "Every simulated strategy after costs, with its risk measures and the simple benchmark it has to "
+                 "beat. Two verdicts: whether it beats that benchmark by more than luck would explain, allowing for "
+                 "the number of strategies tested; and whether it meets the stricter criteria we set for it before "
+                 "seeing any results."),
+    "tr_table_how": "Click a header to sort, or type in the row under the headers to filter (numeric columns take "
+                    "comparisons such as > 5). More columns, such as volatility and the Sortino ratio, are under "
+                    "Toggle columns.",
     "tr_equity": ("Portfolio performance over time", "Growth of 100 and drawdown for any strategy."),
     "tr_dial": ("Sensitivity to forecast accuracy",
                 "A strategy that trades on forecasting skill should earn more as the forecast gets better (towards "
                 "the left). The Kalshi contracts do. The sector tilt does the opposite, which is why its return "
-                "isn't credited to forecasting PCE. λ = 0 is a perfect forecast, shown as a reference only."),
-    "tr_scen": ("Scenarios: optimistic and pessimistic PCE, costs and risk controls",
-                "Pick a set of scenarios and a measure. Each row is one strategy and arm; the round marker is the "
-                "base case and the other markers show where that row lands in each scenario (table p5_04)."),
-    "tr_scen_table": "All scenarios, cumulative return (table p5_04):",
-    "tr_mc": ("Monte Carlo on the sector tilt",
-              "Each row is one pair, arm and simulation from 2,000 runs (table p5_02): the bar is the 5th to 95th "
-              "percentile of cumulative return, the tick the median, the black dot the actual backtest."),
+                "isn't credited to forecasting PCE. A perfect forecast (0) is shown as a reference only."),
+    "tr_scen": ("Scenarios: optimistic and pessimistic PCE forecasts, costs and risk controls",
+                "Pick a set of scenarios and a measure. Each row is one strategy; the round marker is the base case "
+                "and the other markers show where that strategy lands in each scenario."),
+    "tr_scen_table": "All scenarios, cumulative return",
+    "tr_mc": ("Range of outcomes for the sector tilt",
+              "2,000 simulated runs per row, adding realistic forecast noise, market swings, or both. The bar spans "
+              "the middle 90% of outcomes, the tick is the middle outcome, and the black dot is what the backtest "
+              "actually returned."),
     "tr_fresh": ("Fresh data: Aug and Sep 2026",
-                 "Months no model or rule was chosen on, traded with the committed models (table p5_05). Two "
-                 "months only, so a sanity check, not a test."),
-    "footer": "Samples are small (21 to 24 periods for most strategy rows, 36 test months for the forecasts), so "
-              "no significant result doesn't rule out a small edge. Full write-ups and limitations: "
-              "reports/eda_report.md, modeling_report.md, trading_report.md and phase5_report.md.",
+                 "Months that no model or rule was chosen on, traded with the same models. Two months only, so a "
+                 "sanity check, not a test."),
+    "ins_dial": ("", ""),
+    "footer": "Simulated results after costs; not investment advice. Samples are small (21 to 24 trading periods "
+              "for most strategies, 36 test months for the forecasts), so a small edge can't be ruled out. Full "
+              "write-ups and limitations are in the project reports.",
+}
+SOURCES = {
+    "sum_q1": "Source: table 00_headline (Phase 2).",
+    "sum_q2": "Source: table p5_01 (Phase 5). Two rows identical to another are left out of the chart; they're in "
+              "the table on the Trading results tab.",
+    "fc_intro": "Source: p3_predictions and p3_cpi_predictions (Phases 3 and 4). Errors are recomputed on the months "
+                "every shown model covers.",
+    "fc_abl": "Source: p3_predictions and p3_cpi_predictions.",
+    "fc_kf": "Source: table p3_09 (Phase 3).",
+    "ix_lines": "Source: data/interim/monthly_national.csv (Phase 1; not in the repository).",
+    "ix_scatter": "Source: data/interim/monthly_national.csv. The correlation and line are computed here and are "
+                  "descriptive only.",
+    "ix_partial": "Source: table 07 (Phase 2).",
+    "ix_lead": "Source: table 06 (Phase 2).",
+    "tr_table": "Source: table p5_01 (Phase 5).",
+    "tr_equity": "Sources: p4_01, p4_07 and the Phase 5 rebuild (each line ends at its p5_01 return).",
+    "tr_dial": "Source: table p5_03 (Phase 5).",
+    "tr_scen": "Source: table p5_04 (Phase 5).",
+    "tr_mc": "Source: table p5_02 (Phase 5).",
+    "tr_fresh": "Source: table p5_05 (Phase 5).",
+    "ins_dial": "Sources: chart from table p5_03; figures in the text from tables p5_03, p5_04 and p5_02 (Phase 5).",
 }
 LEADS = [(0, "Same month"), (1, "FSBI 1 month earlier"), (2, "FSBI 2 months earlier"), (3, "FSBI 3 months earlier")]
 WINDOWS = [("", "All months (2019 on)"), ("2022-07-01", "Jul 2022 on")]
@@ -110,14 +132,14 @@ def tile_specs():
     """(value, label, sub) for the four headline tiles."""
     h = D.headline_counts()
     return [
-        (f"{h['fsbi_helped']} of {h['fsbi_cases']}", "cases where adding FSBI lowered forecast error",
-         "ridge, history + public data vs + FSBI core (table 00_headline)"),
-        (f"{h['kalshi_rmse']:.3f} vs {h['our_rmse']:.3f}", "Kalshi's core PCE error vs ours, day 19",
-         f"RMSE in pp; Diebold-Mariano p = {h['kalshi_dm_p']:.3f} (table p4_02)"),
-        (f"{h['rows_pass_brief']} of {h['rows_scored']}", "strategy rows that pass the brief's standard",
-         "positive, beats its benchmark, 10+ periods, Holm p < 0.10 (table p5_01)"),
-        (f"{h['best_return']:+.0f}%", f"best row: sector tilt {h['best_label']}",
-         f"Holm p = {h['best_holm_p']:.2f}, and a more accurate forecast earns less (table p5_03)"),
+        (f"{h['fsbi_helped']} of {h['fsbi_cases']}", "forecast cases where adding FSBI lowered the error",
+         "PCE spending, PCE prices and CPI, before and after CPI is out"),
+        (f"{h['kalshi_rmse']:.3f} vs {h['our_rmse']:.3f}", "Kalshi's core PCE forecast error vs ours, after CPI",
+         "percentage points; the market is about twice as accurate"),
+        (f"{h['rows_pass_brief']} of {h['rows_scored']}", "strategy results that beat their benchmark reliably",
+         "making money and beating the benchmark by more than luck, allowing for the number of tests"),
+        (f"{h['best_return']:+.0f}%", "best result: FSBI sector tilt (retail vs staples)",
+         "but a more accurate forecast would have earned less, so it isn't a forecasting edge"),
     ]
 
 
@@ -128,11 +150,11 @@ def forecast_tile_specs(panel, family):
         wo = D.rmse(panel.without_fsbi, panel.actual) if "without_fsbi" in panel else None
         wi = D.rmse(panel.with_fsbi, panel.actual) if "with_fsbi" in panel else None
         if mean is not None:
-            out.append((f"{mean:.3f}", "RMSE, training mean", f"{len(panel)} months"))
+            out.append((f"{mean:.3f}", "error, using the average", f"RMSE in percentage points, {len(panel)} months"))
         if wo is not None:
-            out.append((f"{wo:.3f}", f"RMSE, {family} without FSBI", "history + public data"))
+            out.append((f"{wo:.3f}", f"error, {family} without FSBI", "official data and recent history"))
         if wi is not None:
-            out.append((f"{wi:.3f}", f"RMSE, {family} with FSBI", "history + public data + FSBI core"))
+            out.append((f"{wi:.3f}", f"error, {family} with FSBI", "the same, plus three FSBI series"))
         if wo and wi is not None:
             out.append((f"{(wi / wo - 1) * 100:+.1f}%", "change in error from adding FSBI",
                         "negative would mean FSBI helps"))
@@ -153,7 +175,7 @@ def forecast_parts(target, family, variant, vintage):
 def key_factor_parts(target):
     """(figure, caption) for the key-factors panel of one target and forecast date."""
     base, date = target.split("|")
-    info, f = D.key_factors(D.TARGETS[base], date)
+    info, f = D.key_factors(D.TARGETS[base], date)            # p3_09 is keyed by the report labels
     return F.key_factors(info, f, D.TARGETS[base], D.DATES[date]), F.key_factors_caption(info, f)
 
 
@@ -175,7 +197,8 @@ def partial_output(choice):
 
 def pair_options():
     cc = D.table("06_cross_correlations")[["target", "FSBI"]].drop_duplicates()
-    return [(f"{t}|{f}", f"{t} and FSBI {f}") for t, f in cc.itertuples(index=False)]
+    return [(f"{t}|{f}", f"{D.target_growth_name(t)} and FSBI {D.measure_name(f)}")
+            for t, f in cc.itertuples(index=False)]
 
 
 def dial_options():
@@ -202,9 +225,11 @@ def note(text):
 
 
 def section(key, *children):
-    """A white card with the heading and intro text of TEXT[key]."""
+    """A white card with the heading and intro text of TEXT[key], and its source note (SOURCES[key]) at the foot."""
     title, intro = TEXT[key]
-    return html.Div([html.H3(title), note(intro), *children], className="section")
+    head = [html.H3(title), note(intro)] if title else []
+    foot = [html.P(SOURCES[key], className="source-note")] if key in SOURCES else []
+    return html.Div(head + list(children) + foot, className="section")
 
 
 def takeaway(tab):
@@ -235,11 +260,11 @@ def frame(df):
 
 def comparison_datatable():
     """The Phase 5 comparison as a sortable, filterable table (numbers sort by value; display rounding only)."""
-    columns, records = F.comparison_records()
+    columns, records, hidden = F.comparison_records()
     numeric = [c["id"] for c in columns if c.get("type") == "numeric"]
     text = [c["id"] for c in columns if c.get("type") != "numeric"]
     return dash_table.DataTable(
-        id="cmp-table", columns=columns, data=records,
+        id="cmp-table", columns=columns, data=records, hidden_columns=hidden,
         sort_action="native", sort_mode="multi", filter_action="native",
         filter_options={"case": "insensitive", "placeholder_text": "filter…"},
         page_action="none",
@@ -252,7 +277,8 @@ def comparison_datatable():
                     "minWidth": "70px", "maxWidth": "240px", "whiteSpace": "normal", "height": "auto"},
         style_cell_conditional=[{"if": {"column_id": c}, "textAlign": "right"} for c in numeric]
         + [{"if": {"column_id": c}, "textAlign": "left"} for c in text]
-        + [{"if": {"column_id": "family"}, "minWidth": "180px"}],
+        + [{"if": {"column_id": "strategy"}, "minWidth": "220px"}, {"if": {"column_id": "window"}, "minWidth": "90px"}],
+        css=[{"selector": ".show-hide", "rule": "font-family: inherit; font-size: 13px; margin: 0 0 8px;"}],
     )
 
 
@@ -353,10 +379,12 @@ def trading_tab():
 
 def insights_tab():
     blocks = []
-    for heading, intro, bullets in S.insights():
-        blocks.append(html.Div([html.H3(heading), note(intro),
-                                html.Ul([html.Li(dcc.Markdown(b)) for b in bullets])],
-                               className="section insight"))
+    for key, heading, intro, bullets in S.insights():
+        body = [html.H3(heading), note(intro), html.Ul([html.Li(dcc.Markdown(b)) for b in bullets])]
+        if key == "accuracy":                              # the brief's question, answered with one chart
+            body.insert(2, graph(F.skill_dial("S1 core PCE contracts vs Kalshi", "day5", height=400)))
+            body.append(html.P(SOURCES["ins_dial"], className="source-note"))
+        blocks.append(html.Div(body, className="section insight"))
     return html.Div(blocks + [html.P(TEXT["footer"], className="footer")], className="page")
 
 

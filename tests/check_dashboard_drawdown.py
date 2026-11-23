@@ -57,7 +57,7 @@ for choice in F.EQUITY_CHOICES:
             rows.append(("PASS" if ok else "FAIL", fam, row, arm, t.name, exp, drawn, f"{from_r:9.4f}"))
     else:
         fam = {"S1": "S1 core PCE contracts vs Kalshi", "S3": "S3 sector tilt (monthly)"}[kind]
-        for arm, needle in [("main", "Main arm"), ("FSBI", "FSBI arm")]:
+        for arm, needle in [("main", "Without FSBI"), ("FSBI", "With FSBI")]:
             t = trace(fig, needle)
             drawn = -float(np.min(t.y))
             exp = expected(fam, case, arm)

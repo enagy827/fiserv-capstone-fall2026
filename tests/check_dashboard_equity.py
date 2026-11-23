@@ -59,18 +59,18 @@ for choice in F.EQUITY_CHOICES:
 for case in ["day19", "day5"]:
     fig = F.equity_curve(f"S1|{case}")
     fam = "S1 core PCE contracts vs Kalshi"
-    main = last_y(fig, "Main arm")
-    record(fam, case, "main", "Main arm", expected(fam, case, "main", "cum_return_pct"), main, main)
-    fs = last_y(fig, "FSBI arm")
-    record(fam, case, "FSBI", "FSBI arm", expected(fam, case, "FSBI", "cum_return_pct"), fs, fs)
+    main = last_y(fig, "Without FSBI")
+    record(fam, case, "main", "Without FSBI", expected(fam, case, "main", "cum_return_pct"), main, main)
+    fs = last_y(fig, "With FSBI")
+    record(fam, case, "FSBI", "With FSBI", expected(fam, case, "FSBI", "cum_return_pct"), fs, fs)
     names = [t.name for t in fig.data]
-    b = main if "Main arm = training mean" in names else last_y(fig, "Training-mean arm")
+    b = main if "Without FSBI = average-based forecast (the benchmark)" in names else last_y(fig, "Average-based forecast")
     record(fam, case, "main", "benchmark: training-mean arm", expected(fam, case, "main", "benchmark_cum_return_pct"),
            b, b)
 for pair in ["XLY-XLP", "XRT-XLP"]:
     fig = F.equity_curve(f"S3|{pair}")
     fam = "S3 sector tilt (monthly)"
-    for arm, nm in [("main", "Main arm"), ("FSBI", "FSBI arm")]:
+    for arm, nm in [("main", "Without FSBI"), ("FSBI", "With FSBI")]:
         g = last_y(fig, nm)
         record(fam, pair, arm, nm, expected(fam, pair, arm, "cum_return_pct"), g, g)
     b = float(fig.layout.shapes[0].y0) - 100

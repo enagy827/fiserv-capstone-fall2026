@@ -10,7 +10,7 @@ matches the selection; charts are drawn the first time they become visible. Two 
 page says so where they apply:
   - the forecast charts are fixed to pandemic rows excluded and first-release actuals;
   - the FSBI time series and scatter are fixed to the sales measure from Jul 2022 on;
-  - the comparison table is a plain table (no sorting or filtering).
+  - the comparison table is a plain table with the eight main columns (no sorting, filtering or extra columns).
 The stylesheet is dashboard/assets/style.css, inlined. Fonts load from Google Fonts when online and fall back to
 the system font otherwise.
 
@@ -107,7 +107,9 @@ class Page:
     @staticmethod
     def section(key, *parts, cls="section"):
         title, intro = A.TEXT[key]
-        return (f"<div class='{cls}'><h3>{H.escape(title)}</h3>{Page.note(intro)}" + "".join(parts) + "</div>")
+        head = f"<h3>{H.escape(title)}</h3>{Page.note(intro)}" if title else ""
+        foot = f"<p class='source-note'>{H.escape(A.SOURCES[key])}</p>" if key in A.SOURCES else ""
+        return f"<div class='{cls}'>{head}" + "".join(parts) + f"{foot}</div>"
 
     @staticmethod
     def select(sid, label, options, value):
@@ -216,16 +218,21 @@ def _trading(p):
                                    p.select("x-sc-metric", "Measure", metrics, "cum_return_pct")),
                         *scen,
                         f"<details><summary class='caption' style='cursor:pointer;margin:14px 0 8px'>"
-                        f"{H.escape(A.TEXT['tr_scen_table'])}</summary>{p.table(F.scenario_table())}</details>")
+                        f"{H.escape(A.TEXT['tr_scen_table'])} (click to show)</summary>"
+                        f"{p.table(F.scenario_table())}</details>")
             + p.section("tr_mc", p.fig(F.monte_carlo()))
             + p.section("tr_fresh", p.table(F.fresh_table())))
 
 
 def _insights(p):
     out = []
-    for heading, intro, bullets in S.insights():
-        out.append(f"<div class='section insight'><h3>{H.escape(heading)}</h3>{p.note(intro)}<ul>"
-                   + "".join(f"<li>{S.to_html(b)}</li>" for b in bullets) + "</ul></div>")
+    for key, heading, intro, bullets in S.insights():
+        chart = ""
+        if key == "accuracy":
+            chart = p.fig(F.skill_dial("S1 core PCE contracts vs Kalshi", "day5", height=400))
+        foot = f"<p class='source-note'>{H.escape(A.SOURCES['ins_dial'])}</p>" if key == "accuracy" else ""
+        out.append(f"<div class='section insight'><h3>{H.escape(heading)}</h3>{p.note(intro)}{chart}<ul>"
+                   + "".join(f"<li>{S.to_html(b)}</li>" for b in bullets) + f"</ul>{foot}</div>")
     return "".join(out) + p.note(A.TEXT["footer"], "footer")
 
 

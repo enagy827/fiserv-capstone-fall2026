@@ -86,3 +86,7 @@ body { font-family: 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial
 
 .tab-content { background: #f3f5f8; }
 .tabpane[hidden] { display: none; }
+.source-note { color: #8b93a1; font-size: 12px; margin: 10px 0 0; }
+.set-note { color: #5a6578; font-size: 13px; margin: 2px 0 10px; }
+.show-hide { font-family: inherit !important; font-size: 13px !important; background: #ffffff;
+             border: 1px solid #cfd6e2 !important; border-radius: 6px; padding: 5px 10px !important; cursor: pointer; }

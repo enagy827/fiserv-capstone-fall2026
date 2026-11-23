@@ -57,13 +57,13 @@ def forecast_vs_actual(panel, target_label, family):
     fig.add_scatter(x=panel.index, y=panel.actual, name="Actual (published)", mode="lines+markers",
                     line=dict(color=INK, width=2), marker=dict(size=5), hovertemplate="%{y:.3f}")
     if "mean" in panel:
-        fig.add_scatter(x=panel.index, y=panel["mean"], name="Training mean (benchmark)", mode="lines",
+        fig.add_scatter(x=panel.index, y=panel["mean"], name="Using the average (benchmark)", mode="lines",
                         line=dict(color=GREY, width=2, dash="dot"), hovertemplate="%{y:.3f}")
     if "without_fsbi" in panel:
-        fig.add_scatter(x=panel.index, y=panel.without_fsbi, name=f"{family}, history + public data", mode="lines",
+        fig.add_scatter(x=panel.index, y=panel.without_fsbi, name=f"{family}, official data and recent history", mode="lines",
                         line=dict(color=BLUE, width=2), hovertemplate="%{y:.3f}")
     if "with_fsbi" in panel:
-        fig.add_scatter(x=panel.index, y=panel.with_fsbi, name=f"{family}, + FSBI core", mode="lines",
+        fig.add_scatter(x=panel.index, y=panel.with_fsbi, name=f"{family}, plus FSBI", mode="lines",
                         line=dict(color=ORANGE, width=2, dash="dash"), hovertemplate="%{y:.3f}")
     return _style(fig, f"{target_label}: forecast vs actual (walk-forward, out of sample)", ytitle="% month over month")
 
@@ -77,16 +77,16 @@ def fsbi_ablation(fam, target_label):
     for _, r in fam.iterrows():
         fig.add_scatter(x=[r.without_fsbi, r.with_fsbi], y=[r.family, r.family], mode="lines",
                         line=dict(color=GRID, width=3), showlegend=False, hoverinfo="skip")
-    fig.add_scatter(x=fam.without_fsbi, y=fam.family, mode="markers", name="History + public data",
+    fig.add_scatter(x=fam.without_fsbi, y=fam.family, mode="markers", name="Official data and recent history",
                     marker=dict(color=BLUE, size=11, line=dict(color=SURFACE, width=2)),
                     hovertemplate="%{y}: RMSE %{x:.3f}<extra>without FSBI</extra>")
-    fig.add_scatter(x=fam.with_fsbi, y=fam.family, mode="markers", name="+ FSBI core",
+    fig.add_scatter(x=fam.with_fsbi, y=fam.family, mode="markers", name="Same, plus FSBI",
                     marker=dict(color=ORANGE, size=14, symbol="diamond-open", line=dict(color=ORANGE, width=2)),
                     hovertemplate="%{y}: RMSE %{x:.3f}<extra>with FSBI</extra>")
     mean = fam["mean"].iloc[0]
     if pd.notna(mean):
         fig.add_vline(x=mean, line=dict(color=GREY, width=1.5, dash="dot"),
-                      annotation_text=f"training mean {mean:.3f}", annotation_position="bottom right",
+                      annotation_text=f"using the average {mean:.3f}", annotation_position="bottom right",
                       annotation_font=dict(size=11, color=MUTED))
     fig = _style(fig, f"{target_label}: does adding FSBI lower the error? (left is better)",
                  xtitle="RMSE, percentage points", height=400, hovermode="closest")
@@ -98,24 +98,26 @@ def fsbi_ablation(fam, target_label):
 def headline_rmse():
     """Phase 2's eight target and date combinations: history + public data, with and without the FSBI core."""
     h = D.table("00_headline").rename(columns={"Unnamed: 0": "case"}).iloc[::-1]
+    h["case"] = h.case.map(D.case_name)
     fig = go.Figure()
     for _, r in h.iterrows():
         fig.add_scatter(x=[r["AR+public"], r["AR+public+FSBI"]], y=[r.case, r.case], mode="lines",
                         line=dict(color=GRID, width=3), showlegend=False, hoverinfo="skip")
-    fig.add_scatter(x=h["mean"], y=h.case, mode="markers", name="Training mean",
+    fig.add_scatter(x=h["mean"], y=h.case, mode="markers", name="Average-based forecast",
                     marker=dict(color=GREY, size=10, symbol="line-ns", line=dict(color=GREY, width=2)),
-                    hovertemplate="%{y}: RMSE %{x:.3f}<extra>training mean</extra>")
-    fig.add_scatter(x=h["AR+public"], y=h.case, mode="markers", name="History + public data",
+                    hovertemplate="%{y}: RMSE %{x:.3f}<extra>average-based forecast</extra>")
+    fig.add_scatter(x=h["AR+public"], y=h.case, mode="markers", name="Official data and recent history",
                     marker=dict(color=BLUE, size=11, line=dict(color=SURFACE, width=2)),
                     hovertemplate="%{y}: RMSE %{x:.3f}<extra>without FSBI</extra>")
-    fig.add_scatter(x=h["AR+public+FSBI"], y=h.case, mode="markers", name="+ FSBI core",
+    fig.add_scatter(x=h["AR+public+FSBI"], y=h.case, mode="markers", name="Same, plus FSBI",
                     marker=dict(color=ORANGE, size=14, symbol="diamond-open", line=dict(color=ORANGE, width=2)),
                     hovertemplate="%{y}: RMSE %{x:.3f}<extra>with FSBI</extra>")
     fig = _style(fig, "Forecast error with and without FSBI, all eight cases (left is better)",
-                 xtitle="RMSE, percentage points (ridge, 36 test months; table 00_headline)", height=400,
+                 xtitle="forecast error (RMSE, percentage points; 36 test months)", height=400,
                  hovermode="closest")
     fig.update_xaxes(showgrid=True, gridcolor=GRID, rangemode="tozero")
     fig.update_yaxes(showgrid=False, zeroline=False)
+    fig.update_layout(margin=dict(l=230))
     return fig
 
 
@@ -151,7 +153,8 @@ def cross_correlation(target, fsbi):
                         customdata=s[["lo90", "hi90", "n"]],
                         hovertemplate="r = %{y:.2f} (90%: %{customdata[0]:.2f} to %{customdata[1]:.2f}, "
                                       "n = %{customdata[2]})")
-    fig = _style(fig, f"Does FSBI {fsbi} lead {target}?", ytitle="correlation",
+    fig = _style(fig, f"Does FSBI {D.measure_name(fsbi)} move before {D.target_growth_name(target)}?",
+                 ytitle="correlation",
                  xtitle="months FSBI leads the target (0 = same month)")
     fig.update_xaxes(dtick=1)
     fig.update_yaxes(range=[-1, 1])
@@ -161,53 +164,62 @@ def cross_correlation(target, fsbi):
 # ---------------------------------------------------------------- trading
 
 def strategy_returns():
-    """Every scored row from Phase 5: cumulative return against its naive or historical benchmark."""
-    c = D.comparison()
-    c = c[c.scored].iloc[::-1]
+    """Every scored row from Phase 5, grouped into the two strategy sets Fiserv asked for (before and after CPI) and
+    the Oct 28 reset: cumulative return against its naive or historical benchmark. The two 'public data only (same as
+    main)' rows equal their main arm exactly, so they're left out of the chart (they stay in the table)."""
+    c = D.plain_comparison()
+    c = c[~c.duplicate].copy()
+    c["label"] = c.strategy.str.replace("Core PCE contracts on Kalshi, ", "Core PCE contracts, ", regex=False) \
+        + ", " + c.arm_plain
+    order = []                                             # top to bottom: a bold header per set, then its rows
+    for st in D.SETS:
+        order.append(f"<b>{st}</b>")
+        order += list(c[c.set == st].label)
     fig = go.Figure()
     for _, r in c.iterrows():
         fig.add_scatter(x=[r.benchmark_cum_return_pct, r.cum_return_pct], y=[r.label, r.label], mode="lines",
                         line=dict(color=GRID, width=3), showlegend=False, hoverinfo="skip")
-    fig.add_scatter(x=c.benchmark_cum_return_pct, y=c.label, mode="markers", name="Naive or historical benchmark",
+    fig.add_scatter(x=c.benchmark_cum_return_pct, y=c.label, mode="markers", name="Its naive or historical benchmark",
                     marker=dict(color=GREY, size=10, symbol="line-ns", line=dict(color=GREY, width=2)),
-                    customdata=c[["benchmark"]], hovertemplate="%{x:+.1f}%<extra>%{customdata[0]}</extra>")
-    is_fsbi = c.arm.str.contains("FSBI")
-    for mask, colour, symbol, name in [(~is_fsbi, BLUE, "circle", "Strategy, main or rule-based arm"),
-                                       (is_fsbi, ORANGE, "diamond", "Strategy, FSBI arm")]:
-        s = c[mask]
-        fig.add_scatter(x=s.cum_return_pct, y=s.label, mode="markers", name=name,
+                    customdata=c[["benchmark_plain"]], hovertemplate="%{x:+.1f}%<extra>%{customdata[0]}</extra>")
+    is_fsbi = c.arm_plain == "with FSBI"
+    for mask, colour, symbol, name in [(~is_fsbi, BLUE, "circle", "Strategy without FSBI"),
+                                       (is_fsbi, ORANGE, "diamond", "Strategy with FSBI")]:
+        sub = c[mask]
+        fig.add_scatter(x=sub.cum_return_pct, y=sub.label, mode="markers", name=name,
                         marker=dict(color=colour, size=11, symbol=symbol, line=dict(color=SURFACE, width=2)),
-                        customdata=s[["sharpe", "max_drawdown_pct", "p_excess_holm", "brief_verdict"]],
+                        customdata=sub[["sharpe", "max_drawdown_pct", "significant", "benchmark_plain"]],
                         hovertemplate="%{x:+.1f}% · Sharpe %{customdata[0]:.2f} · max drawdown %{customdata[1]:.1f}%"
-                                      "<br>Holm p vs benchmark %{customdata[2]:.2f} · brief's standard: "
-                                      "%{customdata[3]}<extra></extra>")
+                                      "<br>benchmark: %{customdata[3]}<br>significant after allowing for the number "
+                                      "of tests: %{customdata[2]}<extra></extra>")
     fig = _style(fig, "Every strategy against its benchmark: cumulative return after costs",
-                 xtitle="cumulative return, % (table p5_01)", height=620, hovermode="closest")
+                 xtitle="cumulative return after costs, %", height=720, hovermode="closest")
     fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c3cad6", ticksuffix="%")
-    fig.update_yaxes(showgrid=False, zeroline=False)
-    fig.update_layout(margin=dict(l=300))
+    fig.update_yaxes(showgrid=False, zeroline=False, categoryorder="array", categoryarray=order[::-1],
+                     tickfont=dict(size=12), range=[-0.6, len(order) - 0.4])
+    fig.update_layout(margin=dict(l=440))
     return fig
 
 
-EQUITY_CHOICES = {
-    "S1|day19": "Core PCE contracts vs Kalshi, day 19",
-    "S1|day5": "Core PCE contracts vs Kalshi, day 5",
-    "S4C|CPI MoM": "CPI contracts vs Kalshi, day 5",
-    "S4C|Core CPI MoM": "Core CPI contracts vs Kalshi, day 5",
-    "S3|XLY-XLP": "Sector tilt, XLY − XLP (monthly)",
-    "S3|XRT-XLP": "Sector tilt, XRT − XLP (monthly)",
-    "S5|retail: XRT-SPY": "Sector pair before CPI, retail: XRT − SPY",
-    "S5|total: XLY-XLP": "Sector pair before CPI, total: XLY − XLP",
-    "S5|construction: XHB-SPY": "Sector pair before CPI, construction: XHB − SPY",
-    "S5|construction: ITB-SPY": "Sector pair before CPI, construction: ITB − SPY (robustness)",
-    "TC|primary": "Selling Kalshi longshots (rule-based)",
-    "TB|primary": "Earnings trade, quarterly (Jul 2022 on)",
+EQUITY_CHOICES = {                                  # grouped as on the summary tab: before CPI, after CPI, other
+    "S1|day5": "Before CPI · Core PCE contracts on Kalshi (day 5)",
+    "S4C|CPI MoM": "Before CPI · CPI contracts on Kalshi (day 5)",
+    "S4C|Core CPI MoM": "Before CPI · Core CPI contracts on Kalshi (day 5)",
+    "S5|retail: XRT-SPY": "Before CPI · Sector pair: retail vs market (XRT − SPY)",
+    "S5|total: XLY-XLP": "Before CPI · Sector pair: consumer discretionary vs staples (XLY − XLP)",
+    "S5|construction: XHB-SPY": "Before CPI · Sector pair: homebuilders vs market (XHB − SPY)",
+    "S5|construction: ITB-SPY": "Before CPI · Sector pair: homebuilders vs market (ITB − SPY, robustness)",
+    "S1|day19": "After CPI · Core PCE contracts on Kalshi (day 19)",
+    "S3|XLY-XLP": "After CPI · Sector tilt: consumer discretionary vs staples (XLY − XLP)",
+    "S3|XRT-XLP": "After CPI · Sector tilt: retail vs staples (XRT − XLP)",
+    "TC|primary": "Other · Selling long-shot contracts on Kalshi (no forecast)",
+    "TB|primary": "Other · Earnings trade on FSBI sub-sector trends (quarterly)",
 }
 
 EQUITY_CAPTIONS = {
     "S1": "Growth of 100 trading Kalshi core PCE contracts, one point per traded release (x is the target month), "
           "net of fees. From p4_01_trades. Blue is the main arm, orange the FSBI arm, grey the training-mean arm "
-          "(the benchmark); under the fixed rule the main arm is the training mean, so they share one line.",
+          "(the benchmark). Without FSBI, the model for core PCE is simply the average, so those two share one line.",
     "S4C": "Growth of 100 trading Kalshi CPI contracts on day 5, before the CPI release, net of fees. Returns are "
            "rebuilt from p4b_05_trades with Phase 5's contract_returns, so the last point equals p5_01. Blue is the "
            "main arm, orange the FSBI arm, grey the training-mean arm (the benchmark). Flat steps are months with no "
@@ -269,7 +281,7 @@ def equity_curve(choice):
     elif kind == "S3":
         m = D.table("p4_07_sector_months")
         m = m[(m.window == "headline") & (m.pair == case)]
-        for arm, colour, name in [("main", BLUE, "Main arm (Lasso, public data)"), ("FSBI", ORANGE, "FSBI arm")]:
+        for arm, colour, name in [("main", BLUE, "Without FSBI (public data only)"), ("FSBI", ORANGE, "With FSBI")]:
             a = m[m.arm == arm].sort_values("t")
             eq = 100 * (1 + a.month_ret).cumprod()
             fig.add_scatter(x=pd.to_datetime(a.exit), y=eq, name=name, mode="lines+markers",
@@ -290,9 +302,10 @@ def equity_curve(choice):
         arms = {a: t[t.arm == a].sort_values("t") for a in ["main", "FSBI", "mean"]}
         same = arms["main"][["t", "equity_after"]].reset_index(drop=True).equals(
             arms["mean"][["t", "equity_after"]].reset_index(drop=True))
-        shown = [("main", BLUE, "Main arm = training mean" if same else "Main arm"), ("FSBI", ORANGE, "FSBI arm")]
+        shown = [("main", BLUE, "Without FSBI = average-based forecast (the benchmark)" if same else "Without FSBI"),
+                 ("FSBI", ORANGE, "With FSBI")]
         if not same:
-            shown.append(("mean", GREY, "Training-mean arm (benchmark)"))
+            shown.append(("mean", GREY, "Average-based forecast (benchmark)"))
         for arm, colour, name in shown:
             a = arms[arm]
             fig.add_scatter(x=pd.to_datetime(a.t), y=a.equity_after / 100, name=name, mode="lines+markers",
@@ -302,7 +315,7 @@ def equity_curve(choice):
                                           "won %{customdata[3]})")
         fig.add_hline(y=100, line=dict(color=GREY, width=1, dash="dot"))
         note = "one point per traded release, net of fees; x is the target month"
-    return _pair_layout(_style(fig, f"{EQUITY_CHOICES[choice]}<br><sup>growth of 100; {note}</sup>",
+    return _pair_layout(_style(fig, f"{EQUITY_CHOICES[choice].split(' · ', 1)[1]}<br><sup>growth of 100; {note}</sup>",
                                ytitle="equity"))
 
 
@@ -327,7 +340,7 @@ def drawdown_curve(choice):
                         line=dict(color=t.line.color, width=2, dash=t.line.dash), marker=dict(size=4),
                         hovertemplate="%{y:.1f}% below peak")
     fig.add_hline(y=0, line=dict(color=GREY, width=1, dash="dot"))
-    fig = _style(fig, f"{EQUITY_CHOICES[choice]}<br><sup>drawdown: % below the line's running peak</sup>",
+    fig = _style(fig, f"{EQUITY_CHOICES[choice].split(' · ', 1)[1]}<br><sup>drawdown: % below the line's running peak</sup>",
                  ytitle="drawdown, %")
     fig.update_yaxes(ticksuffix="%", rangemode="tozero")
     return _pair_layout(fig)
@@ -342,12 +355,13 @@ def drawdown_caption(choice):
             "Phase 5 comparison table (p5_01)." + extra)
 
 
-def skill_dial(strategy, case):
-    """P&L as the forecast error is scaled: lambda 0 is a perfect forecast, 1 is our model, 2 doubles the error."""
+def skill_dial(strategy, case, height=380):
+    """P&L as the forecast error is scaled: 0 is a perfect forecast (a reference, never a result), 1 is our model,
+    2 doubles the error (table p5_03)."""
     d = D.table("p5_03_skill_dial")
     d = d[(d.strategy == strategy) & (d.case == case)]
     fig = go.Figure()
-    for arm, colour, name in [("main", BLUE, "Main arm"), ("FSBI", ORANGE, "FSBI arm")]:
+    for arm, colour, name in [("main", BLUE, "Without FSBI"), ("FSBI", ORANGE, "With FSBI")]:
         a = d[d.arm == arm].sort_values("lambda")
         if a.empty:
             continue
@@ -356,8 +370,12 @@ def skill_dial(strategy, case):
                         hovertemplate="%{y:+.1f}% (forecast RMSE %{customdata[0]:.3f})")
     fig.add_vline(x=1, line=dict(color=GREY, width=1.5, dash="dot"), annotation_text="our forecast",
                   annotation_position="top", annotation_font=dict(size=11, color=MUTED))
-    fig = _style(fig, f"{strategy}, {case}: return as forecast error is scaled", ytitle="cumulative return, %",
-                 xtitle="λ: 0 = perfect forecast (reference only), 1 = our forecast, 2 = twice the error")
+    title = D.DIAL_NAMES.get((strategy, case), f"{strategy}, {case}")
+    fig = _style(fig, f"{title}: return as the forecast gets better or worse", ytitle="cumulative return, %",
+                 xtitle="forecast error relative to ours: 0 = perfect (reference only), 1 = ours, 2 = twice ours",
+                 height=height)
+    fig.update_xaxes(tickvals=[0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2],
+                     ticktext=["0", "¼", "½", "¾", "1", "1¼", "1½", "2"])
     fig.update_yaxes(ticksuffix="%")
     return fig
 
@@ -365,7 +383,10 @@ def skill_dial(strategy, case):
 def monte_carlo():
     """Sector tilt Monte Carlo: the 5th to 95th percentile range, the median and the actual result (p5_02)."""
     m = D.table("p5_02_monte_carlo").copy()
-    m["label"] = m.pair + " · " + m.arm + " · " + m.simulation
+    sims = {"PCE forecast uncertainty": "forecast noise", "forecast uncertainty + market volatility":
+            "forecast noise + market swings", "market volatility": "market swings"}
+    m["label"] = m.pair.str.replace("-", " − ") + ", " + m.arm.map({"main": "without FSBI", "FSBI": "with FSBI"}) \
+        + ": " + m.simulation.map(sims)
     m = m.iloc[::-1]
     fig = go.Figure()
     for _, r in m.iterrows():
@@ -382,7 +403,7 @@ def monte_carlo():
     fig.add_scatter(x=m.actual_cum_return_pct, y=m.label, mode="markers", name="Actual backtest",
                     marker=dict(color=INK, size=9, line=dict(color=SURFACE, width=2)),
                     hovertemplate="actual %{x:+.1f}%<extra></extra>")
-    fig = _style(fig, "Sector tilt under forecast and market uncertainty (blue = main arm, orange = FSBI arm)",
+    fig = _style(fig, "Sector tilt: range of outcomes under forecast noise and market swings",
                  xtitle="cumulative return over 24 months, %", height=480, hovermode="closest")
     fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c3cad6", ticksuffix="%")
     fig.update_yaxes(showgrid=False, zeroline=False)
@@ -393,42 +414,39 @@ def monte_carlo():
 # ---------------------------------------------------------------- tables (plain frames; the app renders them)
 
 def comparison_table():
-    c = D.comparison()
-    c = c[c.scored]
-    out = pd.DataFrame({
-        "Strategy": c.family, "Row": c.row, "Arm": c.arm,
-        "Cum. return": c.cum_return_pct.map("{:+.1f}%".format),
-        "Volatility": c.ann_vol_pct.map("{:.1f}%".format),
-        "Sharpe": c.sharpe.map("{:.2f}".format), "Sortino": c.sortino.map("{:.2f}".format),
-        "Max DD": c.max_drawdown_pct.map("{:.1f}%".format), "Win rate": (c.win_rate * 100).map("{:.0f}%".format),
-        "Benchmark": c.benchmark_cum_return_pct.map("{:+.1f}%".format),
-        "Holm p": c.p_excess_holm.map("{:.2f}".format),
-        "Brief's standard": c.brief_verdict,
-        "Strict standard": c.strict_verdict.str.replace("EDGE (all 5 criteria)", "passes own 5/5", regex=False),
+    """The comparison as a plain table for the static export: the eight columns the app shows by default."""
+    c = D.plain_comparison()
+    return pd.DataFrame({
+        "Window": c.window,
+        "Strategy": c.strategy, "Signal": c.arm_plain,
+        "Return": c.cum_return_pct.map("{:+.1f}%".format),
+        "Benchmark": c.benchmark_plain + " " + c.benchmark_cum_return_pct.map("({:+.1f}%)".format),
+        "Sharpe": c.sharpe.map("{:.2f}".format), "Max drawdown": c.max_drawdown_pct.map("{:.1f}%".format),
+        "Win rate": (c.win_rate * 100).map("{:.0f}%".format),
+        "Beats benchmark by more than luck?": c.significant, "Own pre-set criteria": c.own_criteria,
     })
-    return out
 
 
-# (column in p5_01, header, kind): kind is text, int, pct (1 dp), spct (signed, 1 dp), ratio (2 dp), share (x100, 0 dp)
+# (column, header, kind, shown by default): kind is text, int, pct (1 dp), spct (signed, 1 dp), ratio (2 dp),
+# share (x100, 0 dp). Hidden columns can be switched on with the table's "Toggle columns" button.
 COMPARISON_COLUMNS = [
-    ("family", "Strategy", "text"), ("row", "Case", "text"), ("arm", "Arm", "text"),
-    ("periods", "Periods", "int"),
-    ("cum_return_pct", "Cumulative return", "spct"),
-    ("benchmark", "Benchmark", "text"),
-    ("benchmark_cum_return_pct", "Benchmark return", "spct"),
-    ("ann_vol_pct", "Volatility (ann.)", "pct"),
-    ("sharpe", "Sharpe", "ratio"), ("sortino", "Sortino", "ratio"),
-    ("max_drawdown_pct", "Max drawdown", "pct"),
-    ("win_rate", "Win rate", "share"),
-    ("p_excess_holm", "Holm p vs benchmark", "ratio"),
-    ("brief_verdict", "Brief's standard", "text"),
-    ("strict_verdict", "Own pre-set criteria", "text"),
+    ("window", "Window", "text", True), ("strategy", "Strategy", "text", True), ("arm_plain", "Signal", "text", True),
+    ("cum_return_pct", "Return after costs", "spct", True),
+    ("benchmark_plain", "Benchmark", "text", True),
+    ("benchmark_cum_return_pct", "Benchmark return", "spct", True),
+    ("sharpe", "Sharpe", "ratio", True), ("max_drawdown_pct", "Max drawdown", "pct", True),
+    ("win_rate", "Win rate", "share", True),
+    ("significant", "Beats benchmark by more than luck?", "text", True),
+    ("own_criteria", "Own pre-set criteria", "text", True),
+    ("periods", "Periods", "int", False), ("ann_vol_pct", "Volatility (annual)", "pct", False),
+    ("sortino", "Sortino", "ratio", False), ("win_loss_ratio", "Win/loss ratio", "ratio", False),
+    ("payoff_ratio", "Payoff ratio", "ratio", False), ("family", "Internal name", "text", False),
 ]
 
 
 def comparison_records():
     """Phase 5's scored rows for the interactive table: numbers stay numeric (so sorting is by value) and the
-    rounding is done by the table's display format. Returns (columns, records) for dash_table.DataTable."""
+    rounding is done by the table's display format. Returns (columns, records, hidden column ids)."""
     from dash.dash_table.Format import Format, Scheme, Sign, Symbol
 
     def pct(dp, sign=Sign.default):
@@ -436,23 +454,25 @@ def comparison_records():
 
     fmt = {"int": Format(precision=0, scheme=Scheme.fixed), "pct": pct(1), "spct": pct(1, Sign.positive),
            "ratio": Format(precision=2, scheme=Scheme.fixed), "share": pct(0)}
-    c = D.comparison()
-    c = c[c.scored].copy()
+    c = D.plain_comparison()
     c["win_rate"] = c.win_rate * 100
     columns = []
-    for col, name, kind in COMPARISON_COLUMNS:
-        spec = {"id": col, "name": name}
+    for col, name, kind, _ in COMPARISON_COLUMNS:
+        spec = {"id": col, "name": name, "hideable": True}
         if kind != "text":
             spec.update(type="numeric", format=fmt[kind])
         columns.append(spec)
-    keep = [col for col, _, _ in COMPARISON_COLUMNS]
+    keep = [col for col, _, _, _ in COMPARISON_COLUMNS]
     records = c[keep].astype(object).where(c[keep].notna(), None).to_dict("records")
-    return columns, records
+    hidden = [col for col, _, _, shown in COMPARISON_COLUMNS if not shown]
+    return columns, records, hidden
 
 
 def scenario_table():
-    s = D.table("p5_04_scenarios")
-    s["Strategy"] = s.strategy + ", " + s.case + ", " + s.arm
+    s = D.table("p5_04_scenarios").copy()
+    s["Strategy"] = [D.DIAL_NAMES.get((a, b), f"{a}, {b}") for a, b in zip(s.strategy, s.case)]
+    s["Strategy"] = s.Strategy + ", " + s.arm.map({"main": "without FSBI", "FSBI": "with FSBI"})
+    s["scenario"] = s.scenario.map(lambda v: "Base case" if v == "base" else D.SCENARIO_LABELS.get(v, v))
     wide = s.pivot_table(index="Strategy", columns="scenario", values="cum_return_pct", sort=False)
     order = [c for c in s.scenario.unique() if c in wide.columns]
     wide = wide[order].map(lambda v: "" if pd.isna(v) else f"{v:+.1f}%")
@@ -461,10 +481,16 @@ def scenario_table():
 
 def fresh_table():
     f = D.table("p5_05_fresh")
+    arms = {"main": "without FSBI", "FSBI": "with FSBI", "mean": "average-based forecast",
+            "always long (benchmark)": "always long (benchmark)"}
     out = pd.DataFrame({
-        "Strategy": f.strategy, "Case": f.case, "Arm": f.arm, "Target month": f.t.str[:7],
-        "Trade": f.trade.fillna(f.side.map({1.0: "long", -1.0: "short"})),
-        "Return": f.return_pct.map("{:+.1f}%".format), "Status": f.status,
+        "Strategy": [D.DIAL_NAMES.get((a, b), f"{a}, {b}") for a, b in zip(f.strategy, f.case)],
+        "Signal": f.arm.map(arms).fillna(f.arm),
+        "Data month": pd.to_datetime(f.t).dt.strftime("%b %Y"),
+        "Trade": [D.fresh_trade(t, sd) for t, sd in zip(f.trade, f.side)],
+        "Return": f.return_pct.map("{:+.1f}%".format),
+        "Status": f.status.str.replace(r"open, marked to (\S+) \(stops not applied\)", r"still open (valued \1)",
+                                       regex=True),
     })
     return out
 
@@ -475,12 +501,11 @@ def key_factors(info, f, target_label, date_label):
     """The columns Lasso keeps for one target and forecast date, with standardised coefficients (table p3_09).
     Blue bars are public data or the target's own history; orange bars are FSBI columns."""
     if info is None:
-        return empty("Phase 3 ran this check for the PCE targets only (table p3_09), so there is no row for a CPI "
-                     "target.")
+        return empty("This view covers the PCE targets only: Phase 3 ran it for PCE, not CPI.")
     if f.empty:
-        return empty(f"Lasso keeps none of the {info['n_candidates']} candidate columns for this target on "
-                     f"{date_label.split(' (')[0]}: its forecast is the training mean. No public or FSBI column "
-                     "carries usable signal this early in the month.")
+        return empty(f"Before CPI is out, the model keeps none of the {info['n_candidates']} candidate "
+                     "columns: its forecast is simply the average. No public or FSBI column carries usable signal "
+                     "this early in the month.")
     f = f.iloc[::-1]
     fig = go.Figure()
     for mask, colour, name in [(~f.fsbi, BLUE, "Public data or the target's own history"),
@@ -495,7 +520,8 @@ def key_factors(info, f, target_label, date_label):
                     hovertemplate="%{y}<br>coefficient %{x:+.3f} pp per 1 SD<extra>%{customdata[0]}</extra>")
     shown = len(f)
     listed = "all" if info["n_kept"] == shown else f"the {shown} largest"
-    fig = _style(fig, f"{target_label}: what the forecast is built from<br><sup>Lasso keeps {info['n_kept']} of "
+    fig = _style(fig, f"{D.TARGET_PLAIN.get(target_label, target_label)}: what the forecast is built from"
+                      f"<br><sup>the model keeps {info['n_kept']} of "
                       f"{info['n_candidates']} candidate columns; {listed} shown</sup>",
                  xtitle="effect on the forecast, pp per 1 standard deviation of the column", height=150 + 44 * shown,
                  hovermode="closest")
@@ -565,8 +591,8 @@ def partial_correlation(pc, target_label, date_label):
     if pc.empty:
         return empty("No partial correlations for this target and date.")
     order = ["none", "AR", "AR + public"]
-    names = {"none": "No controls", "AR": "After the target's own lags",
-             "AR + public": "After own lags and public data"}
+    names = {"none": "FSBI on its own", "AR": "After the target's recent history",
+             "AR + public": "After recent history and official data"}
     shades = {"sales MoM SA": ORANGE, "txn MoM SA": "#b8481c", "sales YoY NSA": "#f3a37f"}
     symbols = {"sales MoM SA": "circle", "txn MoM SA": "diamond", "sales YoY NSA": "square"}
     fig = go.Figure()
@@ -574,7 +600,7 @@ def partial_correlation(pc, target_label, date_label):
     for i, m in enumerate(measures):
         s = pc[pc.FSBI == m].set_index("controls").reindex(order).dropna(subset=["r"])
         xpos = [order.index(c) + (i - (len(measures) - 1) / 2) * 0.2 for c in s.index]
-        fig.add_scatter(x=xpos, y=s.r, mode="markers", name=f"FSBI {m}",
+        fig.add_scatter(x=xpos, y=s.r, mode="markers", name=f"FSBI {D.measure_name(m)}", meta=m,
                         marker=dict(color=shades.get(m, ORANGE), size=11, symbol=symbols.get(m, "circle"),
                                     line=dict(color=SURFACE, width=1.5)),
                         error_y=dict(type="data", symmetric=False, array=s.hi90 - s.r, arrayminus=s.r - s.lo90,
@@ -582,8 +608,9 @@ def partial_correlation(pc, target_label, date_label):
                         customdata=np.column_stack([s.lo90, s.hi90, s.n, [names[c] for c in s.index]]),
                         hovertemplate="%{customdata[3]}<br>r = %{y:+.2f} (90%: %{customdata[0]} to "
                                       "%{customdata[1]}, n = %{customdata[2]})")
-    fig = _style(fig, f"FSBI and {target_label}, {date_label}: what is left once public data is known",
-                 ytitle="correlation with the target (90% interval)", height=420, hovermode="closest")
+    fig = _style(fig, f"FSBI and {D.TARGET_PLAIN.get(target_label, target_label)}: what is left once public "
+                      "data is known",
+                 ytitle="correlation with the target (90% range)", height=420, hovermode="closest")
     fig.update_xaxes(tickmode="array", tickvals=[0, 1, 2], ticktext=[names[c] for c in order], range=[-0.5, 2.5])
     fig.update_yaxes(range=[-0.8, 0.8])
     return fig

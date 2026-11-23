@@ -53,7 +53,8 @@ def target_options():
     for date in DATES:
         for base, label in TARGETS.items():
             if ((have.date == date) & (have.base == base)).any():
-                out.append((f"{base}|{date}", f"{label}, {DATES[date]}"))
+                out.append((f"{base}|{date}", f"{TARGET_PLAIN.get(label, label)}, month over month, "
+                                              f"forecast {DATE_PLAIN[date]}"))
     return out
 
 
@@ -108,8 +109,8 @@ def national():
 
 # FSBI measures and public series offered in the indicator panel: label -> column stem or column
 FSBI_MEASURES = {"Sales": "fsbi_sales", "Transactions": "fsbi_txn", "Real (inflation-adjusted) sales": "fsbi_realsales"}
-FSBI_FORMS = {"MoM %, seasonally adjusted": "mom_sa", "YoY %, not seasonally adjusted": "yoy_nsa",
-              "YoY %, seasonally adjusted": "yoy_sa", "MoM %, not seasonally adjusted": "mom_nsa"}
+FSBI_FORMS = {"monthly change %, seasonally adjusted": "mom_sa", "yearly change %, not seasonally adjusted": "yoy_nsa",
+              "yearly change %, seasonally adjusted": "yoy_sa", "monthly change %, not seasonally adjusted": "mom_nsa"}
 PUBLIC_SERIES = {"PCE spending": "pce", "PCE price index": "pcepi", "Core PCE price index": "pcepilfe",
                  "CPI": "cpiaucsl", "Core CPI": "cpilfesl", "Retail sales": "rsafs"}
 
@@ -178,8 +179,8 @@ def strategy_curve(kind, case):
         rng = pd.date_range(g.first_event.iloc[0], g.last_event.iloc[0], freq="MS")
         idx = list(rng) if len(rng) == int(g.events.iloc[0]) else sorted(set(tr[tr.target == case].t))
         out = []
-        for arm, role, label in [("main", "main", "Main arm"), ("FSBI", "fsbi", "FSBI arm"),
-                                 ("mean", "bench", "Training-mean arm (benchmark)")]:
+        for arm, role, label in [("main", "main", "Without FSBI"), ("FSBI", "fsbi", "With FSBI"),
+                                 ("mean", "bench", "Average-based forecast (benchmark)")]:
             row = (fam, case, "main" if arm == "mean" else arm)
             out.append(_series(arm, role, label, idx, rr[(case, arm)], row,
                                "benchmark_cum_return_pct" if arm == "mean" else "cum_return_pct"))
@@ -192,7 +193,7 @@ def strategy_curve(kind, case):
         role = g.role.iloc[0]
         al = 0.5 * (g.r_long_leg - g.r_short_leg) - 4 * 0.5 * 5e-4      # sector_window always long, as in phase5.py
         row = (fam, case, f"FSBI signal ({role})")
-        return [_series("FSBI", "fsbi", f"FSBI signal ({role})", g.t, g.ret, row),
+        return [_series("FSBI", "fsbi", "With FSBI", g.t, g.ret, row),
                 _series("always long", "bench", "Always long, same pair (benchmark)", g.t, al, row,
                         "benchmark_cum_return_pct")]
     if kind == "TC":                                       # phase5.py comparison(), block "Track C"
@@ -202,7 +203,7 @@ def strategy_curve(kind, case):
         ev = tc.groupby("event").agg(pnl=("pnl", "sum"), close=("close_time", "max")).sort_values("close")
         r = (ev.pnl / P5.TRACK_C_BANKROLL).to_numpy()
         row = ("Track C: sell Kalshi longshots", "all series, primary snapshot", "rule-based (no forecast)")
-        return [_series("rule-based", "main", "Rule-based (no forecast)", ev.close, r, row),
+        return [_series("rule-based", "main", "Rule-based, no forecast", ev.close, r, row),
                 _series("do nothing", "bench", "Do nothing (benchmark)", ev.close, np.zeros(len(r)), row,
                         "benchmark_cum_return_pct")]
     if kind == "TB":                                       # phase5.py comparison(), block "Track B"
@@ -214,7 +215,7 @@ def strategy_curve(kind, case):
         al = sig.assign(pnl=sig.ar - P5.TRACK_B_COST)
         q, qa = sig.groupby("quarter").pnl.mean(), al.groupby("quarter").pnl.mean()
         row = ("Track B: earnings trade", "primary (Jul 2022 on)", "FSBI signal")
-        return [_series("FSBI", "fsbi", "FSBI signal", q.index, q, row),
+        return [_series("FSBI", "fsbi", "With FSBI", q.index, q, row),
                 _series("always long", "bench", "Always long vs SPY, same announcements (benchmark)", q.index,
                         qa.reindex(q.index), row, "benchmark_cum_return_pct")]
     raise ValueError(f"no rebuilt curve for {kind}")
@@ -252,7 +253,8 @@ SERIES_NAMES = {
     "fsbi_implied": "FSBI implied price index", "fsbi_sales": "FSBI sales", "fsbi_txn": "FSBI transactions",
     "fsbi_realsales": "FSBI real sales",
 }
-FORM_NAMES = {"mom": "MoM", "yoy": "YoY", "chg1": "1-month change", "sa": "SA", "nsa": "NSA"}
+FORM_NAMES = {"mom": "monthly change", "yoy": "yearly change", "chg1": "1-month change", "sa": "seasonally adjusted",
+              "nsa": "not seasonally adjusted"}
 
 
 def is_fsbi_column(col):
@@ -275,7 +277,7 @@ def feature_label(col):
         name = col
     else:
         rest = [FORM_NAMES.get(p, p) for p in col[len(stem):].strip("_").split("_") if p]
-        name = " ".join([SERIES_NAMES[stem]] + rest)
+        name = ", ".join([SERIES_NAMES[stem]] + rest)
     if lag is None:
         return name
     return f"{name}, {'same month' if lag == 0 else f'{lag} month' + ('s' if lag > 1 else '') + ' earlier'}"
@@ -320,7 +322,7 @@ def partial_options():
     out = []
     for date in DATES:
         for target in t[t.date == date].target:
-            out.append((f"{target}|{date}", f"{target}, {DATES[date]}"))
+            out.append((f"{target}|{date}", f"{TARGET_PLAIN.get(target, target)}, forecast {DATE_PLAIN[date]}"))
     return out
 
 
@@ -437,3 +439,131 @@ def takeaway_numbers():
         "d19_perfect": dial_at(S1, "day19", "main", 0.0),
         "mc_main_ploss_lo": float(mc_main.min()) * 100, "mc_main_ploss_hi": float(mc_main.max()) * 100,
     }
+
+
+# ---------------------------------------------------------------- plain-language labels and the two strategy sets
+
+# Fiserv asked on Oct 13 for two sets of strategies: one that uses FSBI in the window BEFORE CPI is published (FSBI
+# comes out on the 1st, CPI around the 10th to 13th), and one AFTER CPI. Tracks B and C come from the Oct 28 reset
+# and fit neither window, so they are a third group.
+SETS = ["Before CPI: FSBI's early window", "After CPI is published", "Other ideas tested (Oct 28 reset)"]
+SET_NOTES = {
+    SETS[0]: "Trades placed in the days after FSBI comes out (the 1st) and before CPI (around the 10th to 13th).",
+    SETS[1]: "Trades placed after CPI is out, when the market already knows it.",
+    SETS[2]: "Two further ideas from the Oct 28 strategy reset that don't depend on the CPI window.",
+}
+
+
+def strategy_set(family, row):
+    """Which of the three groups a p5_01 row belongs to."""
+    if family.startswith("S1"):
+        return SETS[0] if row == "day5" else SETS[1]
+    if family.startswith(("S4C", "S5")):
+        return SETS[0]
+    if family.startswith("S3"):
+        return SETS[1]
+    return SETS[2]
+
+
+def strategy_name(family, row):
+    """A plain name for one strategy and case in p5_01."""
+    names = {
+        ("S1", "day19"): "Core PCE contracts on Kalshi, after CPI (day 19)",
+        ("S1", "day5"): "Core PCE contracts on Kalshi, before CPI (day 5)",
+        ("S4C", "CPI MoM"): "CPI contracts on Kalshi (day 5)",
+        ("S4C", "Core CPI MoM"): "Core CPI contracts on Kalshi (day 5)",
+        ("S3", "XLY-XLP"): "Sector tilt: consumer discretionary vs staples (XLY − XLP)",
+        ("S3", "XRT-XLP"): "Sector tilt: retail vs staples (XRT − XLP)",
+        ("S5", "retail: XRT-SPY"): "Sector pair: retail vs market (XRT − SPY)",
+        ("S5", "total: XLY-XLP"): "Sector pair: consumer discretionary vs staples (XLY − XLP)",
+        ("S5", "construction: XHB-SPY"): "Sector pair: homebuilders vs market (XHB − SPY)",
+        ("S5", "construction: ITB-SPY"): "Sector pair: homebuilders vs market (ITB − SPY, robustness check)",
+    }
+    key = family.split()[0]
+    if family.startswith("Track C"):
+        return "Selling long-shot contracts on Kalshi"
+    if family.startswith("Track B"):
+        return "Earnings trade on FSBI sub-sector trends"
+    return names.get((key, row), f"{family}, {row}")
+
+
+def arm_name(family, arm):
+    """A plain name for a signal arm. Under the fixed rule the core PCE contracts' main arm is the training mean."""
+    if arm == "FSBI" or arm.startswith("FSBI signal"):
+        return "with FSBI"
+    if arm.startswith("rule-based"):
+        return "rule-based, no forecast"
+    if arm == "public Lasso":
+        return "public data only (same as main)"
+    if arm == "main":
+        return "average-based forecast" if family.startswith("S1") else "public data only"
+    return arm
+
+
+BENCHMARK_NAMES = {"training-mean arm": "average-based forecast", "always long, same pair": "always long, same pair",
+                   "do nothing": "doing nothing",
+                   "always long vs SPY, same announcements": "always long, same announcements"}
+
+
+def plain_comparison():
+    """p5_01's scored rows with the set, plain names and plain verdicts added. The 'public data only (same as main)'
+    rows are kept (they're in the multiple-test family) and flagged with `duplicate` so charts can leave them out."""
+    c = comparison()
+    c = c[c.scored].copy()
+    c["set"] = [strategy_set(f, r) for f, r in zip(c.family, c.row)]
+    c["strategy"] = [strategy_name(f, r) for f, r in zip(c.family, c.row)]
+    c["arm_plain"] = [arm_name(f, a) for f, a in zip(c.family, c.arm)]
+    c["benchmark_plain"] = c.benchmark.map(BENCHMARK_NAMES).fillna(c.benchmark)
+    c["significant"] = np.where(c.p_excess_holm < 0.10, "Yes", "No") + c.p_excess_holm.map(" (p = {:.2f})".format)
+    c["window"] = c.set.map({SETS[0]: "Before CPI", SETS[1]: "After CPI", SETS[2]: "Other"})
+    c["makes_money"] = np.where(c.cum_return_pct > 0, "Yes", "No")
+    c["beats_benchmark"] = np.where(c.cum_return_pct > c.benchmark_cum_return_pct, "Yes", "No")
+    c["own_criteria"] = c.strict_verdict.str.extract(r"(\d/\d|all 5)", expand=False).fillna("")
+    c["own_criteria"] = np.where(c.strict_verdict.str.startswith("EDGE"), "Passes (5 of 5)",
+                                 "Fails (" + c.own_criteria.str.replace("/", " of ") + ")")
+    c["duplicate"] = c.arm == "public Lasso"
+    c["order"] = c.set.map({s: i for i, s in enumerate(SETS)})
+    return c.sort_values("order", kind="stable")
+
+
+TARGET_PLAIN = {"PCE spending MoM": "PCE spending", "PCEPI MoM": "PCE prices", "Core PCEPI MoM": "Core PCE prices",
+                "CPI MoM": "CPI", "Core CPI MoM": "Core CPI"}
+DATE_PLAIN = {"day19": "after CPI (day 19)", "day5": "before CPI (day 5)"}
+
+
+def case_name(case):
+    """'day19 PCE spending MoM' -> 'PCE spending, after CPI (day 19)'."""
+    date, target = case.split(" ", 1)
+    return f"{TARGET_PLAIN.get(target, target)}, {DATE_PLAIN.get(date, date)}"
+
+
+DIAL_NAMES = {("S1 core PCE contracts vs Kalshi", "day19"): "Core PCE contracts on Kalshi, after CPI (day 19)",
+              ("S1 core PCE contracts vs Kalshi", "day5"): "Core PCE contracts on Kalshi, before CPI (day 5)",
+              ("S3 sector tilt", "XLY-XLP"): "Sector tilt, consumer discretionary vs staples (XLY − XLP)",
+              ("S3 sector tilt", "XRT-XLP"): "Sector tilt, retail vs staples (XRT − XLP)"}
+
+
+def fresh_trade(trade, side):
+    """'NO >0.2% at 0.32' -> 'Bet no on above 0.2%, at 32¢'; sector sides -> 'long' / 'short'."""
+    import re
+    if isinstance(trade, str):
+        m = re.match(r"(YES|NO) >([\d.]+)% at ([\d.]+)", trade)
+        if m:
+            return f"Bet {m.group(1).lower()} on above {m.group(2)}%, at {round(float(m.group(3)) * 100)}¢"
+        return trade
+    return {1.0: "long the pair", -1.0: "short the pair"}.get(side, "")
+
+
+def measure_name(m):
+    """Table 06/07 FSBI measure -> plain words, e.g. 'sales MoM SA' -> 'sales, monthly change (seasonally adjusted)'."""
+    what = "transactions" if m.startswith("txn") else "sales"
+    span = "monthly" if "MoM" in m else "yearly"
+    adj = " (seasonally adjusted)" if m.endswith(" SA") else " (not seasonally adjusted)"
+    return f"{what}, {span} change{adj}"
+
+
+def target_growth_name(t):
+    """'PCE spending MoM' -> 'PCE spending, monthly change'; 'Core PCEPI YoY' -> 'Core PCE prices, yearly change'."""
+    base, form = t.rsplit(" ", 1)
+    base = TARGET_PLAIN.get(base + " MoM", base)
+    return f"{base}, {'monthly' if form == 'MoM' else 'yearly'} change"

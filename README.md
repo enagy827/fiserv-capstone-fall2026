@@ -159,14 +159,14 @@ python -m dashboard.app --export reports/dashboard_snapshot.html   # one self-co
 python -m dashboard.app --export FILE.html --without-data          # same, with no FSBI values in it
 ```
 
-Five tabs: summary, forecasts vs actuals, FSBI indicators, trading results, insights and recommendations. It reads the tables in `reports/tables/` (in git), so it runs on a fresh clone. Two panels on the FSBI tab (the time series and the scatter) also need `data/interim/monthly_national.csv`; without `data/` they show a note.
+Five tabs: summary, forecasts vs actuals, FSBI indicators, trading results, insights and recommendations. It's written for Fiserv as the reader: plain labels instead of internal codes and statistics terms, and each chart names its source table in a small note at its foot. It reads the tables in `reports/tables/` (in git), so it runs on a fresh clone. Two panels on the FSBI tab (the time series and the scatter) also need `data/interim/monthly_national.csv`; without `data/` they show a note.
 
 What each tab has:
-- **Summary:** the answer under the title, a short "what this shows" note, four headline numbers, and the two charts that carry the argument (`00_headline`, `p5_01`).
+- **Summary:** the answer under the title, a short "what this shows" note, four headline numbers, and the two charts that carry the argument (`00_headline`, `p5_01`). The strategy chart is grouped the way Fiserv asked on Oct 13: before CPI (FSBI's early window), after CPI, and the Oct 28 reset ideas.
 - **Forecasts vs actuals:** forecast against the published value for any target, forecast date and model family, with and without the FSBI core; the with/without comparison for every model family; and **key factors**, the columns Lasso keeps and their coefficients (`p3_09`), with FSBI columns in orange.
 - **FSBI indicators:** FSBI against a public series over time; a **scatter** of the two (same month, or FSBI 1 to 3 months earlier); **what is left once public data is known** (partial correlations, table `07`); and the lead/lag correlations (table `06`).
-- **Trading results:** the sortable, filterable comparison table (`p5_01`); equity and drawdown curves for every strategy; the skill dial (`p5_03`); a **scenario chart** you can switch between optimistic/pessimistic PCE, trading costs and risk controls, for return, Sharpe or max drawdown (`p5_04`); the Monte Carlo (`p5_02`); the fresh-data months (`p5_05`).
-- **Insights and recommendations:** what forecast accuracy is worth, the team's recommendations (labelled as suggestions) and what would change the answer.
+- **Trading results:** the sortable, filterable comparison table (`p5_01`; eight main columns shown, the rest under Toggle columns), grouped by window; equity and drawdown curves for every strategy; the skill dial (`p5_03`); a **scenario chart** you can switch between optimistic/pessimistic PCE, trading costs and risk controls, for return, Sharpe or max drawdown (`p5_04`); the Monte Carlo (`p5_02`); the fresh-data months (`p5_05`).
+- **Insights and recommendations:** what a better forecast would be worth (with the before-CPI skill-dial chart), what would change the answer, and the team's recommendations (labelled as suggestions). It also explains that Kalshi stands in for ForecastEx.
 
 Where things live: `dashboard/app.py` (layout and callbacks), `figures.py` (one function per chart), `data.py` (loaders), `story.py` (all the words; every number in them is read from a table at run time), `export.py` (the static file), `assets/style.css` (the theme; chart colours are in `figures.py`).
 
@@ -178,10 +178,10 @@ Checks (run from the repo root; exit 1 on any failure):
 python tests/check_dashboard_equity.py     # final equity vs cum_return_pct and benchmark_cum_return_pct in p5_01 (30 rows)
 python tests/check_dashboard_drawdown.py   # lowest drawdown per arm vs max_drawdown_pct in p5_01 (18 rows)
 python tests/check_dashboard_panels.py     # key factors vs p3_09, partial correlations vs table 07, scenario chart vs p5_04,
-                                           # every number quoted in the text vs its table, and the static export (36 checks)
+                                           # every number quoted in the text vs its table, the before/after-CPI grouping, plain wording, and the export (41 checks)
 ```
 
-All three passed on Nov 23: 30 of 30, 18 of 18 and 36 of 36. The first two need pandas, scipy and plotly; the third also needs dash.
+All three passed on Nov 23: 30 of 30, 18 of 18 and 41 of 41. The first two need pandas, scipy and plotly; the third also needs dash.
 
 ## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
 
