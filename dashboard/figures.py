@@ -298,7 +298,43 @@ def equity_curve(choice):
                                           "won %{customdata[3]})")
         fig.add_hline(y=100, line=dict(color=GREY, width=1, dash="dot"))
         note = "one point per traded release, net of fees; x is the target month"
-    return _style(fig, f"{EQUITY_CHOICES[choice]}: growth of 100 ({note})", ytitle="equity")
+    return _pair_layout(_style(fig, f"{EQUITY_CHOICES[choice]}<br><sup>growth of 100; {note}</sup>",
+                               ytitle="equity"))
+
+
+def _pair_layout(fig):
+    """Equity and drawdown sit side by side, so the legend goes under the plot instead of next to the title."""
+    fig.update_layout(height=440, margin=dict(t=72, b=110),
+                      legend=dict(orientation="h", yanchor="top", y=-0.16, xanchor="left", x=0))
+    return fig
+
+
+def drawdown_curve(choice):
+    """Percent below the running peak for every line on the equity chart, from the same drawn values (start = 100,
+    as in phase5.period_metrics / trading.max_drawdown), so its lowest point is p5_01's max_drawdown_pct."""
+    eq = equity_curve(choice)
+    fig = go.Figure()
+    for t in eq.data:
+        y = np.asarray(t.y, float)
+        peak = np.maximum.accumulate(np.concatenate([[100.0], y]))[1:]
+        dd = 100 * (y / peak - 1)
+        fig.add_scatter(x=t.x, y=dd, name=t.name, mode="lines+markers",
+                        line=dict(color=t.line.color, width=2, dash=t.line.dash), marker=dict(size=4),
+                        hovertemplate="%{y:.1f}% below peak")
+    fig.add_hline(y=0, line=dict(color=GREY, width=1, dash="dot"))
+    fig = _style(fig, f"{EQUITY_CHOICES[choice]}<br><sup>drawdown: % below the line's running peak</sup>",
+                 ytitle="drawdown, %")
+    fig.update_yaxes(ticksuffix="%", rangemode="tozero")
+    return _pair_layout(fig)
+
+
+def drawdown_caption(choice):
+    kind = choice.split("|")[0]
+    extra = {"S3": " Always-long has no monthly path in p4_07 (only its end point), so only the arms are shown.",
+             "TC": " Doing nothing never falls, so its line stays at 0."}.get(kind, "")
+    return ("How far each line on the left sits below its own highest point so far, computed from the same "
+            "per-period returns as the equity curve. The lowest point of each arm is its max drawdown in the "
+            "Phase 5 comparison table (p5_01)." + extra)
 
 
 def skill_dial(strategy, case):

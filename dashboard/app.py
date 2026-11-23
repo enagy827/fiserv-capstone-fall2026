@@ -148,8 +148,12 @@ def trading_tab():
         html.H3("Portfolio performance over time"),
         html.Div([control("Strategy", dropdown("eq-choice", list(F.EQUITY_CHOICES.items()), "S3|XLY-XLP"), "360px")],
                  style=ROW),
-        dcc.Graph(id="eq-lines", config={"displayModeBar": False}),
-        html.P(id="eq-caption", style=NOTE),
+        html.Div([
+            html.Div([dcc.Graph(id="eq-lines", config={"displayModeBar": False}),
+                      html.P(id="eq-caption", style=NOTE)], style={"flex": "1 1 540px", "minWidth": 0}),
+            html.Div([dcc.Graph(id="dd-lines", config={"displayModeBar": False}),
+                      html.P(id="dd-caption", style=NOTE)], style={"flex": "1 1 540px", "minWidth": 0}),
+        ], style={"display": "flex", "gap": "16px", "flexWrap": "wrap"}),
         html.H3("Sensitivity to forecast accuracy"),
         html.P("A strategy that trades on forecasting skill should earn more as the forecast gets better (towards "
                "the left). The Kalshi contracts do. The sector tilt does the opposite, which is why its return "
@@ -218,8 +222,10 @@ def build_app():
                  Input("ix-public", "value"), Input("ix-start", "value"))(indicator_output)
     app.callback(Output("cc-lines", "figure"), Input("cc-pair", "value"))(
         lambda pair: F.cross_correlation(*pair.split("|")))
-    app.callback(Output("eq-lines", "figure"), Output("eq-caption", "children"), Input("eq-choice", "value"))(
-        lambda choice: (F.equity_curve(choice), F.equity_caption(choice)))
+    app.callback(Output("eq-lines", "figure"), Output("eq-caption", "children"), Output("dd-lines", "figure"),
+                 Output("dd-caption", "children"), Input("eq-choice", "value"))(
+        lambda choice: (F.equity_curve(choice), F.equity_caption(choice), F.drawdown_curve(choice),
+                        F.drawdown_caption(choice)))
     app.callback(Output("sd-lines", "figure"), Input("sd-choice", "value"))(
         lambda choice: F.skill_dial(*choice.split("|")))
     return app
