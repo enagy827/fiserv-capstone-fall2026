@@ -42,7 +42,7 @@ TEXT = {
     "sum_q1": ("Does FSBI improve PCE and CPI forecasts?",
                "Each row is one target and forecast date. Blue is a forecast from the official data out by that "
                "date; orange adds FSBI; the grey tick is simply using the average. If FSBI helped, orange would sit "
-               "to the left of blue. It doesn't in any of the eight cases."),
+               "to the left of blue. With this model it doesn't in any of the eight cases."),
     "sum_q2": ("Can a strategy built on these forecasts beat its benchmark?",
                "Every simulated strategy, grouped the way Fiserv asked for them: before CPI is published and after. "
                "Orange uses FSBI, blue doesn't, and the grey tick is the simple benchmark it has to beat (such as "
@@ -135,7 +135,7 @@ def tile_specs():
         (f"{h['fsbi_helped']} of {h['fsbi_cases']}", "forecast cases where adding FSBI lowered the error",
          "PCE spending, PCE prices and CPI, before and after CPI is out"),
         (f"{h['kalshi_rmse']:.3f} vs {h['our_rmse']:.3f}", "Kalshi's core PCE forecast error vs ours, after CPI",
-         "percentage points; the market is about twice as accurate"),
+         f"percentage points; the market's error is about {h['kalshi_less_pct']:.0f}% smaller"),
         (f"{h['rows_pass_brief']} of {h['rows_scored']}", "strategy results that beat their benchmark reliably",
          "making money and beating the benchmark by more than luck, allowing for the number of tests"),
         (f"{h['best_return']:+.0f}%", "best result: FSBI sector tilt (retail vs staples)",
@@ -203,7 +203,7 @@ def pair_options():
 
 def dial_options():
     dial = D.table("p5_03_skill_dial")[["strategy", "case"]].drop_duplicates()
-    return [(f"{s}|{c}", f"{s}, {c}") for s, c in dial.itertuples(index=False)]
+    return [(f"{s}|{c}", D.strategy_name(s, c)) for s, c in dial.itertuples(index=False)]
 
 
 # ---------------------------------------------------------------- Dash components

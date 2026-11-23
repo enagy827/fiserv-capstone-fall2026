@@ -240,6 +240,7 @@ def headline_counts():
         "best_label": f"{best['row']}, {best['arm']} arm",
         "best_return": float(best.cum_return_pct),
         "best_holm_p": float(best.p_excess_holm),
+        "kalshi_less_pct": float(100 * (1 - k19.market_rmse / k19.arm_rmse)),
     }
 
 
@@ -419,6 +420,12 @@ def takeaway_numbers():
     mc_main = mc[(mc.arm == "main") & (mc.simulation == "PCE forecast uncertainty")].p_loss
     pc = table("07_partial_correlations")
     pc_full = pc[pc.controls == "AR + public"]
+
+    def p01(family, case, arm):
+        return scored[(scored.family == family) & (scored.row == case) & (scored.arm == arm)].iloc[0]
+
+    sv = table("pb_01_services")
+    sv = sv[(sv.date == "day19") & (sv.pandemic == "exclude") & (sv.window == "Jul 2023+")].iloc[0]
     return {
         **h,
         "rows_both": int(len(both)),
@@ -438,6 +445,9 @@ def takeaway_numbers():
         "d19_main_base": scen(S1, "day19", "main", "base"), "d19_main_opt": scen(S1, "day19", "main", OPT),
         "d19_perfect": dial_at(S1, "day19", "main", 0.0),
         "mc_main_ploss_lo": float(mc_main.min()) * 100, "mc_main_ploss_hi": float(mc_main.max()) * 100,
+        "d5_fsbi_p": float(p01(S1, "day5", "FSBI").p_excess),
+        "tilt_xly_holm_p": float(p01(S3 + " (monthly)", "XLY-XLP", "FSBI").p_excess_holm),
+        "services_base_rmse": float(sv.RMSE_base), "services_fsbi_rmse": float(sv.RMSE_fsbi),
     }
 
 

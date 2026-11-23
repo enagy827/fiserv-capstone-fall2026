@@ -292,6 +292,15 @@ A Plotly Dash app in `dashboard/`, as the outline asks. Run `python -m dashboard
   - The two Nov 22 check scripts look traces up by name, so their names were updated with the new legend labels ("Without FSBI", "With FSBI", "Average-based forecast"); what they check is unchanged.
 - **Checks:** `python tests/check_dashboard_panels.py`, 41 of 41 on Nov 23 (36 at first, plus five for the grouping, the plain wording, ForecastEx and source notes). Key-factor bars equal `p3_09`, partial-correlation points and intervals equal table `07`, every scenario marker equals `p5_04`, 28 numbers quoted in the text equal their tables, and the export builds with all five tabs, every equity choice and no FSBI series under `--without-data`. The two Nov 22 checks still pass (30 of 30, 18 of 18). The app and the export were also opened in a browser on every tab.
 
+**Review fixes (Nov 23, Vidhi, branch `phase6-review-fixes`; `phase6-emma` was merged as PR #16).** Small wording corrections, no new analysis:
+- Kalshi's error is "about 40% smaller" than ours (0.056 vs 0.094), not "half" or "twice as accurate".
+- The sector-tilt recommendation quotes its own adjusted p (1.00 for XLY − XLP) as well as the best row's (0.70, XRT − XLP).
+- FSBI comes out "about ten days before CPI and a month before PCE" (was "weeks before the official data").
+- The summary chart's "0 of 8" is labelled as one model's comparison, and the forecasts tab notes that the few FSBI gains are in tree models that start weaker than a simple model without FSBI (`p3_02`).
+- New sentence on the insights tab: on the day-5 core PCE contracts, FSBI lost 2% against 11% without it (`p5_01`, p = 0.13, not significant): the first thing to re-test.
+- The skill-dial dropdown uses plain strategy names; the services numbers are read from `pb_01` instead of typed in.
+- `check_dashboard_panels.py` checks the five new numbers against their tables and the dropdown labels for jargon (41 of 41).
+
 **Not done yet.**
 - **Team review of the wording.** The takeaways and recommendations in `story.py` (and the section intros in `app.TEXT`) restate the reports, but the team hasn't read them yet. Edit the text there; the numbers fill themselves in.
 - **Hosting:** it runs locally and isn't deployed anywhere. The outline doesn't ask for hosting. The static export is the easy thing to send; whether a copy with FSBI values can go outside the team depends on the terms-of-use answer (section 9).

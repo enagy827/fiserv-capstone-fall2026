@@ -26,7 +26,8 @@ def _n():
 def answer():
     """The short answer under the page title."""
     n = _n()
-    return (f"FSBI tracks consumer spending and is published weeks before the official data. On 2019 to 2026 data, "
+    return (f"FSBI tracks consumer spending and comes out on the 1st, about ten days before CPI and a month before PCE. "
+            f"On 2019 to 2026 data, "
             f"though, it didn't improve forecasts beyond what is already public by the forecast date (better in "
             f"{n['fsbi_helped']} of {n['fsbi_cases']} cases), and none of the {n['rows_scored']} simulated strategy "
             f"results beat its benchmark once the number of tests is allowed for. A longer history is the best "
@@ -57,9 +58,10 @@ def takeaway(tab):
             f"compared with simply using the average, and for PCE prices from {n['pcepi_mean_rmse']:.3f} to "
             f"{n['pcepi_lasso_rmse']:.3f}. Both gains are statistically significant, and both come from data "
             "published before the forecast date.",
-            "**Before CPI is out (day 5), and for core PCE prices at any point, nothing beats the average.** Pick "
-            "any model below: the orange line (with FSBI) tracks the blue one (without) or sits further from the "
-            "black line (what was actually published).",
+            "**Before CPI is out (day 5), and for core PCE prices at any point, nothing reliably beats the average.** "
+            "For most models below, the orange line (with FSBI) tracks the blue one (without) or sits further from "
+            "the black line (what was actually published); the few where FSBI helps are tree models that start "
+            "out weaker than a simple model without it.",
         ])
     if tab == "fsbi":
         return ("What this tab shows", [
@@ -82,7 +84,8 @@ def takeaway(tab):
             f"returned {n['tilt_fsbi_perfect']:+.0f}% and a forecast with twice the error {n['tilt_fsbi_double']:+.0f}%. "
             "A strategy that earns more as its forecast gets worse isn't being paid for forecasting.",
             f"**Against a real market, accuracy is what pays, and ours isn't enough yet.** After CPI is out, "
-            f"Kalshi's own prices imply a core PCE forecast with about half our error ({n['kalshi_rmse']:.3f} vs "
+            f"Kalshi's own prices imply a core PCE forecast with about {n['kalshi_less_pct']:.0f}% less error than "
+            f"ours ({n['kalshi_rmse']:.3f} vs "
             f"{n['our_rmse']:.3f} percentage points). " + FORECASTEX_NOTE,
         ])
     raise KeyError(tab)
@@ -102,6 +105,10 @@ def insights():
           f"{n['d5_main_opt']:+.0f}%; with 50% more error it loses {abs(n['d5_main_pes']):.0f}%. The version with "
           f"FSBI goes from {n['d5_fsbi_base']:+.0f}% to {n['d5_fsbi_opt']:+.0f}% with half the error. About a "
           "quarter less error than we have today is where this trade turns profitable.",
+          f"**FSBI's most encouraging result is in this early window.** On the same day-5 core PCE contracts, the "
+          f"version with FSBI lost only {abs(n['d5_fsbi_base']):.0f}% against {abs(n['d5_main_base']):.0f}% "
+          f"without it. On 21 releases that gap isn't statistically significant yet (p = {n['d5_fsbi_p']:.2f} on "
+          "its own), so it's the first thing to re-test as more months come in.",
           f"**After CPI is published, accuracy mostly stops paying.** By day 19 the market has already priced in "
           f"CPI and PPI. Halving our error moves the result from {n['d19_main_base']:+.0f}% to "
           f"{n['d19_main_opt']:+.0f}%, no better. Only a perfect forecast earns reliably there "
@@ -120,7 +127,7 @@ def insights():
           "published, FSBI's implied price index may carry early price information. That test is waiting on "
           "Fiserv's answer.",
           "**Services sectors against PCE services.** The closest of the extra angles we tested: forecast error "
-          "fell from 0.202 to 0.184, not statistically significant. It's the natural first test on a longer "
+          f"fell from {n['services_base_rmse']:.3f} to {n['services_fsbi_rmse']:.3f}, not statistically significant. It's the natural first test on a longer "
           "history.",
           "**More months of live results.** Two fresh months (Aug and Sep 2026) agree with the backtest but can't "
           "separate skill from luck; each new release adds a clean out-of-sample test."]),
@@ -133,7 +140,8 @@ def insights():
           f"{n['lasso_cases']} cases, and that one (the implied price index) is itself built from CPI.",
           "**We wouldn't trade the FSBI sector tilt as a PCE signal.** Its return doesn't depend on getting PCE "
           "right, its extra return came from months where its spending call was wrong, and its lead over simply "
-          f"holding the pair doesn't survive allowing for the number of tests (adjusted p = {n['best_holm_p']:.2f}).",
+          f"holding the pair doesn't survive allowing for the number of tests (adjusted p = "
+          f"{n['tilt_xly_holm_p']:.2f}; {n['best_holm_p']:.2f} for the retail version, the best of all results).",
           "**If FSBI has trading value, the place to look is the days before CPI.** That is the one window where a "
           "better forecast would have paid against a real market, and FSBI is published on the 1st, before CPI. "
           "Our tests of that window so far found nothing, on two to four years of market data.",

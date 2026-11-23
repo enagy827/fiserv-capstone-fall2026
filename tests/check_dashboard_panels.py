@@ -144,6 +144,24 @@ expected = {
     "partial_n": int((t7.controls == "AR + public").sum()),
     "partial_max_abs": t7[t7.controls == "AR + public"].r.abs().max(),
 }
+# added Nov 23 (review fixes): Kalshi's relative error, the day-5 FSBI contracts, the discretionary tilt's adjusted p
+# and the services test, each recomputed here from its own table
+k4 = pd.read_csv(ROOT / "reports/tables/p4_02_summary.csv")
+k4 = k4[(k4.market == "kalshi") & (k4.date == "day19") & (k4.arm == "main")].iloc[0]
+pb1 = pd.read_csv(ROOT / "reports/tables/pb_01_services.csv")
+pb1 = pb1[(pb1.date == "day19") & (pb1.pandemic == "exclude") & (pb1.window == "Jul 2023+")].iloc[0]
+
+
+def p01row(family, case, arm):
+    return sc[(sc.family == family) & (sc.row == case) & (sc.arm == arm)].iloc[0]
+
+
+expected.update({
+    "kalshi_less_pct": 100 * (1 - k4.market_rmse / k4.arm_rmse),
+    "d5_fsbi_p": p01row(S1, "day5", "FSBI").p_excess,
+    "tilt_xly_holm_p": p01row("S3 sector tilt (monthly)", "XLY-XLP", "FSBI").p_excess_holm,
+    "services_base_rmse": pb1.RMSE_base, "services_fsbi_rmse": pb1.RMSE_fsbi,
+})
 bad = [k for k, v in expected.items() if not close(n[k], v, 1e-6)]
 check("text numbers match their tables", not bad, f"{len(expected)} numbers" + (f", wrong: {bad}" if bad else ""))
 # the same findings as the reports state them (phase5_report.md, CLAUDE.md 6e), so text and reports can't disagree
@@ -173,8 +191,10 @@ check("windows      summary chart returns equal p5_01 (duplicate rows left out)"
       f"{len(drawn)} of {len(pc)} rows drawn")
 from dashboard import app as A                              # noqa: E402
 pieces = [v if isinstance(v, str) else " ".join(v) for v in A.TEXT.values()]
-visible = " ".join([text] + pieces + [" ".join(t) for t in A.tile_specs()])
-jargon = [w for w in ["Holm", "λ", "Lasso", "Diebold", "table p", "table 0", "brief's standard", "AR+public", "MoM"]
+visible = " ".join([text] + pieces + [" ".join(t) for t in A.tile_specs()]
+                   + [label for _, label in A.dial_options()])
+jargon = [w for w in ["Holm", "λ", "Lasso", "Diebold", "table p", "table 0", "brief's standard", "AR+public", "MoM",
+                      "S1 ", "S3 ", "day19"]
           if w in visible]
 check("plain words  no statistics jargon or table names in the text", not jargon, ", ".join(jargon))
 check("plain words  ForecastEx is explained", "ForecastEx" in visible and "Kalshi" in visible)
