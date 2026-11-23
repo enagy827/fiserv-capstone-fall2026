@@ -404,6 +404,47 @@ def comparison_table():
     return out
 
 
+# (column in p5_01, header, kind): kind is text, int, pct (1 dp), spct (signed, 1 dp), ratio (2 dp), share (x100, 0 dp)
+COMPARISON_COLUMNS = [
+    ("family", "Strategy", "text"), ("row", "Case", "text"), ("arm", "Arm", "text"),
+    ("periods", "Periods", "int"),
+    ("cum_return_pct", "Cumulative return", "spct"),
+    ("benchmark", "Benchmark", "text"),
+    ("benchmark_cum_return_pct", "Benchmark return", "spct"),
+    ("ann_vol_pct", "Volatility (ann.)", "pct"),
+    ("sharpe", "Sharpe", "ratio"), ("sortino", "Sortino", "ratio"),
+    ("max_drawdown_pct", "Max drawdown", "pct"),
+    ("win_rate", "Win rate", "share"),
+    ("p_excess_holm", "Holm p vs benchmark", "ratio"),
+    ("brief_verdict", "Brief's standard", "text"),
+    ("strict_verdict", "Own pre-set criteria", "text"),
+]
+
+
+def comparison_records():
+    """Phase 5's scored rows for the interactive table: numbers stay numeric (so sorting is by value) and the
+    rounding is done by the table's display format. Returns (columns, records) for dash_table.DataTable."""
+    from dash.dash_table.Format import Format, Scheme, Sign, Symbol
+
+    def pct(dp, sign=Sign.default):
+        return Format(precision=dp, scheme=Scheme.fixed, sign=sign).symbol(Symbol.yes).symbol_suffix("%")
+
+    fmt = {"int": Format(precision=0, scheme=Scheme.fixed), "pct": pct(1), "spct": pct(1, Sign.positive),
+           "ratio": Format(precision=2, scheme=Scheme.fixed), "share": pct(0)}
+    c = D.comparison()
+    c = c[c.scored].copy()
+    c["win_rate"] = c.win_rate * 100
+    columns = []
+    for col, name, kind in COMPARISON_COLUMNS:
+        spec = {"id": col, "name": name}
+        if kind != "text":
+            spec.update(type="numeric", format=fmt[kind])
+        columns.append(spec)
+    keep = [col for col, _, _ in COMPARISON_COLUMNS]
+    records = c[keep].astype(object).where(c[keep].notna(), None).to_dict("records")
+    return columns, records
+
+
 def scenario_table():
     s = D.table("p5_04_scenarios")
     s["Strategy"] = s.strategy + ", " + s.case + ", " + s.arm

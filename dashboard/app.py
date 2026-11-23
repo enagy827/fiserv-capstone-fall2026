@@ -17,7 +17,7 @@ a note. The static export contains whatever the panels show, so don't commit an 
 import argparse
 from pathlib import Path
 
-from dash import Dash, Input, Output, dcc, html
+from dash import Dash, Input, Output, dash_table, dcc, html
 
 from . import data as D
 from . import figures as F
@@ -48,6 +48,29 @@ def frame(df):
     body = [html.Tr([html.Td(v, style=cell) for v in row]) for row in df.astype(str).itertuples(index=False)]
     return html.Div(html.Table([html.Thead(head), html.Tbody(body)], style={"borderCollapse": "collapse"}),
                     style={"overflowX": "auto", **CARD})
+
+
+def comparison_datatable():
+    """The Phase 5 comparison as a sortable, filterable table (numbers sort by value; display rounding only)."""
+    columns, records = F.comparison_records()
+    numeric = [c["id"] for c in columns if c.get("type") == "numeric"]
+    text = [c["id"] for c in columns if c.get("type") != "numeric"]
+    return html.Div(dash_table.DataTable(
+        id="cmp-table", columns=columns, data=records,
+        sort_action="native", sort_mode="multi", filter_action="native",
+        filter_options={"case": "insensitive", "placeholder_text": "filter…"},
+        page_action="none",
+        style_table={"overflowX": "auto"},
+        style_header={"fontWeight": 600, "color": F.MUTED, "backgroundColor": F.SURFACE, "whiteSpace": "normal",
+                      "height": "auto", "borderBottom": f"1px solid {F.GRID}"},
+        style_filter={"backgroundColor": "white"},
+        style_cell={"fontFamily": F.FONT, "fontSize": "12.5px", "color": F.INK, "padding": "6px 10px",
+                    "border": "none", "borderBottom": f"1px solid {F.GRID}", "backgroundColor": F.SURFACE,
+                    "minWidth": "70px", "maxWidth": "240px", "whiteSpace": "normal", "height": "auto"},
+        style_cell_conditional=[{"if": {"column_id": c}, "textAlign": "right"} for c in numeric]
+        + [{"if": {"column_id": c}, "textAlign": "left"} for c in text]
+        + [{"if": {"column_id": "family"}, "minWidth": "180px"}],
+    ), style=CARD)
 
 
 def control(label, component, width="260px"):
@@ -144,7 +167,11 @@ def trading_tab():
                "the brief's standard (beat a naive or historical benchmark) and each strategy's own stricter, "
                "pre-set criteria.", style=NOTE),
         html.H3("Performance, all strategies"),
-        frame(F.comparison_table()),
+        html.P("Every scored row from Phase 5 (table p5_01): cumulative return after costs, risk measures, its naive "
+               "or historical benchmark, and the verdict on both standards. Click a header to sort (shift-click to "
+               "sort by several). Type in the row under the headers to filter: text matches part of a value, and "
+               "numeric columns take comparisons such as > 5 or < 0.10.", style=NOTE),
+        comparison_datatable(),
         html.H3("Portfolio performance over time"),
         html.Div([control("Strategy", dropdown("eq-choice", list(F.EQUITY_CHOICES.items()), "S3|XLY-XLP"), "360px")],
                  style=ROW),
