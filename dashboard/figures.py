@@ -10,6 +10,7 @@ Colour rules, kept the same on every tab so a colour always means the same thing
 The oracle (trading on the actual value) is never drawn as a strategy; it only appears as lambda = 0 on the skill dial,
 where it's labelled as a perfect forecast.
 """
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
@@ -185,19 +186,83 @@ def strategy_returns():
 
 
 EQUITY_CHOICES = {
-    "S3|XLY-XLP": "Sector tilt, XLY − XLP (monthly)",
-    "S3|XRT-XLP": "Sector tilt, XRT − XLP (monthly)",
     "S1|day19": "Core PCE contracts vs Kalshi, day 19",
     "S1|day5": "Core PCE contracts vs Kalshi, day 5",
+    "S4C|CPI MoM": "CPI contracts vs Kalshi, day 5",
+    "S4C|Core CPI MoM": "Core CPI contracts vs Kalshi, day 5",
+    "S3|XLY-XLP": "Sector tilt, XLY − XLP (monthly)",
+    "S3|XRT-XLP": "Sector tilt, XRT − XLP (monthly)",
+    "S5|retail: XRT-SPY": "Sector pair before CPI, retail: XRT − SPY",
+    "S5|total: XLY-XLP": "Sector pair before CPI, total: XLY − XLP",
+    "S5|construction: XHB-SPY": "Sector pair before CPI, construction: XHB − SPY",
+    "S5|construction: ITB-SPY": "Sector pair before CPI, construction: ITB − SPY (robustness)",
+    "TC|primary": "Selling Kalshi longshots (rule-based)",
+    "TB|primary": "Earnings trade, quarterly (Jul 2022 on)",
 }
+
+EQUITY_CAPTIONS = {
+    "S1": "Growth of 100 trading Kalshi core PCE contracts, one point per traded release (x is the target month), "
+          "net of fees. From p4_01_trades. Blue is the main arm, orange the FSBI arm, grey the training-mean arm "
+          "(the benchmark); under the fixed rule the main arm is the training mean, so they share one line.",
+    "S4C": "Growth of 100 trading Kalshi CPI contracts on day 5, before the CPI release, net of fees. Returns are "
+           "rebuilt from p4b_05_trades with Phase 5's contract_returns, so the last point equals p5_01. Blue is the "
+           "main arm, orange the FSBI arm, grey the training-mean arm (the benchmark). Flat steps are months with no "
+           "trade.",
+    "S3": "Growth of 100 for the monthly consumer-vs-staples tilt, net of 5 bps per leg (p4_07). Blue is the main "
+          "arm (Lasso on public data), orange the FSBI arm; the grey dotted line is where always-long the same "
+          "pair ends (the benchmark).",
+    "S5": "Growth of 100 for one FSBI sector pair, traded between FSBI's release and the CPI release, Jul 2022 on "
+          "(p4c_01_trades). Orange is the FSBI signal; grey is always long the same pair with the same costs, "
+          "Phase 5's benchmark.",
+    "TC": "Growth of 100 selling YES on Kalshi longshot contracts at the primary snapshot, one point per event "
+          "(rc_04_trades). Each event's P&L is taken over the $10,000 bankroll and compounded, as in p5_01 (rc_03 "
+          "reports the simple sum). The rule uses no forecast, so it's drawn as the main arm; grey is doing nothing.",
+    "TB": "Growth of 100 for the earnings trade, one point per quarter: the equal-weight mean of that quarter's "
+          "trades, long or short by FSBI sub-sector acceleration, net of 40 bps (rb_01_events, Jul 2022 on). "
+          "Orange is the FSBI signal; grey is always long the same announcements.",
+}
+ROLE_COLOUR = {"main": BLUE, "fsbi": ORANGE, "bench": GREY}
+
+
+def equity_caption(choice):
+    return EQUITY_CAPTIONS[choice.split("|")[0]]
+
+
+def _rebuilt_equity(fig, kind, case):
+    """Lines for S4C, S5, Track C and Track B from data.strategy_curve. Arms with identical returns share one line."""
+    series = D.strategy_curve(kind, case)
+    drawn = []
+    for s in series:
+        twin = next((d for d in drawn if np.array_equal(d["r"], s["r"])), None)
+        if twin is not None:
+            twin["label"] += f" = {s['label']} (identical trades)"
+            continue
+        drawn.append(dict(s))
+    for s in drawn:
+        n = len(s["x"])                                   # padded zero periods have no date: not drawn
+        r = s["r"][:n]
+        eq = 100 * np.cumprod(1 + r)
+        bench = s["role"] == "bench"
+        fig.add_scatter(x=s["x"], y=eq, name=s["label"], mode="lines+markers",
+                        line=dict(color=ROLE_COLOUR[s["role"]], width=2, dash="dot" if bench else "solid"),
+                        marker=dict(size=4 if bench else 5), customdata=r * 100,
+                        hovertemplate="%{y:.1f} (period %{customdata:+.2f}%)")
+    fig.add_hline(y=100, line=dict(color=GREY, width=1, dash="dot"))
+    notes = {"S4C": "one point per release month, net of fees; x is the target month",
+             "S5": "one point per trade, x is the FSBI month", "TC": "one point per event close",
+             "TB": "one point per quarter"}
+    return notes[kind]
 
 
 def equity_curve(choice):
-    """Growth of 100 for the main and FSBI arms of one strategy (p4_07 for the tilt, p4_01 for the contracts)."""
+    """Growth of 100 for the arms of one strategy (p4_07 for the tilt, p4_01 for the core PCE contracts, and the
+    Phase 5 rebuild in data.strategy_curve for the rest)."""
     kind, case = choice.split("|")
     fig = go.Figure()
     note = ""
-    if kind == "S3":
+    if kind in ("S4C", "S5", "TC", "TB"):
+        note = _rebuilt_equity(fig, kind, case)
+    elif kind == "S3":
         m = D.table("p4_07_sector_months")
         m = m[(m.window == "headline") & (m.pair == case)]
         for arm, colour, name in [("main", BLUE, "Main arm (Lasso, public data)"), ("FSBI", ORANGE, "FSBI arm")]:

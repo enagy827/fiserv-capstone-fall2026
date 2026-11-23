@@ -140,6 +140,85 @@ def comparison():
     return df
 
 
+@lru_cache(maxsize=None)
+def _phase5():
+    """src/phase5.py, imported only when a curve below needs it (it pulls in scipy through src/trading.py)."""
+    import sys
+    src = str(ROOT / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    import phase5
+    return phase5
+
+
+def _series(arm, role, label, x, r, p5_row, p5_col="cum_return_pct"):
+    """One line of an equity curve. r holds every period Phase 5 scores (padded zeros included); x has a date for the
+    first len(x) of them, which are the ones drawn. p5_row/p5_col say where p5_01 has this line's cumulative return."""
+    return {"arm": arm, "role": role, "label": label, "x": list(x), "r": np.asarray(r, float),
+            "p5_row": p5_row, "p5_col": p5_col}
+
+
+def strategy_curve(kind, case):
+    """
+    Per-period returns for the strategies whose Phase 4 tables don't store an equity path: S4C, S5, Track C, Track B.
+    Rebuilt exactly as src/phase5.py comparison() does it, so each line ends at p5_01's cum_return_pct (or, for the
+    benchmark, benchmark_cum_return_pct). Returns a list of _series dicts; role is main, fsbi or bench.
+    """
+    P5 = _phase5()
+    if kind == "S4C":                                      # phase5.py comparison(), block "S4C"
+        fam = "S4C CPI contracts vs Kalshi (day 5)"
+        s = table("p4b_06_summary").copy()
+        s["first_event"], s["last_event"] = pd.to_datetime(s.first_event), pd.to_datetime(s.last_event)
+        tr = table("p4b_05_trades").copy()
+        tr["t"] = pd.to_datetime(tr.t)
+        rr = P5.contract_returns(tr, s, ["target"])
+        g = s[s.target == case]
+        # the event months contract_returns uses (same rule); padded zero periods after them have no date
+        rng = pd.date_range(g.first_event.iloc[0], g.last_event.iloc[0], freq="MS")
+        idx = list(rng) if len(rng) == int(g.events.iloc[0]) else sorted(set(tr[tr.target == case].t))
+        out = []
+        for arm, role, label in [("main", "main", "Main arm"), ("FSBI", "fsbi", "FSBI arm"),
+                                 ("mean", "bench", "Training-mean arm (benchmark)")]:
+            row = (fam, case, "main" if arm == "mean" else arm)
+            out.append(_series(arm, role, label, idx, rr[(case, arm)], row,
+                               "benchmark_cum_return_pct" if arm == "mean" else "cum_return_pct"))
+        return out
+    if kind == "S5":                                       # phase5.py comparison(), block "S5"
+        fam = "S5 FSBI sector pairs before CPI"
+        tr = table("p4c_01_trades").copy()
+        tr["t"] = pd.to_datetime(tr.t)
+        g = tr[(tr.t >= "2022-07-01") & (tr.pair == case)].sort_values("t")
+        role = g.role.iloc[0]
+        al = 0.5 * (g.r_long_leg - g.r_short_leg) - 4 * 0.5 * 5e-4      # sector_window always long, as in phase5.py
+        row = (fam, case, f"FSBI signal ({role})")
+        return [_series("FSBI", "fsbi", f"FSBI signal ({role})", g.t, g.ret, row),
+                _series("always long", "bench", "Always long, same pair (benchmark)", g.t, al, row,
+                        "benchmark_cum_return_pct")]
+    if kind == "TC":                                       # phase5.py comparison(), block "Track C"
+        tc = table("rc_04_trades").copy()
+        tc["close_time"] = pd.to_datetime(tc.close_time)
+        tc = tc[tc.snapshot == "primary"]
+        ev = tc.groupby("event").agg(pnl=("pnl", "sum"), close=("close_time", "max")).sort_values("close")
+        r = (ev.pnl / P5.TRACK_C_BANKROLL).to_numpy()
+        row = ("Track C: sell Kalshi longshots", "all series, primary snapshot", "rule-based (no forecast)")
+        return [_series("rule-based", "main", "Rule-based (no forecast)", ev.close, r, row),
+                _series("do nothing", "bench", "Do nothing (benchmark)", ev.close, np.zeros(len(r)), row,
+                        "benchmark_cum_return_pct")]
+    if kind == "TB":                                       # phase5.py comparison(), block "Track B"
+        eb = table("rb_01_events").copy()
+        eb["t"] = pd.to_datetime(eb.t)
+        eb = eb[eb.t >= "2022-07-01"]
+        sig = eb.assign(pos=np.sign(eb.acc_rel)).query("pos != 0")
+        sig = sig.assign(pnl=sig.pos * sig.ar - P5.TRACK_B_COST)
+        al = sig.assign(pnl=sig.ar - P5.TRACK_B_COST)
+        q, qa = sig.groupby("quarter").pnl.mean(), al.groupby("quarter").pnl.mean()
+        row = ("Track B: earnings trade", "primary (Jul 2022 on)", "FSBI signal")
+        return [_series("FSBI", "fsbi", "FSBI signal", q.index, q, row),
+                _series("always long", "bench", "Always long vs SPY, same announcements (benchmark)", q.index,
+                        qa.reindex(q.index), row, "benchmark_cum_return_pct")]
+    raise ValueError(f"no rebuilt curve for {kind}")
+
+
 def headline_counts():
     """The four numbers on the summary tab, each read from a committed table."""
     comp = comparison()

@@ -149,6 +149,7 @@ def trading_tab():
         html.Div([control("Strategy", dropdown("eq-choice", list(F.EQUITY_CHOICES.items()), "S3|XLY-XLP"), "360px")],
                  style=ROW),
         dcc.Graph(id="eq-lines", config={"displayModeBar": False}),
+        html.P(id="eq-caption", style=NOTE),
         html.H3("Sensitivity to forecast accuracy"),
         html.P("A strategy that trades on forecasting skill should earn more as the forecast gets better (towards "
                "the left). The Kalshi contracts do. The sector tilt does the opposite, which is why its return "
@@ -217,7 +218,8 @@ def build_app():
                  Input("ix-public", "value"), Input("ix-start", "value"))(indicator_output)
     app.callback(Output("cc-lines", "figure"), Input("cc-pair", "value"))(
         lambda pair: F.cross_correlation(*pair.split("|")))
-    app.callback(Output("eq-lines", "figure"), Input("eq-choice", "value"))(F.equity_curve)
+    app.callback(Output("eq-lines", "figure"), Output("eq-caption", "children"), Input("eq-choice", "value"))(
+        lambda choice: (F.equity_curve(choice), F.equity_caption(choice)))
     app.callback(Output("sd-lines", "figure"), Input("sd-choice", "value"))(
         lambda choice: F.skill_dial(*choice.split("|")))
     return app
