@@ -1,23 +1,23 @@
 window,pair,arm,model,rebalances,total_return_pct,ann_return_pct,ann_vol_pct,sharpe,sortino,max_drawdown_pct,month_win_rate,stops_hit,longs,total_return_no_stops_pct,p_loss,ret_p5,ret_p95,random_timing_pctile,verdict
-headline,XLY-XLP,main,RandomForest | AR+public | exclude,24.0,22.8609,10.911,10.5952,1.0304,1.6166,10.4794,0.5833,0.0,11.0,22.8609,0.0788,-3.4516,59.8764,93.05,no edge (4/5 criteria)
+headline,XLY-XLP,main,Lasso | AR+public | exclude,24.0,8.9782,4.4195,10.6074,0.4606,0.7035,11.2,0.5417,1.0,16.0,10.0785,0.2404,-11.1943,33.457,74.1,no edge (3/5 criteria)
 headline,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,24.0,31.987,14.9811,10.572,1.3735,2.1476,6.7434,0.625,0.0,10.0,31.987,0.006,10.0494,66.3923,97.75,EDGE (all 5 criteria)
 headline,XLY-XLP,public Lasso,Lasso | AR+public | exclude,24.0,8.9782,4.4195,10.6074,0.4606,0.7035,11.2,0.5417,1.0,16.0,10.0785,0.2404,-11.1943,33.457,74.1,no edge (3/5 criteria)
 headline,XLY-XLP,oracle (actual),actual first release,24.0,-3.0687,-1.5555,10.6174,-0.0947,-0.1459,11.2,0.4167,1.0,13.0,-2.09,0.632,-20.3732,14.4409,,reference only: trades on actual spending
 headline,XLY-XLP,always long (benchmark),-,24.0,2.9038,1.4502,10.3825,0.1905,0.2714,12.6792,0.5417,2.0,24.0,,,,,,benchmark
 headline,XLY-XLP,SPY buy-and-hold (context),-,,39.0202,,,,,,,,,,,,,,context
-headline,XRT-XLP,main,RandomForest | AR+public | exclude,24.0,18.5926,8.9559,10.4507,0.8729,1.4556,11.5676,0.6667,1.0,11.0,16.3928,0.09,-3.9745,46.6306,87.9,no edge (4/5 criteria)
+headline,XRT-XLP,main,Lasso | AR+public | exclude,24.0,15.5499,7.5407,10.4401,0.7486,1.1126,9.0184,0.625,2.0,16.0,15.6152,0.0554,-0.4147,33.4448,86.0,no edge (4/5 criteria)
 headline,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,24.0,35.2916,16.4202,10.4448,1.508,2.6015,6.4054,0.7083,0.0,10.0,35.2916,0.0016,13.9315,69.4652,98.1,EDGE (all 5 criteria)
 headline,XRT-XLP,public Lasso,Lasso | AR+public | exclude,24.0,15.5499,7.5407,10.4401,0.7486,1.1126,9.0184,0.625,2.0,16.0,15.6152,0.0554,-0.4147,33.4448,86.0,no edge (4/5 criteria)
 headline,XRT-XLP,oracle (actual),actual first release,24.0,5.0481,2.5081,10.4591,0.2891,0.4223,9.0184,0.5,2.0,13.0,5.1074,0.3338,-11.9193,22.764,,reference only: trades on actual spending
 headline,XRT-XLP,always long (benchmark),-,24.0,-2.5027,-1.2668,10.3483,-0.0714,-0.0957,13.7598,0.5417,3.0,24.0,,,,,,benchmark
 headline,XRT-XLP,SPY buy-and-hold (context),-,,39.0202,,,,,,,,,,,,,,context
-robustness,XLY-XLP,main,RandomForest | AR+public | exclude,12.0,-0.9205,-0.9278,10.8634,-0.0318,-0.0537,10.4473,0.5,0.0,6.0,-0.9205,0.7364,-10.977,6.4424,60.2,no edge (2/5 criteria)
+robustness,XLY-XLP,main,Lasso | AR+public | exclude,12.0,-0.9205,-0.9278,10.8634,-0.0318,-0.0537,10.4473,0.5,0.0,6.0,-0.9205,0.7364,-10.977,6.4424,60.2,no edge (2/5 criteria)
 robustness,XLY-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,12.0,-0.9205,-0.9278,10.8634,-0.0318,-0.0537,10.4473,0.5,0.0,6.0,-0.9205,0.7364,-10.977,6.4424,60.2,no edge (2/5 criteria)
 robustness,XLY-XLP,public Lasso,Lasso | AR+public | exclude,12.0,-0.9205,-0.9278,10.8634,-0.0318,-0.0537,10.4473,0.5,0.0,6.0,-0.9205,0.7364,-10.977,6.4424,60.2,no edge (2/5 criteria)
 robustness,XLY-XLP,oracle (actual),actual first release,12.0,-0.9205,-0.9278,10.8634,-0.0318,-0.0537,10.4473,0.5,0.0,6.0,-0.9205,0.7364,-10.977,6.4424,,reference only: trades on actual spending
 robustness,XLY-XLP,always long (benchmark),-,12.0,-3.3377,-3.3639,10.5552,-0.2714,-0.3383,9.2328,0.5,1.0,12.0,,,,,,benchmark
 robustness,XLY-XLP,SPY buy-and-hold (context),-,,29.1568,,,,,,,,,,,,,,context
-robustness,XRT-XLP,main,RandomForest | AR+public | exclude,12.0,-0.2462,-0.2482,11.0191,0.0322,0.0556,6.3865,0.5833,0.0,6.0,-0.2462,0.5096,-5.5807,6.6344,53.9,no edge (1/5 criteria)
+robustness,XRT-XLP,main,Lasso | AR+public | exclude,12.0,-0.2462,-0.2482,11.0191,0.0322,0.0556,6.3865,0.5833,0.0,6.0,-0.2462,0.5096,-5.5807,6.6344,53.9,no edge (1/5 criteria)
 robustness,XRT-XLP,FSBI,GradientBoosting | AR+public+FSBI | dummy,12.0,-0.2462,-0.2482,11.0191,0.0322,0.0556,6.3865,0.5833,0.0,6.0,-0.2462,0.5096,-5.5807,6.6344,53.9,no edge (1/5 criteria)
 robustness,XRT-XLP,public Lasso,Lasso | AR+public | exclude,12.0,-0.2462,-0.2482,11.0191,0.0322,0.0556,6.3865,0.5833,0.0,6.0,-0.2462,0.5096,-5.5807,6.6344,53.9,no edge (1/5 criteria)
 robustness,XRT-XLP,oracle (actual),actual first release,12.0,-0.2462,-0.2482,11.0191,0.0322,0.0556,6.3865,0.5833,0.0,6.0,-0.2462,0.5096,-5.5807,6.6344,,reference only: trades on actual spending

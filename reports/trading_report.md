@@ -1,15 +1,15 @@
 # Phase 4: trading strategy design and simulation
 
-Fiserv capstone, Georgia Tech QCF. First draft Oct 9, 2026; updated Oct 14, 2026 for the redo Fiserv asked for on Oct 13 (two strategy sets, before and after CPI). Every number below names the table in `reports/tables/` it comes from. Rules and pass/fail criteria were fixed before results in `docs/phase4_spec.md` (sections 3 to 9 for the original strategies, section 12 for the redo).
+Fiserv capstone, Georgia Tech QCF. First draft Oct 9, 2026; updated Oct 14, 2026 for the redo Fiserv asked for on Oct 13 (two strategy sets, before and after CPI), and Nov 8, 2026 with the after-CPI re-run on the fixed models (section 3). Phase 5's evaluation of every strategy is in `reports/phase5_report.md`. Every number below names the table in `reports/tables/` it comes from. Rules and pass/fail criteria were fixed before results in `docs/phase4_spec.md` (sections 3 to 9 for the original strategies, section 12 for the redo).
 
 How each part was produced (exact commands in the README):
 - **Before-CPI set:** `python src/run_phase4b_cpi.py --market-dir data/market/2026-10-13` (Strategy 4, Kalshi CPI; 16 checks pass, `p4b_09`), `python src/sector_window.py --prices data/market/2026-10-08/etf_prices.csv` (Strategy 5, sector pairs; 5 checks pass, `p4c_03`), and the CPI model bake-off `python src/run_phase3.py --cpi` (`p3_cpi_*`, `modeling_report.md` section 9).
-- **After-CPI set:** `python src/run_phase4.py --kalshi ...` (Strategy 1), `python src/release_check.py` (Strategy 2) and `python src/sector_tilt.py` (Strategy 3), checked with `python src/validate_phase4.py` (21 of 21 pass). `reports/p4_results_summary.md` is the auto-generated version of the Strategy 1 tables.
+- **After-CPI set:** `python src/run_phase4.py --rule fixed --kalshi ...` (Strategy 1), `python src/release_check.py` (Strategy 2) and `python src/sector_tilt.py --rule fixed` (Strategy 3), checked with `python src/validate_phase4.py` (21 of 21 pass). `reports/p4_results_summary.md` is the auto-generated version of the Strategy 1 tables.
 - Market data: Kalshi core PCE and ETF prices from the Oct 8 pull (`data/market/2026-10-08/`), Kalshi CPI and core CPI from the Oct 13 pull (`data/market/2026-10-13/`), both on the team Drive.
 
 Fiserv's outline for Phase 4: design trading strategies on forecast PCE, implement trading logic and risk management, simulate trades on a ForecastEx-style framework, and run Monte Carlo simulations. On Oct 13 Amit Panalkar asked us to build on FSBI's timing instead of its forecasting power: FSBI is published on the 1st, days before CPI (around the 10th to 13th). He asked for **two sets of strategies: one that uses FSBI in the window before CPI, PPI and PCE come out, and one after CPI is published.**
 
-**Status: preliminary.** Two decisions made on Oct 13 (spec 12.1) still need the team to confirm: (1) fixed simple models instead of Phase 3's selection rule, and (2) the targets for each set (CPI and core CPI before CPI; core PCE and PCE spending after). The before-CPI results already use the fixed models. **The after-CPI results below are still the Oct 9 run with Phase 3's selection rule**; the re-run with `--rule fixed` is pending, and this section will be updated with it.
+**Status.** Both sets now use the fixed simple models from Oct 13 (spec 12.1): the after-CPI re-run with `--rule fixed` was done on Nov 8 (section 3), and the Oct 9 results with Phase 3's selection rule are kept as robustness copies (`p4_02_summary_p3rule.csv`, `p4_06_sector_summary_p3rule.csv`). The Oct 13 decisions were made by Emma and are treated as confirmed for Phase 5; flag it if the team hasn't agreed.
 
 ## The short version
 
@@ -24,13 +24,13 @@ Fiserv's outline for Phase 4: design trading strategies on forecast PCE, impleme
 | 4C. Binary contracts on the CPI print (day 5) | Kalshi CPI and core CPI, 23 releases | **No edge.** CPI: every arm loses about 10%; Kalshi's forecast is 2.6 times as accurate as ours. Core CPI: about +6%, but the training mean makes the same (`p4b_06`). |
 | 5. FSBI sector signal → matching ETF pair | XRT − SPY, XLY − XLP, XHB − SPY, 49 months | **No edge.** −8.8%, +5.1% (below always-long's +9.0%), −5.2%; none beats random timing (Holm p ≥ 0.42) (`p4c_02`). |
 
-**After CPI** (trade once CPI is out; Oct 9 results, Phase 3's rule):
+**After CPI** (trade once CPI is out; fixed models, Nov 8 re-run):
 
 | Strategy | Market | Result |
 |---|---|---|
 | 1. ForecastEx-style binary contracts on the PCE print | **Real Kalshi core PCE prices**, 21 releases | **No edge.** Kalshi's own forecast is about twice as accurate as ours (`p4_02`). |
 | 2. ETFs on PCE release days | TLT, IEF, SHY, SPY, XRT, XLY − XLP | **Nothing to trade.** ETFs don't move with the true PCE surprise (`p4_09`). |
-| 3. Monthly XLY/XRT vs XLP tilt on forecast spending | ETFs, 24 months | **Positive returns, but not credibly from forecasting.** It fails the robustness checks (`p4_06`). |
+| 3. Monthly XLY/XRT vs XLP tilt on forecast spending | ETFs, 24 months | **Positive returns, but not credibly from forecasting.** The main model makes +9.0%; the FSBI model +32.0%, but in the months it differs from the main model its spending call was wrong, and trading on actual spending loses (`p4_06`). |
 
 For goal 1, the answer carries through to trading in both sets: the FSBI arm never beats the non-FSBI arm in a way that survives a test. For goal 2: no tradeable edge, with or without FSBI, before or after CPI.
 
@@ -53,7 +53,7 @@ For goal 1, the answer carries through to trading in both sets: the FSBI arm nev
   - total return reconciling to monthly returns
   - position size ignoring prices after entry
 - **Signals:** walk-forward forecasts, first release. Three arms per strategy:
-  - the main model: the Phase 3 final model (after-CPI set, Oct 9 run), or the fixed Lasso on own lags plus day-5 public data (before-CPI set, spec 12.1)
+  - the main model: the fixed simple model (spec 12.1): for the after-CPI set, Lasso on history plus public data for day-19 PCE spending and PCEPI and the training mean otherwise; for the before-CPI set, Lasso on own lags plus day-5 public data
   - the FSBI model: the best FSBI model (after CPI), or the same Lasso plus the FSBI core (before CPI)
   - a no-skill benchmark (the training mean, or always-long for Strategies 3 and 5)
   - Strategy 4A/4B and 5 use FSBI columns directly as the signal, not a forecast.
@@ -124,7 +124,7 @@ FSBI's real index is deflated with CPI, so its implied price index could in prin
 
 ## 3. After-CPI set (Strategies 1 to 3)
 
-These are the original Phase 4 strategies; they trade after CPI is published (day 19, when CPI and PPI for the month are public). **Results are from the Oct 9 run with Phase 3's selection rule.** Spec 12.5 calls for a re-run with `--rule fixed` (Lasso on history plus public data for day-19 PCE spending and PCEPI, the training mean otherwise), with Phase 3's rule kept as a robustness row; that re-run is pending. Two things are already known about it: the core PCE main arm becomes the training mean, whose Oct 9 results are in the tables below, and for day-19 PCEPI and PCE spending the main arm equals the stand-in market and makes no trades against it.
+These are the original Phase 4 strategies; they trade after CPI is published (day 19, when CPI and PPI for the month are public). **Results are from the Nov 8 re-run with the fixed models** (spec 12.5: Lasso on history plus public data for day-19 PCE spending and PCEPI, the training mean otherwise). Rules and criteria are unchanged. The Oct 9 run with Phase 3's selection rule is kept as a robustness copy (`p4_02_summary_p3rule.csv`, `p4_06_sector_summary_p3rule.csv`); where its numbers differ they are quoted below. Two consequences of the fixed rule: the core PCE main arm is now the training mean, and for day-19 PCEPI and PCE spending the main arm is the same Lasso the stand-in market uses, so it makes no trades against it.
 
 ### 3.1 Strategy 1: binary contracts (Kalshi `KXPCECORE`)
 
@@ -135,27 +135,28 @@ Each contract asks: "Will core PCE MoM, as first reported to one decimal, be abo
 | Forecast | Day 19 RMSE (pp) | Day 5 RMSE (pp) |
 |---|---|---|
 | Kalshi-implied (strike-ladder mean) | **0.056** | 0.088 |
-| Our final model | 0.102 | 0.127 |
-| Training mean | 0.094 | 0.094 |
+| Our FSBI model | 0.104 | 0.099 |
+| Training mean (= main model under the fixed rule) | 0.094 | 0.094 |
+| Phase 3's rule (Oct 9, robustness) | 0.102 | 0.127 |
 
-On day 19, Kalshi is significantly better than our model (DM p = 0.008, column `dm_p_vs_market`) and than the mean (p = 0.020). By day 19, CPI and PPI for the month are public, and traders translate them into PCE; our models don't use PPI. On day 5 the gap is not significant (p = 0.21).
+On day 19, Kalshi is significantly better than the mean (DM p = 0.020, column `dm_p_vs_market`), than the FSBI model (p = 0.014) and than Phase 3's model (p = 0.008). By day 19, CPI and PPI for the month are public, and traders translate them into PCE; our models don't use PPI. On day 5 the gap is not significant (p = 0.21).
 
 **Trading results** (day 19, $10k start; p4_02, trades in p4_01):
 
 | Arm | Return | Win rate | P(loss), bootstrap | Verdict |
 |---|---|---|---|---|
-| final model | −0.5% | 40% | 61% | no edge |
+| main model (= training mean) | +1.2% | 33% | 52% | no edge |
 | FSBI model | +2.0% | 42% | 49% | no edge |
 | training mean | +1.2% | 33% | 52% | benchmark |
+| Phase 3's rule (Oct 9, robustness) | −0.5% | 40% | 61% | no edge |
 
 On day 5, every arm loses (−2.3% to −11.3%).
 
-- **Skill dial** (p4_03): the strategy only pays once our RMSE drops to about 0.025, a quarter of today's error and half of Kalshi's. Even perfect knowledge earns about +29%, because real spreads and thin markets limit it.
+- **Skill dial** (p4_03, now on the main arm, the training mean): on day 19 the strategy only pays reliably once the error drops to about 0.025, a quarter of today's and half of Kalshi's. Even perfect knowledge earns about +29%, because real spreads and thin markets limit it. Phase 5 extends this (`p5_03`).
 - **Settlement check:** our rule matches Kalshi on 105 of 107 settled contracts. Both exceptions are Nov 2024 (spec section 4). Trades are paid on Kalshi's result (column `settled_by` in p4_01). Paying on our rule instead makes every arm negative, so the conclusion holds either way.
 
-**Stand-in markets** (p4_02, p4_04). Kalshi only lists core PCE, so PCEPI and PCE spending were tested against a stand-in market that prices contracts from a Lasso on history plus public data. Three rows in p4_02 meet the four criteria against it, and we don't read any of them as an edge:
-- **Day-19 PCEPI, final model:** +4.4% (15 trades, P(loss) 8%). Our model and the stand-in are equally accurate (RMSE 0.080 for both, DM p = 0.90), so this is one model trading against a near-copy of itself. P(loss) rises to 26% with ±2¢ of noise on the prices.
-- **Day-5 PCE spending, final and FSBI models:** +6.5% and +7.8%. Here the stand-in is a weak market (RMSE 0.283, worse than the training mean's 0.238), and even the training mean makes +4.8% against it. A real market wouldn't be that badly informed.
+**Stand-in markets** (p4_02, p4_04). Kalshi only lists core PCE, so PCEPI and PCE spending were tested against a stand-in market that prices contracts from a Lasso on history plus public data. Under the fixed rule, one row in p4_02 meets the four criteria against it, and we don't read it as an edge (with Phase 3's rule there were three: day-19 PCEPI +4.4% and day-5 PCE spending +6.5% for the final model, plus this one):
+- **Day-5 PCE spending, FSBI model:** +7.8%. Here the stand-in is a weak market (RMSE 0.283, worse than the training mean's 0.238), and even the training mean makes +4.8% against it. A real market wouldn't be that badly informed.
 
 The Cleveland Fed nowcast would allow a real-market test for PCEPI.
 
@@ -174,22 +175,23 @@ With no relationship even for a perfect forecast, there is nothing for a forecas
 
 On day 19 of each month, go long XLY and short XLP if forecast PCE spending is above its training mean, and the reverse otherwise. XRT − XLP is a variant. The position is held a month, vol-targeted to 10%, with stops. The rules and the five pass criteria were fixed before the full build (spec section 5).
 
-**Headline window**, signals for Aug 2024 to Jul 2026 (24 rebalances; p4_06, monthly detail in p4_07, chart `figures/p4_03_sector_equity.png`):
+**Headline window**, signals for Aug 2024 to Jul 2026 (24 rebalances; p4_06, monthly detail in p4_07, chart `figures/p4_03_sector_equity.png`). Under the fixed rule the main model *is* the Lasso on history plus public data:
 
 | Arm | XLY − XLP | Sharpe | Max DD | Random timing pctile | XRT − XLP | Verdict |
 |---|---|---|---|---|---|---|
-| final model | +22.9% | 1.03 | 10.5% | 93 | +18.6% | 4/5 criteria |
+| main model (Lasso, history + public) | +9.0% | 0.46 | 11.2% | 74 | +15.5% | 3/5 / 4/5 |
 | FSBI model | +32.0% | 1.37 | 6.7% | 98 | +35.3% | **passes 5/5** |
-| Lasso, history + public | +9.0% | 0.46 | 11.2% | 74 | +15.5% | 3/5 / 4/5 |
+| Phase 3's rule (Oct 9, robustness) | +22.9% | 1.03 | 10.5% | 93 | +18.6% | 4/5 criteria |
 | trades on *actual* spending | −3.1% | | | | +5.0% | reference |
 | always long (benchmark) | +2.9% | | 12.7% | | −2.5% | benchmark |
 | SPY buy-and-hold (context) | +39.0% | | | | +39.0% | context |
 
 **Why we don't treat this as an edge:**
-1. **The FSBI arm and the final model take the same side in 23 of 24 months** (column `side` in p4_07). Their whole gap comes from Mar 2026. The FSBI "pass" is one month's coin flip, not FSBI.
+1. **Where the FSBI model differs from the main model, its spending call was wrong.** The two take the same side in 18 of 24 months and earn the same there (about +20% summed, XLY − XLP). In the other 6 (Feb 2025, Oct to Dec 2025, Feb and Mar 2026; column `side` in p4_07) the FSBI model went short while actual spending came in above its mean, and those months add about +9% for FSBI and −10% for the main model. So FSBI's extra return came from being wrong about PCE spending in months when staples happened to beat discretionary. (Against Phase 3's rule, the two arms differed only in Mar 2026.) Found after the run, so descriptive.
 2. **Knowing actual spending doesn't make money.** Trading on the true spending number earns −3.1% (XLY − XLP). So whatever drives the returns isn't PCE spending, and our forecasts' gains aren't coming from forecasting PCE.
 3. **The earlier window is flat** (rows `robustness` in p4_06). In Jul 2023 to Jun 2024, every arm, including actual spending, took the same side every month and returned −0.9% (XLY − XLP) and −0.2% (XRT − XLP).
-4. **Six tests were run** (3 arms × 2 pairs, and the pairs are highly correlated). With a multiple-testing adjustment the bar would be about the 99th percentile, which no arm reaches.
+4. **Several tests were run** (arms × pairs, and the pairs are highly correlated). With a multiple-testing adjustment the bar would be about the 99th percentile, which no arm reaches.
+5. **Better forecasts make it worse** (Phase 5, `p5_03`): scaling the FSBI model's error toward zero lowers its return, from +32% to −3% with a perfect forecast; scaling it up to twice the error raises it to +41%.
 
 The stops rarely fired (0 to 2 times per arm, column `stops_hit`), and results are almost the same with them off (`total_return_no_stops_pct`).
 
@@ -215,7 +217,6 @@ Spec 12.5 adds Strategy 2's feasibility check for CPI: true surprise = CPI print
 - Settlement: two Nov 2024 Kalshi core PCE results disagree with the first-release value. Trades are paid on Kalshi's result.
 - The fixed-model choice for PCE was made after seeing Phase 3's hold-out (disclosed in spec 12.1); for CPI it was fixed before any CPI result.
 - FSBI history was restated in Dec 2025, so backtests use cleaner FSBI data than a trader would have had in real time. This biases results toward FSBI, which makes the negative result conservative.
-- The after-CPI results are from the Oct 9 run (section 3) until the fixed-rule re-run is in.
 
 ## 6. Handoff to Phase 5 (performance evaluation and sensitivity)
 

@@ -1,0 +1,40 @@
+check,passed,detail
+S1 day19 main: rebuilt return equals p4_02,True,1.239 vs 1.239
+S1 day19 FSBI: rebuilt return equals p4_02,True,2.032 vs 2.032
+S1 day19 mean: rebuilt return equals p4_02,True,1.239 vs 1.239
+S1 day5 main: rebuilt return equals p4_02,True,-11.265 vs -11.265
+S1 day5 FSBI: rebuilt return equals p4_02,True,-2.263 vs -2.263
+S1 day5 mean: rebuilt return equals p4_02,True,-11.265 vs -11.265
+S4C CPI MoM main: rebuilt return equals p4b_06,True,-10.067 vs -10.067
+S4C CPI MoM FSBI: rebuilt return equals p4b_06,True,-10.067 vs -10.067
+S4C CPI MoM mean: rebuilt return equals p4b_06,True,-12.279 vs -12.279
+S4C Core CPI MoM main: rebuilt return equals p4b_06,True,6.259 vs 6.259
+S4C Core CPI MoM FSBI: rebuilt return equals p4b_06,True,5.927 vs 5.927
+S4C Core CPI MoM mean: rebuilt return equals p4b_06,True,5.746 vs 5.746
+S3 XLY-XLP main: recomputed return equals p4_06,True,8.978 vs 8.978
+S3 XLY-XLP FSBI: recomputed return equals p4_06,True,31.987 vs 31.987
+S3 XLY-XLP public Lasso: recomputed return equals p4_06,True,8.978 vs 8.978
+S3 XLY-XLP always long: recomputed return equals p4_06,True,2.904 vs 2.904
+S3 XRT-XLP main: recomputed return equals p4_06,True,15.550 vs 15.550
+S3 XRT-XLP FSBI: recomputed return equals p4_06,True,35.292 vs 35.292
+S3 XRT-XLP public Lasso: recomputed return equals p4_06,True,15.550 vs 15.550
+S3 XRT-XLP always long: recomputed return equals p4_06,True,-2.503 vs -2.503
+S5 retail: XRT-SPY: rebuilt return equals p4c_02,True,-8.826 vs -8.826
+S5 total: XLY-XLP: rebuilt return equals p4c_02,True,5.081 vs 5.081
+S5 construction: XHB-SPY: rebuilt return equals p4c_02,True,-5.173 vs -5.173
+S5 construction: ITB-SPY: rebuilt return equals p4c_02,True,-1.034 vs -1.034
+Track C: rebuilt simple return equals rc_03,True,-1.397 vs -1.397
+Track B: rebuilt mean net bps equals rb_03,True,-13.142 vs -13.142
+S3 Monte Carlo main: every month's error pool uses months <= t - 2 only,True,smallest pool 12
+S3 Monte Carlo FSBI: every month's error pool uses months <= t - 2 only,True,smallest pool 12
+S1 day19 main: scenario base run equals the Phase 4 return,True,1.239
+S1 day19 FSBI: scenario base run equals the Phase 4 return,True,2.032
+S1 day5 main: scenario base run equals the Phase 4 return,True,-11.265
+S1 day5 FSBI: scenario base run equals the Phase 4 return,True,-2.263
+S3 XLY-XLP main: scenario base run equals the comparison row,True,8.978
+S3 XLY-XLP FSBI: scenario base run equals the comparison row,True,31.987
+S3 XRT-XLP main: scenario base run equals the comparison row,True,15.550
+S3 XRT-XLP FSBI: scenario base run equals the comparison row,True,35.292
+S3: returns up to a month don't change when every later forecast is scrambled,True,the last month's exit depends on the next entry date only
+brief's standard: the Holm family is every scored row,True,20 rows
+no oracle row in the comparison,True,
