@@ -189,11 +189,17 @@ def trading_tab():
                  style=ROW),
         dcc.Graph(id="sd-lines", config={"displayModeBar": False}),
         html.H3("Monte Carlo on the sector tilt"),
+        html.P("Each row is one pair, arm and simulation from 2,000 runs (table p5_02): the bar is the 5th to 95th "
+               "percentile of cumulative return, the tick the median, the black dot the actual backtest.",
+               style=NOTE),
         graph(F.monte_carlo()),
         html.H3("Scenarios: cumulative return"),
+        html.P("Cumulative return of each strategy under Phase 5's scenarios: optimistic and pessimistic PCE "
+               "forecasts (λ = 0.5 and 1.5), costs, spreads, stops and vol target (table p5_04).", style=NOTE),
         frame(F.scenario_table()),
         html.H3("Fresh data: Aug and Sep 2026"),
-        html.P("Months no model or rule was chosen on. Two months only, so a sanity check, not a test.", style=NOTE),
+        html.P("Months no model or rule was chosen on, traded with the committed models (table p5_05). Two months "
+               "only, so a sanity check, not a test.", style=NOTE),
         frame(F.fresh_table()),
     ])
 

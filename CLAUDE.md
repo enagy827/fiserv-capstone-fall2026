@@ -256,7 +256,29 @@ A Plotly Dash app in `dashboard/`, as the outline asks. Run `python -m dashboard
 - Colours mean the same thing everywhere: blue for the main arm or the model without FSBI, orange for FSBI, grey for benchmarks, black for actual values.
 - The FSBI time-series panel needs `data/interim/monthly_national.csv`. Without `data/` it shows a note and everything else works. **Don't commit an export made with `data/` present** (it would contain FSBI values; terms of use are still unconfirmed, section 9). `reports/dashboard_snapshot.html` is gitignored for that reason.
 
-**Not done yet (first version).** The pre-CPI strategies (CPI contracts, sector pairs) and Tracks B and C are in the comparison table and chart but have no equity curve; the dashboard has only been run with the tables on the `phase5-evaluation` branch; no dark theme; not deployed anywhere (it runs locally).
+**Added Nov 22 (Manasi, branch `phase6-manasi`).** All on the trading results tab; no new analysis, strategy or parameter.
+- **Equity curves for every scored strategy.** S1 and S3 still read their Phase 4 paths (`p4_01`, `p4_07`). S4C, S5, Track C and Track B are rebuilt in `data.py` `strategy_curve()`:
+  - S4C imports `contract_returns()` from `src/phase5.py`. Zero periods it pads at the end (Core CPI has one) count in the totals but aren't drawn, since they have no date.
+  - S5 (Jul 2022 on, always long the same pair as benchmark), Track C (primary snapshot, per event over the $10,000 bankroll, compounded) and Track B (Jul 2022 on, quarterly means) copy the matching blocks of `phase5.py comparison()` line for line and import its cost constants.
+  - Arms with identical returns share one line (S4C CPI MoM: main = FSBI; S1: main = training mean).
+  - `src/phase5.py` is imported lazily, so only these curves need scipy.
+- **Drawdown chart** next to the equity curve, same dropdown: % below the running peak, computed from the equity chart's plotted values with a start of 100 (the `trading.max_drawdown` definition). S3's always-long has no monthly path in `p4_07`, so only its arms are shown.
+- **Comparison table** is a Dash DataTable: sortable (multi-column), filterable, readable headers. Numbers stay numeric and are rounded only for display (1 dp for %, 2 dp for ratios and Holm p, whole % for win rate).
+- **Captions:**
+  - One per strategy type under the equity curve.
+  - One under the drawdown chart.
+  - One above each of the comparison table, the Monte Carlo chart (`p5_02`), the scenario table (`p5_04`) and the fresh-data table (`p5_05`).
+  - Each says what the chart shows and which table the numbers come from.
+- **Checks** (`python tests/check_dashboard_equity.py` and `python tests/check_dashboard_drawdown.py` from the repo root; need pandas, scipy and plotly, not dash; exit 1 on any failure; both passed on Nov 22).
+  - Every equity curve's final value equals `cum_return_pct`, and each benchmark's equals `benchmark_cum_return_pct`, in `p5_01`: 30 of 30 to 0.01 pp. The S3 curves are up to 0.002 off, because `p4_07` stores rounded returns.
+  - Every arm's lowest drawdown equals `max_drawdown_pct`: 18 of 18. For the rebuilt curves this was also recomputed from the per-period returns.
+  - Benchmarks have no max drawdown in `p5_01`, so their drawdowns aren't checked.
+
+**Not done yet.**
+- **Styling and theme (step 4):** deferred. Ask the team before changing the overall look.
+- **`--export`** still writes the old static comparison table. It has no drawdown chart, no captions and only two equity curves (S3 XLY − XLP, S1 day 19).
+- **Data:** the dashboard has only been run with the tables on the `phase5-evaluation` branch.
+- **No dark theme.** Not deployed anywhere; it runs locally.
 
 ## 7. Decisions (Phase 2 recommendations; confirm with the team)
 

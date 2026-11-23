@@ -153,12 +153,27 @@ Fresh-data check, after a Phase 1 and 3 rebuild on newer data in a separate copy
 ## Phase 6: dashboard
 
 ```
-pip install dash plotly
+pip install dash plotly scipy
 python -m dashboard.app                                            # then open http://127.0.0.1:8050
 python -m dashboard.app --export reports/dashboard_snapshot.html   # static copy, default selections
 ```
 
 Four tabs: summary, forecasts vs actuals, FSBI indicators, trading results. It reads the tables in `reports/tables/` (in git), so it runs on a fresh clone. The FSBI time-series panel also needs `data/interim/monthly_national.csv`; without `data/` that panel shows a note. Don't commit a snapshot made with `data/` present (it's gitignored).
+
+Trading results tab (updated Nov 22):
+- **Equity curves for every strategy** in `p5_01`: core PCE contracts (S1), CPI contracts (S4C), sector tilt (S3), sector pairs before CPI (S5), Kalshi longshots (Track C) and the earnings trade (Track B), each against its benchmark. S4C, S5 and Tracks B and C are rebuilt by `dashboard/data.py` `strategy_curve()` with the same logic as `src/phase5.py` (`contract_returns()` is imported, so these curves need scipy).
+- **Drawdown chart** next to the equity curve: % below the running peak, from the same plotted values.
+- **Interactive comparison table** (Dash DataTable): sort by any column, filter text or numbers (`> 5`, `< 0.10`).
+- Every chart and table on the tab has a caption naming what it shows and its source table.
+
+Checks (they import `dashboard.data` and `dashboard.figures` without starting the app; need pandas, scipy and plotly, not dash; exit 1 on any failure):
+
+```
+python tests/check_dashboard_equity.py     # final equity vs cum_return_pct and benchmark_cum_return_pct in p5_01 (30 rows)
+python tests/check_dashboard_drawdown.py   # lowest drawdown per arm vs max_drawdown_pct in p5_01 (18 rows)
+```
+
+Both passed on Nov 22: 30 of 30 and 18 of 18, to 0.01 pp.
 
 ## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
 
