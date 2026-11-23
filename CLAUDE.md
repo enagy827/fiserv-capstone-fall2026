@@ -2,7 +2,7 @@
 
 Read this first, before touching anything. Then read `README.md` (how to run things), `reports/trading_report.md` (what Phase 4 found), `reports/modeling_report.md` (Phase 3), `reports/eda_report.md` (Phase 2) and `docs/quality_report.md` (what's in the data). This file holds the context that lives outside the code: the project, the decisions already made, the decisions still open, and the rules that keep the results honest.
 
-History: Emma wrote the Phase 1 version on Sep 25, 2026. Manasi updated it at the Phase 2 handoff on Oct 1, 2026. Neha prepared the Phase 3 version (draft Oct 2, 2026). Vidhi added Phase 4 on Oct 9, 2026. Updated Oct 14, 2026 for the Phase 4 redo Fiserv asked for on Oct 13 (section 6d). Manasi added Phase 5 on Nov 8, 2026 (section 6e). Phases 1 to 5 (data, EDA, modeling, trading strategy and simulation, performance evaluation) are done and run on the real data; pull requests #1 to #13 are merged into `main`, and Phase 5 is on the `phase5-evaluation` branch. Phase 5's fresh-data paper trade covers Aug and Sep 2026 so far (section 6e). Two decisions made by Emma on Oct 13 (section 6d: fixed simple models instead of Phase 3's selection rule, and the targets for each strategy set) are used in every committed Phase 4 and 5 table; if the team disagrees, re-run without `--rule fixed`.
+History: Emma wrote the Phase 1 version on Sep 25, 2026. Manasi updated it at the Phase 2 handoff on Oct 1, 2026. Neha prepared the Phase 3 version (draft Oct 2, 2026). Vidhi added Phase 4 on Oct 9, 2026. Updated Oct 14, 2026 for the Phase 4 redo Fiserv asked for on Oct 13 (section 6d). Manasi added Phase 5 on Nov 8, 2026 (section 6e). Vidhi started Phase 6 on Nov 14, 2026, Manasi extended it on Nov 22 and Emma on Nov 23 (section 6f). Phases 1 to 5 (data, EDA, modeling, trading strategy and simulation, performance evaluation) are done and run on the real data; pull requests #1 to #14 are merged into `main` (Phase 5 was #14, merged Nov 22). Phase 6 is on the `phase6-emma` branch, which contains `phase6-dashboard` and `phase6-manasi`. Phase 5's fresh-data paper trade covers Aug and Sep 2026 so far (section 6e). Two decisions made by Emma on Oct 13 (section 6d: fixed simple models instead of Phase 3's selection rule, and the targets for each strategy set) are used in every committed Phase 4 and 5 table; if the team disagrees, re-run without `--rule fixed`.
 
 ## 1. The project
 
@@ -19,12 +19,13 @@ The team plan follows Fiserv's outline only, which has 7 phases. Don't add phase
 
 ## 2. The phases
 
-Phase 3 (modeling) is covered in section 6b, Phase 4 (trading) in section 6c and the Oct 13 Phase 4 redo in section 6d. After the redo, the next phase is Phase 5.
+Phase 3 (modeling) is covered in section 6b, Phase 4 (trading) in section 6c and the Oct 13 Phase 4 redo in section 6d. Phase 5 is in section 6e. The current phase is Phase 6, the dashboard (section 6f).
 
 | Phase | Dates (2026) | Deliverable (from Fiserv's outline) |
 |---|---|---|
 | 4. Trading Strategy Design & Simulation | Oct 19 to Nov 1 | Trading simulation framework and preliminary performance results (done early, Oct 9; redo in two strategy sets requested Oct 13, due at the Oct 16 update) |
-| 5. Performance Evaluation & Sensitivity Analysis | Nov 2 to Nov 15 | Detailed performance analysis and strategy comparison report |
+| 5. Performance Evaluation & Sensitivity Analysis | Nov 2 to Nov 15 | Detailed performance analysis and strategy comparison report (done Nov 8) |
+| 6. Visualization & Dashboard Development | Nov 16 to Nov 29 | Fully functional interactive dashboard and visual analytics (first version Nov 14; outline items all covered Nov 23) |
 
 Phase 5 scope from the outline:
 - evaluate trading performance (ROI, Sharpe ratio, max drawdown, volatility, win/loss ratio)
@@ -32,7 +33,11 @@ Phase 5 scope from the outline:
 - analyse sensitivity of outcomes to PCE forecast accuracy
 - assess robustness under optimistic and pessimistic PCE scenarios
 
-Later phases, for context: 6 dashboard (Nov 16 to 29), 7 final report (Nov 30 to Dec 6).
+Phase 6 scope from the outline:
+- interactive dashboards (Plotly/Dash or Power BI) showing PCE forecasts vs actuals, FSBI indicators, and trading simulation results and portfolio performance
+- visual storytelling elements to support decision-making insights
+
+After that: 7 final report (Nov 30 to Dec 6).
 
 ## 3. Setup
 
@@ -49,7 +54,7 @@ The data isn't in git. `data/` is gitignored because Fiserv's terms of use are u
 
 Never commit API keys: keep `FRED_API_KEY` in an environment variable only. Never commit anything under `data/`.
 
-Git: everything through the Oct 28 strategy reset is merged into `main` (pull requests #1 to #13, including Phase 2, Phase 3, Phase 4, the bonus phase #4, the redo rules #5, the Kalshi parser fix #6, Part 1 #7, Parts 2 and 3 #8 and the reset #13). Phase 5 is on the `phase5-evaluation` branch. Work on a branch and open a pull request into `main`.
+Git: everything through the Oct 28 strategy reset is merged into `main` (pull requests #1 to #13, including Phase 2, Phase 3, Phase 4, the bonus phase #4, the redo rules #5, the Kalshi parser fix #6, Part 1 #7, Parts 2 and 3 #8 and the reset #13), and so is Phase 5 (#14, Nov 22). Phase 6 is on `phase6-emma` (it includes `phase6-dashboard` and `phase6-manasi`, so those two don't need their own pull requests). Work on a branch and open a pull request into `main`.
 
 ## 4. Files you'll actually use
 
@@ -95,6 +100,9 @@ Git: everything through the Oct 28 strategy reset is merged into `main` (pull re
 - `docs/phase4_spec.md` section 14: Phase 5's rows, metric definitions, the two standards, Monte Carlo and scenarios, committed before any Phase 5 number.
 - `src/phase5.py` writes `p5_00_checks` to `p5_04_scenarios`, figures `p5_01_skill_dial` and `p5_02_monte_carlo`, and `reports/phase5_results_summary.md`. Write-up: `reports/phase5_report.md`.
 - **Phase 6's main input:** `p5_01_comparison.csv` (every strategy, both standards), plus `p5_03` and `p5_04` for the sensitivity panels.
+
+**From Phase 6 (started Nov 14), details in section 6f:**
+- `dashboard/app.py` (layout and callbacks), `figures.py` (one function per chart), `data.py` (loaders), `story.py` (the words on every tab, with numbers read from the tables), `export.py` (the static HTML file) and `assets/style.css` (the theme). Run with `python -m dashboard.app`.
 
 ## 5. Rules that must not be broken
 
@@ -236,6 +244,59 @@ Written for the person taking Phase 6. Read `reports/phase5_report.md`; numbers 
 - **Rebuild checks:** 45 of 47 (a 0.52 pp rounding gap, and 9 missing inflation-adjusted US sector rows in the pandemic window) and Phase 3's 33 of 34 (table 08 shifts by 0.014 on the restated data).
 - **Files outside git:** `data/fresh_2026-11-08/p3_predictions.csv` and `data/market/2026-11-08/` belong on the team Drive. Re-run when more months settle.
 
+## 6f. Phase 6 (started Nov 14): dashboard
+
+A Plotly Dash app in `dashboard/`, as the outline asks. Run `python -m dashboard.app` from the repo root and open http://127.0.0.1:8050. `python -m dashboard.app --export FILE.html` writes one self-contained HTML file with working tabs and dropdowns (add `--without-data` for a copy with no FSBI values).
+
+**What it shows.** Five tabs: a summary (the answer, four headline numbers and the two charts that carry the argument), forecasts vs actuals (any target, forecast date and model family, with and without the FSBI core, plus the key factors behind the forecast), FSBI indicators (the index against public series, a scatter of the two, partial correlations and the Phase 2 lead/lag correlations), trading results (the Phase 5 comparison table, equity and drawdown curves, the skill dial, the scenario chart, the Monte Carlo and the fresh-data months), and insights and recommendations.
+
+**Rules it follows.**
+- It reads `reports/tables/` and computes nothing new, with two exceptions: RMSEs recomputed from `p3_predictions.csv` on the months all shown models cover (so they can differ slightly from the Phase 3 tables, which use their own month sets), and the scatter's plain correlation and least-squares line, which are descriptive and labelled so. Re-run the phase scripts and the dashboard updates.
+- The words quote numbers read from the tables at run time (`story.py`, `data.takeaway_numbers()`), so text and tables can't drift apart. Recommendations are labelled as the team's suggestions.
+- The oracle is never drawn as a strategy. A perfect forecast only appears as λ = 0 on the skill dial, labelled as a reference.
+- Colours mean the same thing everywhere: blue for the main arm or the model without FSBI, orange for FSBI, grey for benchmarks, black for actual values.
+- The FSBI time-series panel and the scatter need `data/interim/monthly_national.csv`. Without `data/` they show a note and everything else works. **Don't commit an export made with `data/` present** (it would contain FSBI values; terms of use are still unconfirmed, section 9). `reports/dashboard_snapshot.html` is gitignored for that reason.
+
+**Added Nov 22 (Manasi, branch `phase6-manasi`).** All on the trading results tab; no new analysis, strategy or parameter.
+- **Equity curves for every scored strategy.** S1 and S3 still read their Phase 4 paths (`p4_01`, `p4_07`). S4C, S5, Track C and Track B are rebuilt in `data.py` `strategy_curve()`:
+  - S4C imports `contract_returns()` from `src/phase5.py`. Zero periods it pads at the end (Core CPI has one) count in the totals but aren't drawn, since they have no date.
+  - S5 (Jul 2022 on, always long the same pair as benchmark), Track C (primary snapshot, per event over the $10,000 bankroll, compounded) and Track B (Jul 2022 on, quarterly means) copy the matching blocks of `phase5.py comparison()` line for line and import its cost constants.
+  - Arms with identical returns share one line (S4C CPI MoM: main = FSBI; S1: main = training mean).
+  - `src/phase5.py` is imported lazily, so only these curves need scipy.
+- **Drawdown chart** next to the equity curve, same dropdown: % below the running peak, computed from the equity chart's plotted values with a start of 100 (the `trading.max_drawdown` definition). S3's always-long has no monthly path in `p4_07`, so only its arms are shown.
+- **Comparison table** is a Dash DataTable: sortable (multi-column), filterable, readable headers. Numbers stay numeric and are rounded only for display (1 dp for %, 2 dp for ratios and Holm p, whole % for win rate).
+- **Captions:**
+  - One per strategy type under the equity curve.
+  - One under the drawdown chart.
+  - One above each of the comparison table, the Monte Carlo chart (`p5_02`), the scenario table (`p5_04`) and the fresh-data table (`p5_05`).
+  - Each says what the chart shows and which table the numbers come from.
+- **Checks** (`python tests/check_dashboard_equity.py` and `python tests/check_dashboard_drawdown.py` from the repo root; need pandas, scipy and plotly, not dash; exit 1 on any failure; both passed on Nov 22).
+  - Every equity curve's final value equals `cum_return_pct`, and each benchmark's equals `benchmark_cum_return_pct`, in `p5_01`: 30 of 30 to 0.01 pp. The S3 curves are up to 0.002 off, because `p4_07` stores rounded returns.
+  - Every arm's lowest drawdown equals `max_drawdown_pct`: 18 of 18. For the rebuilt curves this was also recomputed from the per-period returns.
+  - Benchmarks have no max drawdown in `p5_01`, so their drawdowns aren't checked.
+
+**Added Nov 23 (Emma, branch `phase6-emma`).** The items Fiserv's outline asks for that were still missing, plus the look and the export. No new analysis, strategy or parameter.
+- **Key factors** (forecasts tab; outline: "highlighting key factors influencing consumption behavior"). The columns Lasso keeps and their standardised coefficients, from `p3_09` (it lists the five largest). FSBI columns are orange. Day 5 keeps no column, so the panel says the forecast is the training mean; CPI targets have no `p3_09` row and show a note. The caption says it's one descriptive fit, and that the implied price index repeats CPI.
+- **Predictor-vs-target relationships** (FSBI tab; outline deliverable 4). A scatter of FSBI growth against the public series (same month, or FSBI 1 to 3 months earlier), and a partial-correlation chart from table `07`: no controls, after own lags, after own lags plus public data.
+- **Scenario chart** (trading tab; outline: "dynamic charts ... optimistic vs. pessimistic PCE scenarios"). Base case against each scenario in `p5_04` for every strategy and arm, switchable between PCE forecast accuracy, trading costs and risk controls, and between return, Sharpe and max drawdown. It uses λ = 0.5 and 1.5 only, never the perfect forecast. The full scenario table is still there, folded under the chart.
+- **Storytelling.** The answer sits under the page title, each tab opens with a "what this shows" note, and there's a fifth tab, **insights and recommendations**: what forecast accuracy is worth (from `p5_03`, `p5_04`, `p5_02`), the team's recommendations (labelled as suggestions) and what would change the answer. All text is in `story.py`.
+- **Look.** One stylesheet (`dashboard/assets/style.css`): navy header band with the tabs on it, white cards on a light page, IBM Plex Sans. The colour rules are unchanged (blue main, orange FSBI, grey benchmarks, near-black actuals); green and red appear only as the optimistic and pessimistic scenario markers, which also differ in shape.
+- **Static export rewritten** (`export.py`). Same five tabs, text, captions and charts as the app, in one HTML file. Dropdowns work because every option is drawn in advance; charts draw when first shown. Fixed in the export: pandemic rows excluded and first-release actuals on the forecasts tab, the sales measure from Jul 2022 on for the FSBI series, and a plain comparison table. `--without-data` leaves the FSBI series out.
+- **Rewritten for Fiserv as the reader (Nov 23, after a review from Fiserv's side):**
+  - strategies grouped the way Amit asked on Oct 13: before CPI (FSBI's early window: core PCE and CPI contracts on day 5, the sector pairs), after CPI (core PCE contracts on day 19, the sector tilt), and the Oct 28 reset ideas (`data.SETS`, `strategy_set()`);
+  - plain labels everywhere (`data.plain_comparison()`, `strategy_name()`, `case_name()`, `measure_name()`): no S1/S4C codes, no "Holm p", "λ", "Lasso" or "MoM" in what Fiserv reads; table names moved to a small source note under each chart (`app.SOURCES`);
+  - Kalshi explained as the stand-in for ForecastEx (`story.FORECASTEX_NOTE`);
+  - the answer under the title opens with what FSBI does do, and the recommendations say "we didn't find support for" rather than "don't use"; "What would change the answer" comes before them;
+  - the insights tab has the before-CPI skill-dial chart, which answers the brief's "how much more profit with a better prediction?";
+  - the summary chart leaves out the two rows identical to their main arm; the comparison table shows eight columns, the rest under Toggle columns; the fresh-data table uses plain words.
+  - The two Nov 22 check scripts look traces up by name, so their names were updated with the new legend labels ("Without FSBI", "With FSBI", "Average-based forecast"); what they check is unchanged.
+- **Checks:** `python tests/check_dashboard_panels.py`, 41 of 41 on Nov 23 (36 at first, plus five for the grouping, the plain wording, ForecastEx and source notes). Key-factor bars equal `p3_09`, partial-correlation points and intervals equal table `07`, every scenario marker equals `p5_04`, 28 numbers quoted in the text equal their tables, and the export builds with all five tabs, every equity choice and no FSBI series under `--without-data`. The two Nov 22 checks still pass (30 of 30, 18 of 18). The app and the export were also opened in a browser on every tab.
+
+**Not done yet.**
+- **Team review of the wording.** The takeaways and recommendations in `story.py` (and the section intros in `app.TEXT`) restate the reports, but the team hasn't read them yet. Edit the text there; the numbers fill themselves in.
+- **Hosting:** it runs locally and isn't deployed anywhere. The outline doesn't ask for hosting. The static export is the easy thing to send; whether a copy with FSBI values can go outside the team depends on the terms-of-use answer (section 9).
+- **No dark theme.**
+
 ## 7. Decisions (Phase 2 recommendations; confirm with the team)
 
 These were the open decisions in the Phase 1 version of this file.
@@ -257,7 +318,7 @@ These were the open decisions in the Phase 1 version of this file.
 | Kalshi data rules | Settle on Kalshi's result; quotes at most 5 days old; strikes read from the ticker | Fixed Oct 8, before the backtest (spec section 4) |
 | Strategy 2 | Stop at the feasibility check | Done: nothing to trade (spec section 5) |
 
-## 8. Suggested Phase 5 plan (done Nov 8, except item 4; see section 6e)
+## 8. Suggested Phase 5 plan (done Nov 8, including item 4; see section 6e)
 
 The Phase 3 plan that used to be here is implemented as described in section 6b; the Phase 3 version of this file is in git history.
 

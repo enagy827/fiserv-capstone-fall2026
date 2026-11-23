@@ -20,3 +20,7 @@ prophet        # optional: needs a working cmdstan; the run skips Prophet with a
 
 # Phase 4 (src/run_phase4.py, sector_tilt.py, release_check.py; also uses requests, scipy, matplotlib above)
 yfinance       # optional: only for `python src/market_data.py etf` (falls back to Stooq without it)
+
+# Phase 6 (dashboard/)
+dash
+plotly
