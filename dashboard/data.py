@@ -7,7 +7,8 @@ because Fiserv's terms of use are unconfirmed). If that file is missing the FSBI
 rest of the dashboard still works.
 
 No number is computed here that isn't already in a Phase 2 to 5 table, apart from RMSEs recomputed from
-`p3_predictions.csv` on the months every shown model can forecast (the same like-for-like rule Phase 3 uses).
+`p3_predictions.csv` on the months every shown model can forecast (the same like-for-like rule Phase 3 uses). The
+scatter on the FSBI tab also shows a plain correlation and least-squares line, descriptive and labelled as such.
 """
 from functools import lru_cache
 from pathlib import Path
@@ -238,4 +239,201 @@ def headline_counts():
         "best_label": f"{best['row']}, {best['arm']} arm",
         "best_return": float(best.cum_return_pct),
         "best_holm_p": float(best.p_excess_holm),
+    }
+
+
+# ---------------------------------------------------------------- key factors (Phase 3, table p3_09)
+
+SERIES_NAMES = {
+    "rsafs": "Retail sales", "cpiaucsl": "CPI", "cpilfesl": "Core CPI", "pce": "PCE spending",
+    "pcepi": "PCE price index", "pcepilfe": "Core PCE price index", "pcend": "PCE nondurable goods",
+    "pcedg": "PCE durable goods", "pces": "PCE services", "pcec96": "Real PCE", "umcsent": "Consumer sentiment",
+    "unrate": "Unemployment rate", "fedfunds": "Fed funds rate", "gs10": "10-year Treasury yield",
+    "fsbi_implied": "FSBI implied price index", "fsbi_sales": "FSBI sales", "fsbi_txn": "FSBI transactions",
+    "fsbi_realsales": "FSBI real sales",
+}
+FORM_NAMES = {"mom": "MoM", "yoy": "YoY", "chg1": "1-month change", "sa": "SA", "nsa": "NSA"}
+
+
+def is_fsbi_column(col):
+    """Phase 3's own rule for an FSBI column (src/p3_extras.py)."""
+    return col.startswith(("fsbi_", "state_"))
+
+
+def feature_label(col):
+    """A readable name for a feature column, e.g. rsafs_mom_l0 -> 'Retail sales MoM, same month'. The lag is
+    relative to the target month: l0 is the target month itself (public by the forecast date), l1 one month before."""
+    import re
+    if col == "state_sales_yoy_sa_pos_share":
+        return "FSBI: share of states with rising sales (YoY, SA)"
+    lag = None
+    m = re.search(r"_l(\d+)$", col)
+    if m:
+        lag, col = int(m.group(1)), col[:m.start()]
+    stem = next((s for s in sorted(SERIES_NAMES, key=len, reverse=True) if col == s or col.startswith(s + "_")), None)
+    if stem is None:
+        name = col
+    else:
+        rest = [FORM_NAMES.get(p, p) for p in col[len(stem):].strip("_").split("_") if p]
+        name = " ".join([SERIES_NAMES[stem]] + rest)
+    if lag is None:
+        return name
+    return f"{name}, {'same month' if lag == 0 else f'{lag} month' + ('s' if lag > 1 else '') + ' earlier'}"
+
+
+def key_factors(target_label, date):
+    """
+    The columns Lasso keeps for one target and forecast date, from p3_09_lasso_selected (Phase 3, descriptive: one
+    fit on all labelled months outside the pandemic). Returns (info, frame): info has n_candidates, n_kept, n_rows
+    and the FSBI columns kept; frame has one row per listed column (p3_09 lists the five largest) with its
+    standardised coefficient. (None, None) when p3_09 has no row for this target and date.
+    """
+    t = table("p3_09_lasso_selected")
+    row = t[(t.target == target_label) & (t.date == date)]
+    if row.empty:
+        return None, None
+    r = row.iloc[0]
+    rows = []
+    if isinstance(r.top_columns, str):
+        for part in r.top_columns.split("; "):
+            col, val = part.rsplit(" (", 1)
+            rows.append({"column": col, "label": feature_label(col), "coef": float(val.rstrip(")")),
+                         "fsbi": is_fsbi_column(col)})
+    fsbi_kept = [] if r.FSBI_columns_kept == "none" else r.FSBI_columns_kept.split("; ")
+    info = {"n_candidates": int(r.n_candidates), "n_kept": int(r.n_kept), "n_rows": int(r.n_rows),
+            "fsbi_kept": fsbi_kept}
+    return info, pd.DataFrame(rows, columns=["column", "label", "coef", "fsbi"])
+
+
+# ---------------------------------------------------------------- predictor vs target relationships
+
+def partial_correlations(target_label, date):
+    """Phase 2's table 07 for one target and date: FSBI's correlation with the target with no controls, after the
+    target's own lags, and after own lags plus public data, each with its 90% bootstrap interval."""
+    t = table("07_partial_correlations")
+    return t[(t.target == target_label) & (t.date == date)].copy()
+
+
+def partial_options():
+    """(value, label) for every target and date in table 07, day 19 first."""
+    t = table("07_partial_correlations")[["date", "target"]].drop_duplicates()
+    out = []
+    for date in DATES:
+        for target in t[t.date == date].target:
+            out.append((f"{target}|{date}", f"{target}, {DATES[date]}"))
+    return out
+
+
+def relationship_pair(measure, form, public, start=None, lead=0):
+    """FSBI growth `lead` months earlier against the public series' growth in month t (both in %), one row per
+    month with both values. None when data/ isn't on this machine."""
+    pair = indicator_pair(measure, form, public, None)
+    if pair is None:
+        return None
+    out = pd.DataFrame({"fsbi": pair.fsbi.shift(lead), "public": pair.public}).dropna()
+    if start:
+        out = out[out.index >= start]
+    out["pandemic"] = (out.index >= "2020-03-01") & (out.index <= "2021-12-01")
+    return out
+
+
+# ---------------------------------------------------------------- scenarios (Phase 5, table p5_04)
+
+SCENARIO_GROUPS = {
+    "PCE forecast accuracy": ["optimistic PCE: errors halved (lambda 0.5)",
+                              "pessimistic PCE: errors +50% (lambda 1.5)"],
+    "Trading costs": ["fee rate 0.10 (base 0.07)", "Kalshi spread +1c each side", "costs 0 bps per leg",
+                      "costs 10 bps per leg", "costs 20 bps per leg"],
+    "Risk controls": ["stops off", "vol target 5%"],
+}
+SCENARIO_LABELS = {
+    "optimistic PCE: errors halved (lambda 0.5)": "Optimistic PCE: forecast errors halved",
+    "pessimistic PCE: errors +50% (lambda 1.5)": "Pessimistic PCE: forecast errors 50% larger",
+    "fee rate 0.10 (base 0.07)": "Kalshi fee rate 0.10 (base 0.07)",
+    "Kalshi spread +1c each side": "Kalshi spread 1¢ wider each side",
+    "costs 0 bps per leg": "Sector tilt costs 0 bps per leg (base 5)",
+    "costs 10 bps per leg": "Sector tilt costs 10 bps per leg (base 5)",
+    "costs 20 bps per leg": "Sector tilt costs 20 bps per leg (base 5)",
+    "stops off": "Sector tilt with stops off",
+    "vol target 5%": "Sector tilt at a 5% vol target (base 10%)",
+}
+SCENARIO_METRICS = {"cum_return_pct": "Cumulative return, %", "sharpe": "Sharpe ratio",
+                    "max_drawdown_pct": "Max drawdown, %"}
+DIAL_SHORT = {"S1 core PCE contracts vs Kalshi": "Core PCE contracts", "S3 sector tilt": "Sector tilt"}
+CASE_SHORT = {"day19": "day 19", "day5": "day 5", "XLY-XLP": "XLY − XLP", "XRT-XLP": "XRT − XLP"}
+
+
+def scenario_frame(scenarios, metric="cum_return_pct"):
+    """One row per strategy, case and arm in p5_04 with the base value of `metric` and its value under each of the
+    given scenarios (NaN where p5_04 has no such row, e.g. tilt costs for the Kalshi contracts)."""
+    s = table("p5_04_scenarios")
+    keys = ["strategy", "case", "arm"]
+    out = s[s.scenario == "base"].set_index(keys)[[metric]].rename(columns={metric: "base"})
+    for sc in scenarios:
+        out[sc] = s[s.scenario == sc].set_index(keys)[metric]
+    out = out.reset_index()
+    out["label"] = (out.strategy.map(DIAL_SHORT) + ", " + out.case.map(CASE_SHORT) + ", "
+                    + out.arm.map({"main": "main arm", "FSBI": "FSBI arm"}))
+    return out
+
+
+# ---------------------------------------------------------------- numbers quoted in the takeaways
+
+def takeaway_numbers():
+    """Every number the 'what this shows' notes and the recommendations quote, each read from a committed table,
+    so the text can't drift from the tables. tests/check_dashboard_panels.py checks them against the sources."""
+    h = headline_counts()
+    comp = comparison()
+    scored = comp[comp.scored]
+    both = scored[(scored.cum_return_pct > 0) & (scored.cum_return_pct > scored.benchmark_cum_return_pct)]
+    dial = table("p5_03_skill_dial")
+    sc = table("p5_04_scenarios")
+
+    def dial_at(strategy, case, arm, lam):
+        d = dial[(dial.strategy == strategy) & (dial.case == case) & (dial.arm == arm) & (dial["lambda"] == lam)]
+        return float(d.return_pct.iloc[0])
+
+    def scen(strategy, case, arm, scenario):
+        d = sc[(sc.strategy == strategy) & (sc.case == case) & (sc.arm == arm) & (sc.scenario == scenario)]
+        return float(d.cum_return_pct.iloc[0])
+
+    S1, S3 = "S1 core PCE contracts vs Kalshi", "S3 sector tilt"
+    OPT, PES = SCENARIO_GROUPS["PCE forecast accuracy"]
+    head = table("00_headline")
+    ref = table("p3_07_reference_models")
+
+    def holdout(target, model):
+        d = ref[(ref.date == "day19") & (ref.target == target) & (ref.model == model)].iloc[0]
+        return float(d.RMSE_holdout), float(d.DM_p_vs_mean)
+
+    lasso = "Lasso | AR+public | exclude"
+    sp_lasso, sp_p = holdout("PCE spending MoM", lasso)
+    sp_mean, _ = holdout("PCE spending MoM", "mean | - | exclude")
+    pi_lasso, pi_p = holdout("PCEPI MoM", lasso)
+    pi_mean, _ = holdout("PCEPI MoM", "mean | - | exclude")
+    lk = table("p3_09_lasso_selected")
+    kept_fsbi = lk[lk.FSBI_columns_kept != "none"]
+    mc = table("p5_02_monte_carlo")
+    mc_main = mc[(mc.arm == "main") & (mc.simulation == "PCE forecast uncertainty")].p_loss
+    pc = table("07_partial_correlations")
+    pc_full = pc[pc.controls == "AR + public"]
+    return {
+        **h,
+        "rows_both": int(len(both)),
+        "min_holm_p": float(scored.p_excess_holm.min()),
+        "significant_worse": int((head.iloc[:, -2] < 0.10).sum()),
+        "spending_lasso_rmse": sp_lasso, "spending_mean_rmse": sp_mean, "spending_dm_p": sp_p,
+        "pcepi_lasso_rmse": pi_lasso, "pcepi_mean_rmse": pi_mean, "pcepi_dm_p": pi_p,
+        "lasso_cases": int(len(lk)), "lasso_cases_with_fsbi": int(len(kept_fsbi)),
+        "lasso_cases_empty": int((lk.n_kept == 0).sum()),
+        "partial_max_abs": float(pc_full.r.abs().max()), "partial_n": int(len(pc_full)),
+        "partial_excl_zero": int(((pc_full.lo90 > 0) | (pc_full.hi90 < 0)).sum()),
+        "tilt_fsbi": dial_at(S3, "XLY-XLP", "FSBI", 1.0), "tilt_fsbi_perfect": dial_at(S3, "XLY-XLP", "FSBI", 0.0),
+        "tilt_fsbi_double": dial_at(S3, "XLY-XLP", "FSBI", 2.0),
+        "d5_main_base": scen(S1, "day5", "main", "base"), "d5_main_opt": scen(S1, "day5", "main", OPT),
+        "d5_main_pes": scen(S1, "day5", "main", PES),
+        "d5_fsbi_base": scen(S1, "day5", "FSBI", "base"), "d5_fsbi_opt": scen(S1, "day5", "FSBI", OPT),
+        "d19_main_base": scen(S1, "day19", "main", "base"), "d19_main_opt": scen(S1, "day19", "main", OPT),
+        "d19_perfect": dial_at(S1, "day19", "main", 0.0),
+        "mc_main_ploss_lo": float(mc_main.min()) * 100, "mc_main_ploss_hi": float(mc_main.max()) * 100,
     }

@@ -155,25 +155,33 @@ Fresh-data check, after a Phase 1 and 3 rebuild on newer data in a separate copy
 ```
 pip install dash plotly scipy
 python -m dashboard.app                                            # then open http://127.0.0.1:8050
-python -m dashboard.app --export reports/dashboard_snapshot.html   # static copy, default selections
+python -m dashboard.app --export reports/dashboard_snapshot.html   # one self-contained HTML file (no server needed)
+python -m dashboard.app --export FILE.html --without-data          # same, with no FSBI values in it
 ```
 
-Four tabs: summary, forecasts vs actuals, FSBI indicators, trading results. It reads the tables in `reports/tables/` (in git), so it runs on a fresh clone. The FSBI time-series panel also needs `data/interim/monthly_national.csv`; without `data/` that panel shows a note. Don't commit a snapshot made with `data/` present (it's gitignored).
+Five tabs: summary, forecasts vs actuals, FSBI indicators, trading results, insights and recommendations. It reads the tables in `reports/tables/` (in git), so it runs on a fresh clone. Two panels on the FSBI tab (the time series and the scatter) also need `data/interim/monthly_national.csv`; without `data/` they show a note.
 
-Trading results tab (updated Nov 22):
-- **Equity curves for every strategy** in `p5_01`: core PCE contracts (S1), CPI contracts (S4C), sector tilt (S3), sector pairs before CPI (S5), Kalshi longshots (Track C) and the earnings trade (Track B), each against its benchmark. S4C, S5 and Tracks B and C are rebuilt by `dashboard/data.py` `strategy_curve()` with the same logic as `src/phase5.py` (`contract_returns()` is imported, so these curves need scipy).
-- **Drawdown chart** next to the equity curve: % below the running peak, from the same plotted values.
-- **Interactive comparison table** (Dash DataTable): sort by any column, filter text or numbers (`> 5`, `< 0.10`).
-- Every chart and table on the tab has a caption naming what it shows and its source table.
+What each tab has:
+- **Summary:** the answer under the title, a short "what this shows" note, four headline numbers, and the two charts that carry the argument (`00_headline`, `p5_01`).
+- **Forecasts vs actuals:** forecast against the published value for any target, forecast date and model family, with and without the FSBI core; the with/without comparison for every model family; and **key factors**, the columns Lasso keeps and their coefficients (`p3_09`), with FSBI columns in orange.
+- **FSBI indicators:** FSBI against a public series over time; a **scatter** of the two (same month, or FSBI 1 to 3 months earlier); **what is left once public data is known** (partial correlations, table `07`); and the lead/lag correlations (table `06`).
+- **Trading results:** the sortable, filterable comparison table (`p5_01`); equity and drawdown curves for every strategy; the skill dial (`p5_03`); a **scenario chart** you can switch between optimistic/pessimistic PCE, trading costs and risk controls, for return, Sharpe or max drawdown (`p5_04`); the Monte Carlo (`p5_02`); the fresh-data months (`p5_05`).
+- **Insights and recommendations:** what forecast accuracy is worth, the team's recommendations (labelled as suggestions) and what would change the answer.
 
-Checks (they import `dashboard.data` and `dashboard.figures` without starting the app; need pandas, scipy and plotly, not dash; exit 1 on any failure):
+Where things live: `dashboard/app.py` (layout and callbacks), `figures.py` (one function per chart), `data.py` (loaders), `story.py` (all the words; every number in them is read from a table at run time), `export.py` (the static file), `assets/style.css` (the theme; chart colours are in `figures.py`).
+
+The static export has the same tabs, text, captions and charts, and its dropdowns work (every option is drawn in advance). Three things are fixed in it: forecasts use pandemic rows excluded and first-release actuals, the FSBI series use the sales measure from Jul 2022 on, and the comparison table is a plain table. **An export made with `data/` present contains FSBI values, so don't commit it** (`reports/dashboard_snapshot.html` is gitignored); `--without-data` writes a copy with no FSBI values.
+
+Checks (run from the repo root; exit 1 on any failure):
 
 ```
 python tests/check_dashboard_equity.py     # final equity vs cum_return_pct and benchmark_cum_return_pct in p5_01 (30 rows)
 python tests/check_dashboard_drawdown.py   # lowest drawdown per arm vs max_drawdown_pct in p5_01 (18 rows)
+python tests/check_dashboard_panels.py     # key factors vs p3_09, partial correlations vs table 07, scenario chart vs p5_04,
+                                           # every number quoted in the text vs its table, and the static export (36 checks)
 ```
 
-Both passed on Nov 22: 30 of 30 and 18 of 18, to 0.01 pp.
+All three passed on Nov 23: 30 of 30, 18 of 18 and 36 of 36. The first two need pandas, scipy and plotly; the third also needs dash.
 
 ## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
 
@@ -219,7 +227,7 @@ src/sector_tilt.py         Phase 4: Strategy 3 (sector tilt)
 src/validate_phase4.py     Phase 4: automated checks
 src/phase5.py              Phase 5: comparison, Monte Carlo, sensitivity
 src/phase5_fresh.py        Phase 5: fresh-data paper trade
-dashboard/                 Phase 6: Plotly Dash app (app.py, figures.py, data.py)
+dashboard/                 Phase 6: Plotly Dash app (app.py, figures.py, data.py, story.py, export.py, assets/)
 data/market/<date>/        Phase 4 market data pulls (not in git)
 tests/make_synthetic_root.py   fake data with the real schema, for smoke tests only
 reports/                   EDA, modeling and trading reports, figures, tables

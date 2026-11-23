@@ -6,7 +6,9 @@ Colour rules, kept the same on every tab so a colour always means the same thing
   blue    the main arm / the model without FSBI
   orange  the FSBI arm / the model with FSBI
   grey    benchmarks (training mean, always-long, do-nothing) and reference lines
-  black   the actual, published value
+  black   the actual, published value (drawn in the near-black ink colour)
+Green and red are used once, for the optimistic and pessimistic PCE markers on the scenario chart, where the marker
+shape (triangle up or down) says the same thing.
 The oracle (trading on the actual value) is never drawn as a strategy; it only appears as lambda = 0 on the skill dial,
 where it's labelled as a perfect forecast.
 """
@@ -17,8 +19,10 @@ import plotly.graph_objects as go
 from . import data as D
 
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
-GREY, INK, MUTED, GRID, SURFACE = "#8a8983", "#0b0b0b", "#52514e", "#e6e5e0", "#fcfcfb"
-FONT = "Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
+GREY, INK, MUTED, GRID, SURFACE = "#8b93a1", "#16202e", "#5a6578", "#e3e7ee", "#ffffff"
+NAVY, PAGE_BG = "#0f1e36", "#f3f5f8"                      # header band and page background (see assets/style.css)
+GOOD, BAD, NEUTRAL = "#1f7a4d", "#a3352b", "#5b5f6b"      # scenario markers only: optimistic, pessimistic, other
+FONT = "'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 
 def _style(fig, title, ytitle=None, xtitle=None, height=380, hovermode="x unified"):
@@ -27,10 +31,10 @@ def _style(fig, title, ytitle=None, xtitle=None, height=380, hovermode="x unifie
         font=dict(family=FONT, size=12, color=MUTED), paper_bgcolor=SURFACE, plot_bgcolor=SURFACE,
         height=height, margin=dict(l=56, r=24, t=64, b=48), hovermode=hovermode,
         legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1, title=None),
-        hoverlabel=dict(bgcolor="white", font=dict(family=FONT, size=12)),
+        hoverlabel=dict(bgcolor="white", bordercolor=GRID, font=dict(family=FONT, size=12, color=INK)),
     )
     fig.update_xaxes(title=xtitle, showgrid=False, linecolor=GRID, ticks="outside", tickcolor=GRID)
-    fig.update_yaxes(title=ytitle, gridcolor=GRID, zeroline=True, zerolinecolor="#c9c8c2", zerolinewidth=1)
+    fig.update_yaxes(title=ytitle, gridcolor=GRID, zeroline=True, zerolinecolor="#c3cad6", zerolinewidth=1)
     return fig
 
 
@@ -179,7 +183,7 @@ def strategy_returns():
                                       "%{customdata[3]}<extra></extra>")
     fig = _style(fig, "Every strategy against its benchmark: cumulative return after costs",
                  xtitle="cumulative return, % (table p5_01)", height=620, hovermode="closest")
-    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c9c8c2", ticksuffix="%")
+    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c3cad6", ticksuffix="%")
     fig.update_yaxes(showgrid=False, zeroline=False)
     fig.update_layout(margin=dict(l=300))
     return fig
@@ -306,6 +310,7 @@ def _pair_layout(fig):
     """Equity and drawdown sit side by side, so the legend goes under the plot instead of next to the title."""
     fig.update_layout(height=440, margin=dict(t=72, b=110),
                       legend=dict(orientation="h", yanchor="top", y=-0.16, xanchor="left", x=0))
+    fig.update_xaxes(nticks=8, tickangle=0)               # quarter labels (Track B) otherwise rotate into the legend
     return fig
 
 
@@ -379,7 +384,7 @@ def monte_carlo():
                     hovertemplate="actual %{x:+.1f}%<extra></extra>")
     fig = _style(fig, "Sector tilt under forecast and market uncertainty (blue = main arm, orange = FSBI arm)",
                  xtitle="cumulative return over 24 months, %", height=480, hovermode="closest")
-    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c9c8c2", ticksuffix="%")
+    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c3cad6", ticksuffix="%")
     fig.update_yaxes(showgrid=False, zeroline=False)
     fig.update_layout(margin=dict(l=330))
     return fig
@@ -462,3 +467,179 @@ def fresh_table():
         "Return": f.return_pct.map("{:+.1f}%".format), "Status": f.status,
     })
     return out
+
+
+# ---------------------------------------------------------------- key factors (forecasts tab)
+
+def key_factors(info, f, target_label, date_label):
+    """The columns Lasso keeps for one target and forecast date, with standardised coefficients (table p3_09).
+    Blue bars are public data or the target's own history; orange bars are FSBI columns."""
+    if info is None:
+        return empty("Phase 3 ran this check for the PCE targets only (table p3_09), so there is no row for a CPI "
+                     "target.")
+    if f.empty:
+        return empty(f"Lasso keeps none of the {info['n_candidates']} candidate columns for this target on "
+                     f"{date_label.split(' (')[0]}: its forecast is the training mean. No public or FSBI column "
+                     "carries usable signal this early in the month.")
+    f = f.iloc[::-1]
+    fig = go.Figure()
+    for mask, colour, name in [(~f.fsbi, BLUE, "Public data or the target's own history"),
+                               (f.fsbi, ORANGE, "FSBI column")]:
+        s = f[mask]
+        if s.empty:
+            continue
+        fig.add_bar(x=s.coef, y=s.label, orientation="h", name=name, marker=dict(color=colour, cornerradius=3),
+                    width=0.55, text=s.coef.map("{:+.3f}".format), textposition="outside",
+                    textfont=dict(color=MUTED, size=12), cliponaxis=False,
+                    customdata=s[["column"]],
+                    hovertemplate="%{y}<br>coefficient %{x:+.3f} pp per 1 SD<extra>%{customdata[0]}</extra>")
+    shown = len(f)
+    listed = "all" if info["n_kept"] == shown else f"the {shown} largest"
+    fig = _style(fig, f"{target_label}: what the forecast is built from<br><sup>Lasso keeps {info['n_kept']} of "
+                      f"{info['n_candidates']} candidate columns; {listed} shown</sup>",
+                 xtitle="effect on the forecast, pp per 1 standard deviation of the column", height=150 + 44 * shown,
+                 hovermode="closest")
+    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c3cad6")
+    fig.update_yaxes(showgrid=False, zeroline=False, categoryorder="array", categoryarray=list(f.label))
+    fig.update_yaxes(range=[-0.7, shown - 0.3])               # keeps a single bar from filling the plot
+    span = float(f.coef.abs().max())
+    fig.update_xaxes(range=[min(0, float(f.coef.min())) - 0.22 * span, float(f.coef.max()) + 0.22 * span])
+    fig.update_layout(margin=dict(l=330, t=78), showlegend=True, bargap=0.3)
+    return fig
+
+
+def key_factors_caption(info, f):
+    if info is None or f is None:
+        return ""
+    base = (f"One Lasso fit on all {info['n_rows']} labelled months outside the pandemic, choosing among every "
+            "public and FSBI column available on the forecast date (table p3_09). It describes what the model "
+            "leans on; it isn't an out-of-sample test. Coefficients are on standardised columns, so bar lengths "
+            "are comparable.")
+    if "fsbi_implied_mom_sa" in info["fsbi_kept"]:
+        base += (" The FSBI implied price index is FSBI's nominal sales divided by its real sales, and the real "
+                 "index is deflated with CPI, so this column largely repeats CPI: it isn't independent FSBI signal.")
+    elif not f.empty and not info["fsbi_kept"]:
+        base += " No FSBI column is kept."
+    return base
+
+
+# ---------------------------------------------------------------- predictor vs target relationships (FSBI tab)
+
+def relationship_scatter(pair, fsbi_label, public_label, form_label, lead):
+    """Each month as a point: FSBI growth (optionally k months earlier) against the public series' growth, with a
+    least-squares line and the plain correlation. Descriptive only; computed here from monthly_national.csv."""
+    if pair is None:
+        return empty("The scatter needs data/interim/monthly_national.csv (Phase 1 output, not in git). "
+                     "Copy the team's data/ folder into the repo root and reload.")
+    if len(pair) < 3:
+        return empty("Too few months with both values for this combination.")
+    fig = go.Figure()
+    for mask, colour, name in [(~pair.pandemic, ORANGE, "Month"), (pair.pandemic, GREY, "Pandemic month (Mar 2020 to Dec 2021)")]:
+        s = pair[mask]
+        if s.empty:
+            continue
+        fig.add_scatter(x=s.fsbi, y=s.public, mode="markers", name=name,
+                        marker=dict(color=colour, size=9, opacity=0.85, line=dict(color=SURFACE, width=1.5)),
+                        customdata=s.index.strftime("%b %Y"),
+                        hovertemplate="%{customdata}<br>FSBI %{x:.2f}% · " + public_label + " %{y:.2f}%<extra></extra>")
+    x, y = pair.fsbi.to_numpy(float), pair.public.to_numpy(float)
+    r = float(np.corrcoef(x, y)[0, 1])
+    slope, intercept = np.polyfit(x, y, 1)
+    xs = np.array([x.min(), x.max()])
+    fig.add_scatter(x=xs, y=intercept + slope * xs, mode="lines", name="Least-squares line",
+                    line=dict(color=INK, width=1.5, dash="dot"), hoverinfo="skip")
+    when = "same month" if lead == 0 else f"FSBI {lead} month{'s' if lead > 1 else ''} earlier"
+    fig = _style(fig, f"FSBI {fsbi_label.lower()} against {public_label}, {when}<br><sup>correlation r = {r:+.2f} "
+                      f"over {len(pair)} months (descriptive, no controls)</sup>",
+                 xtitle=f"FSBI {fsbi_label.lower()}, {form_label}", ytitle=f"{public_label}, % growth",
+                 height=440, hovermode="closest")
+    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c3cad6", ticksuffix="%")
+    fig.update_yaxes(ticksuffix="%")
+    fig.update_layout(margin=dict(t=78))
+    return fig
+
+
+def partial_correlation(pc, target_label, date_label):
+    """Table 07: FSBI's correlation with a target as controls are added, with 90% bootstrap intervals. The point of
+    the chart is the right-hand group: what is left of FSBI once the target's own lags and public data are known."""
+    if pc.empty:
+        return empty("No partial correlations for this target and date.")
+    order = ["none", "AR", "AR + public"]
+    names = {"none": "No controls", "AR": "After the target's own lags",
+             "AR + public": "After own lags and public data"}
+    shades = {"sales MoM SA": ORANGE, "txn MoM SA": "#b8481c", "sales YoY NSA": "#f3a37f"}
+    symbols = {"sales MoM SA": "circle", "txn MoM SA": "diamond", "sales YoY NSA": "square"}
+    fig = go.Figure()
+    measures = list(pc.FSBI.unique())
+    for i, m in enumerate(measures):
+        s = pc[pc.FSBI == m].set_index("controls").reindex(order).dropna(subset=["r"])
+        xpos = [order.index(c) + (i - (len(measures) - 1) / 2) * 0.2 for c in s.index]
+        fig.add_scatter(x=xpos, y=s.r, mode="markers", name=f"FSBI {m}",
+                        marker=dict(color=shades.get(m, ORANGE), size=11, symbol=symbols.get(m, "circle"),
+                                    line=dict(color=SURFACE, width=1.5)),
+                        error_y=dict(type="data", symmetric=False, array=s.hi90 - s.r, arrayminus=s.r - s.lo90,
+                                     color=shades.get(m, ORANGE), thickness=1.5, width=4),
+                        customdata=np.column_stack([s.lo90, s.hi90, s.n, [names[c] for c in s.index]]),
+                        hovertemplate="%{customdata[3]}<br>r = %{y:+.2f} (90%: %{customdata[0]} to "
+                                      "%{customdata[1]}, n = %{customdata[2]})")
+    fig = _style(fig, f"FSBI and {target_label}, {date_label}: what is left once public data is known",
+                 ytitle="correlation with the target (90% interval)", height=420, hovermode="closest")
+    fig.update_xaxes(tickmode="array", tickvals=[0, 1, 2], ticktext=[names[c] for c in order], range=[-0.5, 2.5])
+    fig.update_yaxes(range=[-0.8, 0.8])
+    return fig
+
+
+# ---------------------------------------------------------------- scenarios (trading tab)
+
+def scenario_chart(group, metric="cum_return_pct"):
+    """Base case against the scenarios of one group for every strategy, case and arm in p5_04. For the PCE group
+    the optimistic and pessimistic cases sit either side of the base; rows a scenario doesn't apply to show only
+    their base value."""
+    scenarios = D.SCENARIO_GROUPS[group]
+    f = D.scenario_frame(scenarios, metric).iloc[::-1]
+    unit = "%" if metric != "sharpe" else ""
+    fmt = "%{x:+.1f}%" if metric == "cum_return_pct" else ("%{x:.1f}%" if metric == "max_drawdown_pct" else "%{x:.2f}")
+    fig = go.Figure()
+    for _, r in f.iterrows():
+        vals = [r["base"]] + [r[s] for s in scenarios if pd.notna(r[s])]
+        fig.add_scatter(x=[min(vals), max(vals)], y=[r.label, r.label], mode="lines", showlegend=False,
+                        line=dict(color=GRID, width=3), hoverinfo="skip")
+    symbols = ["triangle-up", "triangle-down", "square", "diamond", "cross"]
+    if group == "PCE forecast accuracy":                  # optimistic green, pessimistic red; shape says it too
+        palette = list(zip(symbols, [GOOD, BAD]))
+    else:
+        palette = [(sym, NEUTRAL) for sym in symbols]
+    for sc, (symbol, colour) in zip(scenarios, palette):
+        s = f[f[sc].notna()]
+        if s.empty:
+            continue
+        fig.add_scatter(x=s[sc], y=s.label, mode="markers", name=D.SCENARIO_LABELS[sc],
+                        marker=dict(color=colour, size=15, symbol=symbol, line=dict(color=SURFACE, width=1.5)),
+                        customdata=s[["base"]],
+                        hovertemplate=f"{fmt} (base " + fmt.replace("%{x", "%{customdata[0]") + ")<extra>"
+                                      + D.SCENARIO_LABELS[sc] + "</extra>")
+    for arm, colour, name in [("main", BLUE, "Base case, main arm"), ("FSBI", ORANGE, "Base case, FSBI arm")]:
+        s = f[f.arm == arm]                                # drawn last so a scenario that equals the base can't hide it
+        fig.add_scatter(x=s["base"], y=s.label, mode="markers", name=name,
+                        marker=dict(color=colour, size=10, line=dict(color=SURFACE, width=2)),
+                        hovertemplate=f"base {fmt}<extra></extra>")
+    fig = _style(fig, f"{group}: {D.SCENARIO_METRICS[metric].split(',')[0].lower()} in each scenario against the "
+                      "base case", xtitle=f"{D.SCENARIO_METRICS[metric]} (table p5_04)", height=470,
+                 hovermode="closest")
+    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c3cad6", ticksuffix=unit)
+    fig.update_yaxes(showgrid=False, zeroline=False)
+    fig.update_layout(margin=dict(l=270, b=120),
+                      legend=dict(orientation="h", yanchor="top", y=-0.2, xanchor="left", x=-0.3))
+    return fig
+
+
+SCENARIO_CAPTIONS = {
+    "PCE forecast accuracy": "What a better or worse PCE forecast would have earned, with the market and every "
+                             "rule unchanged: Phase 5 halves each forecast error (optimistic) or makes it 50% "
+                             "larger (pessimistic). Green triangles are the optimistic case, red the pessimistic.",
+    "Trading costs": "The same trades at higher or lower costs. Fee and spread scenarios apply to the Kalshi "
+                     "contracts, costs per leg to the sector tilt; a row shows only its base value where a scenario "
+                     "doesn't apply.",
+    "Risk controls": "The sector tilt with its stop-loss and trailing stop turned off, and at half its volatility "
+                     "target. The contracts have no stops (they're held to settlement), so they show only the base.",
+}
