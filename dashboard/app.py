@@ -70,6 +70,11 @@ TEXT = {
                    "How strongly FSBI relates to each target on its own, after allowing for the target's own recent "
                    "history, and after also allowing for the official data out by the forecast date. Bars show the "
                    "90% range. A useful predictor would stay clearly away from zero in the right-hand group."),
+    "ix_heat": ("Heat map: is there a best lead?",
+                "Each cell is how strongly FSBI sales growth, k months earlier, moves with the target year over year "
+                "(pandemic months excluded). If FSBI led, one column would be clearly darker than the rest. From "
+                "about two months on, each row is roughly flat and no lead stands out: a shared slow trend, not a "
+                "lead."),
     "ix_lead": ("Does FSBI move first?",
                 "How strongly FSBI k months earlier relates to the target, with 90% ranges. A lead would show as a "
                 "relationship that stays clearly above zero for k of 1 or more, outside the pandemic. "
@@ -115,6 +120,7 @@ SOURCES = {
     "ix_scatter": "Source: data/interim/monthly_national.csv. The correlation and line are computed here and are "
                   "descriptive only.",
     "ix_partial": "Source: table 07 (Phase 2).",
+    "ix_heat": "Source: table 06 (Phase 2), FSBI sales growth, seasonally adjusted.",
     "ix_lead": "Source: table 06 (Phase 2).",
     "tr_table": "Source: table p5_01 (Phase 5).",
     "tr_equity": "Sources: p4_01, p4_07 and the Phase 5 rebuild (each line ends at its p5_01 return).",
@@ -339,6 +345,7 @@ def fsbi_tab():
                 html.Div([control("Target and forecast date", dropdown("pc-target", pc_opts, pc_opts[0][0]),
                                   "360px")], className="controls"),
                 graph(gid="pc-dots")),
+        section("ix_heat", graph(F.lead_heatmap())),
         section("ix_lead",
                 html.Div([control("Pair", dropdown("cc-pair", pair_opts, pair_opts[0][0]), "420px")],
                          className="controls"),

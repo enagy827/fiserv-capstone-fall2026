@@ -189,9 +189,10 @@ def _fsbi(p, with_data):
     partial = p.section("ix_partial",
                         p.controls(p.select("x-pc-target", "Target and forecast date", pcs, pcs[0][0])),
                         *[p.option(["x-pc-target"], [v], p.fig(A.partial_output(v))) for v, _ in pcs])
+    heat = p.section("ix_heat", p.fig(F.lead_heatmap()))
     lead = p.section("ix_lead", p.controls(p.select("x-cc-pair", "Pair", pairs, pairs[0][0])),
                      *[p.option(["x-cc-pair"], [v], p.fig(F.cross_correlation(*v.split("|")))) for v, _ in pairs])
-    return p.takeaway("fsbi") + series + scatter + partial + lead
+    return p.takeaway("fsbi") + series + scatter + partial + heat + lead
 
 
 def _trading(p):

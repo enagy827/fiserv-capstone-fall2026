@@ -15,6 +15,8 @@ import re
 
 from . import data as D
 
+KALSHI_TIMING_NOTE = ("Kalshi's history is the latest quote on or before each of our trade dates (at most five days "
+                      "old), so we can't separate how much Kalshi already knew on day 2 from day 7.")
 FORECASTEX_NOTE = ("Fiserv's brief names ForecastEx. Its price history wasn't available to us, so every prediction-"
                    "market test uses Kalshi, which lists the same kind of contracts on PCE and CPI releases.")
 
@@ -26,8 +28,10 @@ def _n():
 def answer():
     """The short answer under the page title."""
     n = _n()
-    return (f"FSBI tracks consumer spending and is published weeks before the official data. On 2019 to 2026 data, "
-            f"though, it didn't improve forecasts beyond what is already public by the forecast date (better in "
+    return (f"FSBI tracks consumer spending and is published on the 1st, about ten days before CPI, so for a few "
+            f"days it is the newest data there is. Its value is that timing, and it narrows as CPI nears and "
+            f"markets such as Kalshi price in the same information. On 2019 to 2026 data, though, it didn't "
+            f"improve forecasts beyond what is already public by the forecast date (better in "
             f"{n['fsbi_helped']} of {n['fsbi_cases']} cases), and none of the {n['rows_scored']} simulated strategy "
             f"results beat its benchmark once the number of tests is allowed for. A longer history is the best "
             f"chance to change that.")
@@ -46,6 +50,10 @@ def takeaway(tab):
             f"asked about: before CPI is published, when FSBI is the newest data, and after. {n['rows_both']} of "
             f"{n['rows_scored']} results made money and beat their benchmark, but with this many tests on about "
             f"two years of data, gaps that size are what luck alone would produce.",
+            "**FSBI's value is timing, and the timing edge is short.** FSBI publishes on the 1st (we can trade on "
+            "it from day 2), CPI follows around the 8th to 13th, and prediction markets such as Kalshi start "
+            "pricing the same information as CPI nears. The edge is strongest at the start of that window and "
+            "gone by day 19. Our before-CPI tests ran on day 5, so entering on day 2 is untested.",
             "**This is a result on a short history, not proof that no link exists.** Most tests have 21 to 36 "
             "months of data. A longer FSBI history is the single thing most likely to change the picture.",
         ])
@@ -83,7 +91,7 @@ def takeaway(tab):
             "A strategy that earns more as its forecast gets worse isn't being paid for forecasting.",
             f"**Against a real market, accuracy is what pays, and ours isn't enough yet.** After CPI is out, "
             f"Kalshi's own prices imply a core PCE forecast with about half our error ({n['kalshi_rmse']:.3f} vs "
-            f"{n['our_rmse']:.3f} percentage points). " + FORECASTEX_NOTE,
+            f"{n['our_rmse']:.3f} percentage points). " + FORECASTEX_NOTE + " " + KALSHI_TIMING_NOTE,
         ])
     raise KeyError(tab)
 
@@ -111,11 +119,13 @@ def insights():
           "2,000 simulated runs. Sector ETFs don't move reliably with monthly PCE."]),
         ("change", "What would change the answer",
          "In order of how much each would add. Most of these depend on data only Fiserv can provide.",
-         ["**A longer FSBI history.** Monthly data back to 2006 would roughly triple the sample and take in the "
+         ["**A longer FSBI history.** Monthly data back to 2005 or 2006 would roughly triple the sample and take in the "
           "2008 recession. This is the most valuable next step, and the request is open with Fiserv.",
-          "**SpendTrend, and any FSBI series available before the 1st.** The brief names SpendTrend, and access is "
-          "still pending. An earlier or weekly series would sit even further ahead of CPI, which is exactly where "
-          "accuracy pays.",
+          "**More granular data: daily or finer-grained FSBI, SpendTrend, and any series available before the "
+          "1st.** The brief names SpendTrend, and access is still pending. An earlier or daily series would sit "
+          "even further ahead of CPI, which is exactly where accuracy pays.",
+          "**Kalshi prices by exact day.** Our history can't separate day 2 from day 7, so we can't yet measure "
+          "how fast the market closes FSBI's head start.",
           "**How the inflation-adjusted index is built on the 1st.** If it uses a CPI estimate before CPI is "
           "published, FSBI's implied price index may carry early price information. That test is waiting on "
           "Fiserv's answer.",
@@ -134,9 +144,11 @@ def insights():
           "**We wouldn't trade the FSBI sector tilt as a PCE signal.** Its return doesn't depend on getting PCE "
           "right, its extra return came from months where its spending call was wrong, and its lead over simply "
           f"holding the pair doesn't survive allowing for the number of tests (adjusted p = {n['best_holm_p']:.2f}).",
-          "**If FSBI has trading value, the place to look is the days before CPI.** That is the one window where a "
-          "better forecast would have paid against a real market, and FSBI is published on the 1st, before CPI. "
-          "Our tests of that window so far found nothing, on two to four years of market data.",
+          "**If FSBI has trading value, the place to look is days 2 to 10, before CPI.** That is the one window "
+          "where a better forecast would have paid against a real market, and FSBI is published on the 1st, before "
+          "CPI. Our tests of that window so far found nothing, on two to four years of market data.",
+          "**Next test: use FSBI to predict where Kalshi prices move, or to design new contracts.** That asks what "
+          "FSBI says about the market's next move, rather than using the market to forecast CPI or PCE.",
           "**Treat every result here as provisional.** With 21 to 24 trading periods per strategy, a real but "
           "small edge could go undetected, and a lucky run could look like one."]),
     ]

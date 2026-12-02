@@ -135,6 +135,27 @@ def indicator_lines(pair, fsbi_label, public_label, form_label):
     return _style(fig, f"FSBI {fsbi_label.lower()} and {public_label}, {form_label}", ytitle="%")
 
 
+def lead_heatmap():
+    """Simple view of the lead question: year-over-year correlation of FSBI sales growth with each target, by months
+    of lead, pandemic months excluded (table 06). A real lead would be darkest at one lead time; here every row is
+    about the same from 1 to 6 months."""
+    c = D.table("06_cross_correlations")
+    k = "k (months FSBI leads)"
+    c = c[(c.FSBI == "sales YoY SA") & (c["sample"] == "ex-pandemic") & c.target.str.endswith("YoY")]
+    order = ["PCE spending YoY", "PCEPI YoY", "Core PCEPI YoY", "CPI YoY", "Core CPI YoY"]
+    z = c.pivot_table(index="target", columns=k, values="r").reindex(order)
+    names = [D.target_growth_name(t) if hasattr(D, "target_growth_name") else t for t in order]
+    fig = go.Figure(go.Heatmap(
+        z=z.values, x=[str(int(v)) for v in z.columns], y=names, zmin=0, zmax=1,
+        colorscale=[[0, "#f3f5f8"], [1, BLUE]], text=np.round(z.values, 2), texttemplate="%{text:.2f}",
+        textfont=dict(size=12), xgap=2, ygap=2, colorbar=dict(title="correlation", thickness=12),
+        hovertemplate="%{y}, FSBI %{x} months earlier: r = %{z:.2f}<extra></extra>"))
+    fig = _style(fig, "Correlation of FSBI sales growth with each target (year over year), by months of lead",
+                 xtitle="months FSBI leads the target (0 = same month)", height=340, hovermode="closest")
+    fig.update_yaxes(autorange="reversed", showgrid=False, zeroline=False)
+    return fig
+
+
 def cross_correlation(target, fsbi):
     """Correlation of FSBI at month t - k with the target at month t, with the 90% bootstrap interval (table 06)."""
     c = D.table("06_cross_correlations")
