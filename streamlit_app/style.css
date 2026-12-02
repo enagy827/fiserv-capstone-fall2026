@@ -109,3 +109,5 @@ table.ticket tr.total td { border-top: 2px solid #16202e; border-bottom: none; f
 [data-testid="stPopoverBody"] { max-width: 420px; font-size: 14.5px; line-height: 1.5; }
 /* keep Streamlit's icon font on icons (the page-wide font rule above would otherwise turn them into words) */
 [data-testid="stIconMaterial"], .material-symbols-rounded { font-family: "Material Symbols Rounded" !important; }
+.st-key-sec-tw-top { padding: 0 !important; border: none !important; background: transparent !important; }
+.st-key-sec-nav [data-testid="stRadioGroup"] > div { border-radius: 8px; }

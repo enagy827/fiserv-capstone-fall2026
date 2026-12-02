@@ -32,10 +32,13 @@ def _tutorial():
                  "turns this walkthrough on and off."),
         "welcome_short": dict(
             page="summary", target="masthead", title="Welcome to the FSBI dashboard",
-            body="This dashboard shows our capstone work with Fiserv on its **Small Business Index (FSBI)**: whether "
-                 "it helps predict consumer spending and inflation, and whether it can be traded.\n\n"
-                 "At the top you'll find the main question and a short answer. The tabs below go through the project "
-                 "in order, from the forecasts to the trading results."),
+            body="This dashboard shows our capstone work on **FSBI**: whether it helps predict consumer spending and "
+                 "inflation, and whether it can be traded.\n\n"
+                 "**How it's set up:**\n"
+                 "- **Tabs** along the top split the project into pages, in the order the work was done.\n"
+                 "- Each tab opens with a **short summary**, followed by **charts and tables**.\n"
+                 "- Many charts have **menus** above them, so you can pick what to look at.\n"
+                 "- Every section has a small **ⓘ icon** in its corner that explains what it shows."),
         "nav": dict(
             page="summary", target="nav", title="Moving around",
             body="Use these tabs to move between pages. They follow the project in order:\n\n"
@@ -51,8 +54,11 @@ def _tutorial():
                  "The **bold sentence** in each paragraph is the main point, and the rest explains it."),
         "tiles": dict(
             page="summary", target="sum-tiles", title="Headline numbers",
-            body="These four boxes show the project's headline numbers at a glance.\n\n"
-                 "The big number is the result, and the small text under it says what it measures."),
+            body="These four boxes show the project's headline numbers at a glance:\n\n"
+                 "1. How many forecasts got **more accurate when FSBI was added**.\n"
+                 "2. How accurate **Kalshi's market forecast** is compared with ours.\n"
+                 "3. How many strategies **beat their benchmark** by more than luck.\n"
+                 "4. The **best-looking strategy result**, and the catch behind it."),
         "q1": dict(
             page="summary", target="sum-q1", title="Forecasts with and without FSBI",
             body="This chart compares forecast errors with and without FSBI. Each row is one thing we tried to "
@@ -160,6 +166,27 @@ def _tutorial():
     }
 
 
+TAB_BLURBS = [
+    ("Summary", "The main results on one page: the short answer, the headline numbers and the two key charts."),
+    ("Forecasts vs actuals", "Our forecasts of PCE and CPI against the numbers that were actually published, with "
+                             "and without FSBI."),
+    ("FSBI indicators", "The FSBI data itself: how it moves next to the official data, and whether it moves "
+                        "first."),
+    ("Trading results", "Every trading strategy we tested, with returns, risk, and what-if scenarios."),
+    ("How a trade works", "One strategy followed step by step, from the forecast to the final result."),
+    ("Insights and recommendations", "What the results mean, what could change them, and what we recommend."),
+]
+
+
+def _tab_steps():
+    out = []
+    for k, (name, blurb) in enumerate(TAB_BLURBS, 1):
+        out.append(dict(page="summary", target="nav",
+                        selector=f'.st-key-sec-nav [data-testid="stRadioGroup"] > div:nth-child({k})',
+                        title=f"Tab {k} of {len(TAB_BLURBS)}: {name}", body=blurb, section="The tabs"))
+    return out
+
+
 # ---------------------------------------------------------------- the strategy walkthrough (numbers and meaning)
 
 def _strategy():
@@ -167,13 +194,24 @@ def _strategy():
     r = X.run_numbers()
     side = "YES" if e["side"] == "YES" else "NO"
     parts = [
-        dict(page="trade", target="tw-question", title="The idea: betting on the PCE number",
-             body="Now let's follow one strategy from start to finish: **core PCE contracts on Kalshi**, using our "
-                  "forecast that includes FSBI.\n\n"
-                  "**Kalshi** is a regulated exchange where you buy **YES** or **NO** on questions like:\n\n"
-                  f"*\"Will core PCE for {e['month']} come in **above {e['strike']:.1f}%**?\"*\n\n"
-                  "A contract pays **$1 if you're right and $0 if you're wrong**, so its price is the market's guess "
-                  f"of the chance. Any result that rounds to {e['strike'] + 0.1:.1f}% or more (the orange dots) "
+        dict(page="trade", target="tw-top", title="New tab: How a trade works",
+             also='.st-key-sec-nav [data-testid="stRadioGroup"] > div:nth-child(5)',
+             body="We've now moved to the **How a trade works** tab.\n\n"
+                  "This tab follows one strategy from start to finish: **betting on the core PCE inflation number on "
+                  "Kalshi**, using our forecast that includes FSBI.\n\n"
+                  f"We'll walk through one real month, **{e['month']}**, step by step, then look at every month we "
+                  "traded."),
+        dict(page="trade", target="tw-intro", title="What is a Kalshi contract?",
+             body="**Kalshi** is a regulated exchange where you can buy **YES** or **NO** on questions about future "
+                  "events, like an inflation number.\n\n"
+                  "- A contract pays **$1 if you're right and $0 if you're wrong**.\n"
+                  "- So its **price is the market's guess of the chance**: 50¢ means about a coin flip.\n"
+                  "- If we think the chance is higher than the price, buying is a good bet.\n\n"
+                  "Fiserv's brief names ForecastEx; we used Kalshi because its price history was available."),
+        dict(page="trade", target="tw-question", title="The question we're betting on",
+             body=f"*\"Will core PCE for {e['month']} come in **above {e['strike']:.1f}%**?\"*\n\n"
+                  "Core PCE is the inflation measure the Fed watches most. The official number is reported to one "
+                  f"decimal, so any result that rounds to **{e['strike'] + 0.1:.1f}% or more** (the orange dots) "
                   "means YES wins."),
         dict(page="trade", target="tw-forecast", title="Make a forecast",
              body=f"On **{e['trade_day']}**, CPI for {e['month']} was already out. Our model predicted core PCE would "
@@ -251,7 +289,8 @@ EXTRA_INFO = {
 def steps():
     """The presentation tour: a quick look at the summary, then the whole strategy walkthrough."""
     t = _tutorial()
-    return [t["welcome_short"], t["tiles"], t["q1"], t["q2"]] + _strategy() + [t["ins_recommend_short"]]
+    return ([t["welcome_short"]] + _tab_steps() + [t["tiles"], t["q1"], t["q2"]] + _strategy()
+            + [t["ins_recommend_short"]])
 
 
 def info():

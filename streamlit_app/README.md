@@ -16,10 +16,11 @@ Add `?tour=1` to the address to open with the walkthrough already on.
 - The Dash app's five tabs, plus **How a trade works**: one real Kalshi trade (core PCE, May 2025, after CPI, FSBI
   arm) followed from forecast to settlement, then all 19 trades against the average-based benchmark. Every number
   comes from `reports/tables/p4_01_trades.csv` and `p5_01_comparison.csv`.
-- **Walkthrough mode** (toggle at the top right), for presenting: 12 steps, about 10 minutes. Four tutorial steps
-  on the summary, the 7-part strategy walkthrough (the only steps that quote numbers and conclusions), then the
-  recommendations. The section being explained stays bright, the rest of the page is dimmed, and a box on the right
-  explains it. Next/Back buttons, or the arrow keys, Page Up/Page Down (most presentation clickers) and Esc to exit.
+- **Walkthrough mode** (toggle at the top right): 20 steps. How the dashboard is set up, one step per tab, three
+  steps on the summary, the 9-part strategy walkthrough on "How a trade works" (the only steps that quote numbers
+  and conclusions), then the recommendations. The section being explained stays bright, the rest of the page is
+  dimmed, and a box on the right explains it. Next/Back buttons, or the arrow keys, Page Up/Page Down (most
+  presentation clickers) and Esc to exit.
 - **An ⓘ icon in the corner of every section** for people exploring on their own: a click opens a short note on what
   the section is and how to read it. The icons are hidden while the walkthrough is on.
 
