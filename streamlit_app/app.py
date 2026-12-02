@@ -411,7 +411,8 @@ def page_insights():
 if WT:
     i, s = ss.step, CUR
     with st.container(key="wt-box"):
-        st.markdown(f'<div class="wt-meta">Step {i + 1} of {len(STEPS)} · {PAGES[s["page"]]}</div>'
+        badge = f'<div class="wt-badge">{s["section"]}</div>' if s.get("section") else ""
+        st.markdown(f'{badge}<div class="wt-meta">Step {i + 1} of {len(STEPS)} · {PAGES[s["page"]]}</div>'
                     f'<div class="wt-bar"><span style="width:{(i + 1) / len(STEPS) * 100:.1f}%"></span></div>'
                     f'<h4>{s["title"]}</h4>', unsafe_allow_html=True)
         st.markdown(s["body"])
