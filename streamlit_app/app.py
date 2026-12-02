@@ -129,8 +129,6 @@ def card(key, text_key=None, title=None, intro=None, source=None):
         if intro:
             md(intro)
         yield
-        if source:
-            st.markdown(f'<p class="source-note">{source}</p>', unsafe_allow_html=True)
 
 
 def info_icon(key):
@@ -265,7 +263,7 @@ def page_fsbi():
         if HAVE_DATA:
             chart(T.scatter_output(measure, form, public, start, lead))
             md("Uses the measure, form, comparison series and window chosen above. Grey points are pandemic months "
-               "(Mar 2020 to Dec 2021), which Phases 2 and 3 exclude or flag.", "caption")
+               "(Mar 2020 to Dec 2021), which our models exclude or flag.", "caption")
         else:
             no_data_note()
     with card("ix-partial", "ix_partial"):
@@ -391,7 +389,7 @@ def page_trade():
         chart(X.fig_pnl())
         md(f"{r['n']} trades from {r['first']} to {r['last']}: {r['wins']} won, {r['losses']} lost. Biggest win "
            f"${r['best_win']:,.0f}, biggest loss ${-r['worst_loss']:,.0f}. Months without a trade had no contract with "
-           "a big enough edge. Source: p4_01_trades (Phase 4).", "caption")
+           "a big enough edge.", "caption")
     with card("tw-verdict", title="So, is it a real edge?"):
         tiles([(f"{r['ret']:+.1f}%", "this strategy (with FSBI)", f"$10,000 → ${r['end']:,.0f}"),
                (f"{r['bench_ret']:+.1f}%", "same rules, plain average as forecast", "the benchmark to beat"),
@@ -400,8 +398,7 @@ def page_trade():
                (f"{r['kalshi_rmse']:.3f} vs {r['our_rmse']:.3f}", "Kalshi's forecast error vs ours",
                 "the market is about twice as accurate")])
         md("Small gaps over a short run are what luck produces. To count as an edge, a strategy has to beat its "
-           "benchmark by more than luck would explain once every strategy we tested is allowed for. "
-           "Source: p4_01_trades and p5_01_comparison.", "caption")
+           "benchmark by more than luck would explain once every strategy we tested is allowed for.", "caption")
 
 
 def page_insights():
@@ -411,8 +408,6 @@ def page_insights():
                 chart(F.skill_dial("S1 core PCE contracts vs Kalshi", "day5", height=400))
             st.markdown("<ul>" + "".join(f"<li>{S.to_html(b)}</li>" for b in bullets) + "</ul>",
                         unsafe_allow_html=True)
-            if key == "accuracy":
-                st.markdown(f'<p class="source-note">{T.SOURCES["ins_dial"]}</p>', unsafe_allow_html=True)
     st.markdown(f'<p class="footer">{T.TEXT["footer"]}</p>', unsafe_allow_html=True)
 
 
