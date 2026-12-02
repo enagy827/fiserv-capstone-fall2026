@@ -188,3 +188,56 @@ def steps():
                   "and nothing you click changes the results.\n\n"
                   "You can restart the tour at any time by switching it back on."),
     ]
+
+
+# ---------------------------------------------------------------- the short demo tour (about 10 minutes)
+# Each entry picks a step from the full tour by its section, with optional replacement wording. Steps not listed
+# here only appear in the full tour.
+
+def short_steps():
+    full = {s["target"] + "|" + s["page"]: s for s in steps()}
+    e = X.example()
+    r = X.run_numbers()
+    yes_no = "YES" if e["side"] == "YES" else "NO"
+
+    def take(key, **override):
+        s = dict(full[key])
+        s.update(override)
+        return s
+
+    return [
+        take("masthead|summary", body=(
+            "Fiserv publishes its **Small Business Index (FSBI)** on the 1st of every month, about ten days before "
+            "the government's inflation report (CPI).\n\nWe asked two questions:\n"
+            "1. Does FSBI help **predict** consumer spending and prices (PCE and CPI)?\n"
+            "2. Can you **make money trading** on it?\n\n"
+            "The tabs below follow that story from left to right.")),
+        take("sum-tiles|summary"),
+        take("sum-q1|summary"),
+        take("ix-heat|fsbi"),
+        take("sum-q2|summary", page="summary"),
+        take("tw-question|trade", title="One trade, start to finish",
+             body="Let's follow one real trade. **Kalshi** is a regulated exchange where you buy **YES** or **NO** "
+                  "on questions like:\n\n"
+                  f"*\"Will core PCE for {e['month']} come in **above {e['strike']:.1f}%**?\"*\n\n"
+                  "A contract pays **$1 if you're right, $0 if you're wrong**, so its price in cents is the market's "
+                  "guess of the chance. Any result that rounds to the orange dots means YES wins."),
+        take("tw-forecast|trade", title="Make a forecast"),
+        take("tw-price|trade", title="Compare with the market"),
+        take("tw-settle|trade", title="Place the trade and get the result",
+             body=f"We bought **{e['contracts']} {yes_no} contracts at {e['price'] * 100:.0f}¢** "
+                  f"(${e['cost']:,.0f} plus a ${e['fee']:,.2f} fee).\n\n"
+                  f"May's core PCE came in at **{e['actual']:.2f}%**, reported as **{e['reported']:.1f}%**: above "
+                  f"{e['strike']:.1f}%, so **{yes_no} wins**. ${e['payout']:,.0f} back, a profit of "
+                  f"**${e['pnl']:,.2f}**." if e["won"] else
+                  f"We bought {e['contracts']} contracts; the result went against us and we lost "
+                  f"${-e['pnl']:,.2f}."),
+        take("tw-run|trade", title="Repeat every month"),
+        take("tw-verdict|trade"),
+        take("ins-recommend|insights", title="What we recommend, and what's next",
+             body="These are the **team's suggestions**:\n\n"
+                  "- On current data, we didn't find support for using FSBI to forecast monthly PCE or CPI.\n"
+                  "- If FSBI has trading value, it's in **days 2 to 10**, before CPI comes out.\n"
+                  "- The biggest thing that could change the answer: **a longer FSBI history** (back to 2005–06).\n\n"
+                  "Turn off walkthrough mode to explore the dashboard yourself."),
+    ]

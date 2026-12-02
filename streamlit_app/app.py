@@ -43,17 +43,23 @@ HAVE_DATA = D.national() is not None
 ss = st.session_state
 
 
+LENGTHS = {"short": "Short demo (about 10 min)", "full": "Full tour"}
+
+
 @st.cache_data(show_spinner=False)
-def all_steps(have_data):
-    return [s for s in tour.steps() if have_data or not s.get("needs_data")]
+def all_steps(have_data, length):
+    chosen = tour.short_steps() if length == "short" else tour.steps()
+    return [s for s in chosen if have_data or not s.get("needs_data")]
 
 
-STEPS = all_steps(HAVE_DATA)
+def current_steps():
+    return all_steps(HAVE_DATA, ss.get("tour_len", "short"))
 
 
 # ---------------------------------------------------------------- walkthrough state
 
 def go(i):
+    STEPS = current_steps()
     i = max(0, min(i, len(STEPS) - 1))
     ss.step = i
     s = STEPS[i]
@@ -67,17 +73,25 @@ def on_toggle():
         go(0)
 
 
+def on_length():
+    go(0)
+
+
 def stop_tour():
     ss.wt = False
 
 
 if "ready" not in ss:
     ss.ready = True
-    ss.page, ss.step, ss.wt = "summary", 0, False
-    if st.query_params.get("tour") in ("1", "true", "yes"):
+    ss.page, ss.step, ss.wt, ss.tour_len = "summary", 0, False, "short"
+    q = st.query_params.get("tour")
+    if q in ("1", "true", "yes", "short", "full"):
+        ss.tour_len = "full" if q == "full" else "short"
         ss.wt = True
         go(0)
 
+STEPS = current_steps()
+ss.step = min(ss.step, len(STEPS) - 1)
 WT = ss.wt
 CUR = STEPS[ss.step] if WT else None
 
@@ -168,6 +182,8 @@ with st.container(key="sec-masthead"):
                     f'<p class="answer">{S.answer()}</p><p class="source">{T.SOURCE}</p>', unsafe_allow_html=True)
     with right:
         st.toggle("Walkthrough mode", key="wt", on_change=on_toggle)
+        st.radio("Tour length", list(LENGTHS), format_func=LENGTHS.get, key="tour_len", on_change=on_length,
+                 label_visibility="collapsed")
         st.markdown('<p class="wt-hint">A guided tour of the dashboard. Use the arrow keys or a clicker to move '
                     'between steps.</p>', unsafe_allow_html=True)
 

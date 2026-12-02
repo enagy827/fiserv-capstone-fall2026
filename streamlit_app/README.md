@@ -9,14 +9,14 @@ pip install -r streamlit_app/requirements.txt
 streamlit run streamlit_app/app.py            # from the repo root; opens http://localhost:8501
 ```
 
-Add `?tour=1` to the address to open with the walkthrough already on.
+Add `?tour=1` to the address to open with the short demo tour already on (`?tour=full` for the full tour).
 
 ## What's in it
 
 - The Dash app's five tabs, plus **How a trade works**: one real Kalshi trade (core PCE, May 2025, after CPI, FSBI
   arm) followed from forecast to settlement, then all 19 trades against the average-based benchmark. Every number
   comes from `reports/tables/p4_01_trades.csv` and `p5_01_comparison.csv`.
-- **Walkthrough mode** (toggle at the top right): 28 steps. The section being explained stays bright, the rest of
+- **Walkthrough mode** (toggle at the top right), in two lengths: a **short demo** of 12 steps (about 10 minutes, the default) and the **full tour** of 28 steps. The section being explained stays bright, the rest of
   the page is dimmed, and a box on the right explains it in plain words. Next/Back buttons, or the arrow keys,
   Page Up/Page Down (most presentation clickers) and Esc to exit.
 
@@ -25,7 +25,7 @@ Add `?tour=1` to the address to open with the walkthrough already on.
 | File | What it is |
 |---|---|
 | `app.py` | Layout, pages and the walkthrough box |
-| `tour.py` | **The words of every walkthrough step.** Edit here. Each step names its tab, the section it spotlights and any menu choices it sets |
+| `tour.py` | **The words of every walkthrough step.** Edit here. `steps()` is the full tour; `short_steps()` picks 12 of them for the demo, some with shorter wording. Each step names its tab, the section it spotlights and any menu choices it sets |
 | `trade_example.py` | The "How a trade works" numbers and charts (change `EXAMPLE_MONTH` to follow a different month) |
 | `fsbi_core/` | Copies of `dashboard/data.py`, `figures.py`, `story.py` and the text from `dashboard/app.py` |
 | `style.css` | The look (same colours as the Dash app) |
@@ -36,7 +36,7 @@ Add `?tour=1` to the address to open with the walkthrough already on.
 
 Like the Dash app it reads `reports/tables/` only. The FSBI time-series chart and the scatter on the FSBI tab need
 `data/interim/monthly_national.csv`, which isn't in git. Without it those two charts show a note and the walkthrough
-skips that step (27 steps instead of 28).
+skips that step in the full tour (27 steps instead of 28; the short tour doesn't use it).
 
 ## Putting it online (Streamlit Community Cloud, free)
 
