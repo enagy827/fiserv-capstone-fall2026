@@ -43,17 +43,18 @@ HAVE_DATA = D.national() is not None
 ss = st.session_state
 
 
-LENGTHS = {"short": "Short demo (about 10 min)", "full": "Full tour"}
+@st.cache_data(show_spinner=False)
+def all_steps(have_data):
+    return [s for s in tour.steps() if have_data or not s.get("needs_data")]
 
 
 @st.cache_data(show_spinner=False)
-def all_steps(have_data, length):
-    chosen = tour.short_steps() if length == "short" else tour.steps()
-    return [s for s in chosen if have_data or not s.get("needs_data")]
+def info_texts():
+    return tour.info()
 
 
 def current_steps():
-    return all_steps(HAVE_DATA, ss.get("tour_len", "short"))
+    return all_steps(HAVE_DATA)
 
 
 # ---------------------------------------------------------------- walkthrough state
@@ -73,20 +74,14 @@ def on_toggle():
         go(0)
 
 
-def on_length():
-    go(0)
-
-
 def stop_tour():
     ss.wt = False
 
 
 if "ready" not in ss:
     ss.ready = True
-    ss.page, ss.step, ss.wt, ss.tour_len = "summary", 0, False, "short"
-    q = st.query_params.get("tour")
-    if q in ("1", "true", "yes", "short", "full"):
-        ss.tour_len = "full" if q == "full" else "short"
+    ss.page, ss.step, ss.wt = "summary", 0, False
+    if st.query_params.get("tour") in ("1", "true", "yes"):
         ss.wt = True
         go(0)
 
@@ -122,6 +117,7 @@ def card(key, text_key=None, title=None, intro=None, source=None):
         title, intro = T.TEXT[text_key]
         source = T.SOURCES.get(text_key)
     with st.container(key=f"sec-{key}"):
+        info_icon(key)
         if title:
             st.markdown(f"<h3>{title}</h3>", unsafe_allow_html=True)
         if intro:
@@ -129,6 +125,18 @@ def card(key, text_key=None, title=None, intro=None, source=None):
         yield
         if source:
             st.markdown(f'<p class="source-note">{source}</p>', unsafe_allow_html=True)
+
+
+def info_icon(key):
+    """The small (i) in the corner of a section: a click opens a short explanation of what it is and how to read it."""
+    text = info_texts().get(key)
+    if not text or WT:
+        return
+    title, body = text
+    with st.container(key=f"info-{key}"):
+        with st.popover("", icon=":material/info:", help="What is this?"):
+            st.markdown(f"**{title}**")
+            st.markdown(body)
 
 
 def chart(fig):
@@ -182,10 +190,8 @@ with st.container(key="sec-masthead"):
                     f'<p class="answer">{S.answer()}</p><p class="source">{T.SOURCE}</p>', unsafe_allow_html=True)
     with right:
         st.toggle("Walkthrough mode", key="wt", on_change=on_toggle)
-        st.radio("Tour length", list(LENGTHS), format_func=LENGTHS.get, key="tour_len", on_change=on_length,
-                 label_visibility="collapsed")
-        st.markdown('<p class="wt-hint">A guided tour of the dashboard. Use the arrow keys or a clicker to move '
-                    'between steps.</p>', unsafe_allow_html=True)
+        st.markdown('<p class="wt-hint">A guided tour for presenting (about 10 minutes). Arrow keys or a clicker '
+                    'move between steps. Exploring on your own? Click the ⓘ on any section.</p>', unsafe_allow_html=True)
 
 with st.container(key="sec-nav"):
     st.radio("Page", list(PAGES), format_func=PAGES.get, key="page", horizontal=True, label_visibility="collapsed",
@@ -196,8 +202,10 @@ with st.container(key="sec-nav"):
 
 def page_summary():
     with st.container(key="sec-sum-takeaway"):
+        info_icon("sum-takeaway")
         takeaway("summary")
     with st.container(key="sec-sum-tiles"):
+        info_icon("sum-tiles")
         tiles(T.tile_specs())
     with card("sum-q1", "sum_q1"):
         chart(F.headline_rmse())

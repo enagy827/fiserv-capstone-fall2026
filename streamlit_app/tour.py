@@ -10,7 +10,9 @@ Two kinds of step:
     says what they mean. Its numbers are read from p4_01_trades and p5_01 through trade_example, so they can't drift
     from the tables.
 
-steps() is the full tour, short_steps() the 10-minute demo. Edit the wording here.
+steps() is the presentation tour (about 10 minutes). info() gives the text behind the small (i) icon in the corner of
+every section, for people exploring on their own: the same tutorial wording, plus a few sections the tour doesn't
+visit. Edit the wording here.
 """
 import trade_example as X
 
@@ -216,18 +218,50 @@ def _strategy():
     return parts
 
 
+# extra (i) texts for sections the tour doesn't visit
+EXTRA_INFO = {
+    "ix-scatter": ("How closely do they move together?",
+                   "Each dot is one month: FSBI growth across, the official series up.\n\n"
+                   "- A **tight upward cloud** means they move together.\n"
+                   "- Use **Timing** to compare FSBI from 1 to 3 months earlier with the official series later.\n"
+                   "- Grey dots are pandemic months.\n\n"
+                   "It uses the measure, series and window picked in the chart above."),
+    "ix-lead": ("Does FSBI move first? (by pair)",
+                "How strongly FSBI from 0 to 6 months earlier relates to one target, with 90% ranges.\n\n"
+                "A real lead would stay clearly above zero at 1 month or more. Use the menu to pick a pair."),
+    "tr-mc": ("Range of outcomes",
+              "2,000 simulated runs per row, adding realistic forecast noise, market swings, or both.\n\n"
+              "- The **bar** covers the middle 90% of outcomes.\n"
+              "- The **tick** is the middle outcome.\n"
+              "- The **black dot** is what the backtest actually returned."),
+    "tr-fresh": ("Fresh data",
+                 "Results on newer months that no model or rule was chosen on, traded with the same models.\n\n"
+                 "There are only a few months, so treat it as a sanity check rather than a test."),
+    "tw-intro": ("What is a Kalshi contract?",
+                 "The three ideas you need for the example below:\n\n"
+                 "- A contract pays **$1 or $0**.\n"
+                 "- Its **price** is roughly the market's guess of the chance.\n"
+                 "- If we think the chance is higher than the price, buying is a good bet."),
+    "sum-takeaway": ("The summary box",
+                     "The short version of the whole project. The **bold sentence** in each paragraph is the main "
+                     "point, and the rest explains it."),
+}
+
+
 def steps():
-    """The full tour."""
-    t = _tutorial()
-    return ([t[k] for k in ["welcome", "nav", "takeaway", "tiles", "q1", "q2",
-                            "fc_intro", "fc_abl", "fc_kf",
-                            "ix_lines", "ix_partial", "ix_heat",
-                            "tr_table", "tr_equity", "tr_dial", "tr_scen"]]
-            + _strategy()
-            + [t[k] for k in ["ins_accuracy", "ins_change", "ins_recommend", "end"]])
-
-
-def short_steps():
-    """The 10-minute demo: a quick tour of the summary, then the whole strategy walkthrough."""
+    """The presentation tour: a quick look at the summary, then the whole strategy walkthrough."""
     t = _tutorial()
     return [t["welcome_short"], t["tiles"], t["q1"], t["q2"]] + _strategy() + [t["ins_recommend_short"]]
+
+
+def info():
+    """{section key: (title, text)} for the (i) icon on each section."""
+    out = {}
+    for k, s in _tutorial().items():
+        if s["target"] in ("masthead", "nav") or k.endswith("_short") or k in ("end", "takeaway"):
+            continue
+        out[s["target"]] = (s["title"], s["body"])
+    out.update(EXTRA_INFO)
+    for s in _strategy():
+        out[s["target"]] = (s["title"], s["body"])
+    return out

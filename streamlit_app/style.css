@@ -93,7 +93,19 @@ table.ticket tr.total td { border-top: 2px solid #16202e; border-bottom: none; f
 /* walkthrough toggle on the navy band: make the track visible when off, gold when on */
 .st-key-wt label:has(input:not(:checked)) > div:nth-of-type(1) { background: rgba(255,255,255,0.3) !important; }
 .st-key-wt label:has(input:checked) > div:nth-of-type(1) { background: #f5b942 !important; }
-.st-key-tour_len p { color: #dbe4f2 !important; font-size: 13.5px !important; font-weight: 400 !important; }
-.st-key-tour_len [data-testid="stRadioGroup"] { gap: 2px; margin-top: 6px; }
 .st-key-wt-box .wt-badge { display: inline-block; background: #fdf1d8; color: #8a5a00; font-size: 12.5px; font-weight: 600;
                            border-radius: 999px; padding: 3px 10px; margin-bottom: 8px; }
+
+/* the (i) icon in each section's top-right corner */
+[class*="st-key-sec-"] { position: relative; }
+[class*="st-key-info-"] { position: absolute !important; top: 12px; right: 12px; width: auto !important; z-index: 20; }
+[class*="st-key-info-"] button { border: none !important; background: transparent !important; color: #8b93a1 !important;
+                                 min-height: 0 !important; padding: 4px !important; border-radius: 999px !important; }
+[class*="st-key-info-"] button:hover { color: #2a78d6 !important; background: #eef4fc !important; }
+[class*="st-key-info-"] button [data-testid="stIconMaterial"] { font-size: 22px; }
+[class*="st-key-info-"] button > div > div:last-child:not(:first-child) { display: none; }  /* hide the dropdown chevron */
+.st-key-sec-sum-tiles [class*="st-key-info-"] { top: -6px; right: -6px; }
+.st-key-sec-sum-tiles [class*="st-key-info-"] button { background: #ffffff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+[data-testid="stPopoverBody"] { max-width: 420px; font-size: 14.5px; line-height: 1.5; }
+/* keep Streamlit's icon font on icons (the page-wide font rule above would otherwise turn them into words) */
+[data-testid="stIconMaterial"], .material-symbols-rounded { font-family: "Material Symbols Rounded" !important; }
