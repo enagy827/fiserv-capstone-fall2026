@@ -207,7 +207,7 @@ def _strategy():
                   "- A contract pays **$1 if you're right and $0 if you're wrong**.\n"
                   "- So its **price is the market's guess of the chance**: 50¢ means about a coin flip.\n"
                   "- If we think the chance is higher than the price, buying is a good bet.\n\n"
-                  "Fiserv's brief names ForecastEx; we used Kalshi because its price history was available."),
+                  "We used Kalshi because its full price history was available."),
         dict(page="trade", target="tw-question", title="The question we're betting on",
              body=f"*\"Will core PCE for {e['month']} come in **above {e['strike']:.1f}%**?\"*\n\n"
                   "Core PCE is the inflation measure the Fed watches most. The official number is reported to one "

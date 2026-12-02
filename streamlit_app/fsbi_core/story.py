@@ -17,8 +17,8 @@ from . import data as D
 
 KALSHI_TIMING_NOTE = ("Kalshi's history is the latest quote on or before each of our trade dates (at most five days "
                       "old), so we can't separate how much Kalshi already knew on day 2 from day 7.")
-FORECASTEX_NOTE = ("Fiserv's brief names ForecastEx. Its price history wasn't available to us, so every prediction-"
-                   "market test uses Kalshi, which lists the same kind of contracts on PCE and CPI releases.")
+FORECASTEX_NOTE = ("We used Kalshi for every prediction-market test because its full price history was available. "
+                   "It lists the same kind of contracts on PCE and CPI releases as ForecastEx.")
 
 
 def _n():
@@ -103,8 +103,7 @@ def insights():
     return [
         ("accuracy", "What a better forecast would be worth",
          "We re-ran each strategy with its forecast errors made smaller and larger, keeping the market and every "
-         "trading rule fixed. This answers the brief's question of how much more profit a better prediction would "
-         "make.",
+         "trading rule fixed. This shows how much more profit a better prediction would make.",
          [f"**Before CPI is published, accuracy is worth real money.** Trading Kalshi's core PCE contracts on day "
           f"5, our forecast without FSBI loses {abs(n['d5_main_base']):.0f}%. With half the error it would make "
           f"{n['d5_main_opt']:+.0f}%; with 50% more error it loses {abs(n['d5_main_pes']):.0f}%. The version with "
@@ -122,7 +121,7 @@ def insights():
          ["**A longer FSBI history.** Monthly data back to 2005 or 2006 would roughly triple the sample and take in the "
           "2008 recession. This is the most valuable next step, and the request is open with Fiserv.",
           "**More granular data: daily or finer-grained FSBI, SpendTrend, and any series available before the "
-          "1st.** The brief names SpendTrend, and access is still pending. An earlier or daily series would sit "
+          "1st.** SpendTrend access is still pending. An earlier or daily series would sit "
           "even further ahead of CPI, which is exactly where accuracy pays.",
           "**Kalshi prices by exact day.** Our history can't separate day 2 from day 7, so we can't yet measure "
           "how fast the market closes FSBI's head start.",

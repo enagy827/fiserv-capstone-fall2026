@@ -238,25 +238,22 @@ EQUITY_CHOICES = {                                  # grouped as on the summary 
 }
 
 EQUITY_CAPTIONS = {
-    "S1": "Growth of 100 trading Kalshi core PCE contracts, one point per traded release (x is the target month), "
-          "net of fees. From p4_01_trades. Blue is the main arm, orange the FSBI arm, grey the training-mean arm "
-          "(the benchmark). Without FSBI, the model for core PCE is simply the average, so those two share one line.",
-    "S4C": "Growth of 100 trading Kalshi CPI contracts on day 5, before the CPI release, net of fees. Returns are "
-           "rebuilt from p4b_05_trades with Phase 5's contract_returns, so the last point equals p5_01. Blue is the "
-           "main arm, orange the FSBI arm, grey the training-mean arm (the benchmark). Flat steps are months with no "
+    "S1": "Growth of 100 trading Kalshi core PCE contracts, one point per traded release (x is the data month), after "
+          "fees. Blue is the forecast without FSBI, orange with FSBI. Without FSBI, the core PCE forecast is simply "
+          "the average, which is also the benchmark, so those two share one line.",
+    "S4C": "Growth of 100 trading Kalshi CPI contracts on day 5, before the CPI release, after fees. Blue is the "
+           "forecast without FSBI, orange with FSBI, grey the average-based benchmark. Flat steps are months with no "
            "trade.",
-    "S3": "Growth of 100 for the monthly consumer-vs-staples tilt, net of 5 bps per leg (p4_07). Blue is the main "
-          "arm (Lasso on public data), orange the FSBI arm; the grey dotted line is where always-long the same "
-          "pair ends (the benchmark).",
-    "S5": "Growth of 100 for one FSBI sector pair, traded between FSBI's release and the CPI release, Jul 2022 on "
-          "(p4c_01_trades). Orange is the FSBI signal; grey is always long the same pair with the same costs, "
-          "Phase 5's benchmark.",
-    "TC": "Growth of 100 selling YES on Kalshi longshot contracts at the primary snapshot, one point per event "
-          "(rc_04_trades). Each event's P&L is taken over the $10,000 bankroll and compounded, as in p5_01 (rc_03 "
-          "reports the simple sum). The rule uses no forecast, so it's drawn as the main arm; grey is doing nothing.",
-    "TB": "Growth of 100 for the earnings trade, one point per quarter: the equal-weight mean of that quarter's "
-          "trades, long or short by FSBI sub-sector acceleration, net of 40 bps (rb_01_events, Jul 2022 on). "
-          "Orange is the FSBI signal; grey is always long the same announcements.",
+    "S3": "Growth of 100 for the monthly consumer-vs-staples tilt, after costs of 5 basis points per leg. Blue is the "
+          "forecast from public data, orange adds FSBI; the grey dotted line is where always holding the same pair "
+          "ends (the benchmark).",
+    "S5": "Growth of 100 for one FSBI sector pair, traded between FSBI's release and the CPI release, Jul 2022 on. "
+          "Orange is the FSBI signal; grey is always holding the same pair with the same costs (the benchmark).",
+    "TC": "Growth of 100 selling YES on Kalshi long-shot contracts, one point per event. The rule uses no forecast, "
+          "so it's drawn in blue; grey is doing nothing.",
+    "TB": "Growth of 100 for the earnings trade, one point per quarter: the average of that quarter's trades, long "
+          "or short by FSBI sub-sector trends, after costs. Orange is the FSBI signal; grey is always holding the "
+          "same announcements.",
 }
 ROLE_COLOUR = {"main": BLUE, "fsbi": ORANGE, "bench": GREY}
 
@@ -369,11 +366,11 @@ def drawdown_curve(choice):
 
 def drawdown_caption(choice):
     kind = choice.split("|")[0]
-    extra = {"S3": " Always-long has no monthly path in p4_07 (only its end point), so only the arms are shown.",
+    extra = {"S3": " The always-long benchmark has only an end point, so it isn't drawn here.",
              "TC": " Doing nothing never falls, so its line stays at 0."}.get(kind, "")
     return ("How far each line on the left sits below its own highest point so far, computed from the same "
-            "per-period returns as the equity curve. The lowest point of each arm is its max drawdown in the "
-            "Phase 5 comparison table (p5_01)." + extra)
+            "returns as the chart on the left. Each line's lowest point is its maximum drawdown in the results "
+            "table." + extra)
 
 
 def skill_dial(strategy, case, height=380):
@@ -522,7 +519,7 @@ def key_factors(info, f, target_label, date_label):
     """The columns Lasso keeps for one target and forecast date, with standardised coefficients (table p3_09).
     Blue bars are public data or the target's own history; orange bars are FSBI columns."""
     if info is None:
-        return empty("This view covers the PCE targets only: Phase 3 ran it for PCE, not CPI.")
+        return empty("This view covers the PCE targets only, not CPI.")
     if f.empty:
         return empty(f"Before CPI is out, the model keeps none of the {info['n_candidates']} candidate "
                      "columns: its forecast is simply the average. No public or FSBI column carries usable signal "
@@ -559,7 +556,7 @@ def key_factors_caption(info, f):
     if info is None or f is None:
         return ""
     base = (f"One Lasso fit on all {info['n_rows']} labelled months outside the pandemic, choosing among every "
-            "public and FSBI column available on the forecast date (table p3_09). It describes what the model "
+            "public and FSBI column available on the forecast date. It describes what the model "
             "leans on; it isn't an out-of-sample test. Coefficients are on standardised columns, so bar lengths "
             "are comparable.")
     if "fsbi_implied_mom_sa" in info["fsbi_kept"]:
@@ -672,7 +669,7 @@ def scenario_chart(group, metric="cum_return_pct"):
                         marker=dict(color=colour, size=10, line=dict(color=SURFACE, width=2)),
                         hovertemplate=f"base {fmt}<extra></extra>")
     fig = _style(fig, f"{group}: {D.SCENARIO_METRICS[metric].split(',')[0].lower()} in each scenario against the "
-                      "base case", xtitle=f"{D.SCENARIO_METRICS[metric]} (table p5_04)", height=470,
+                      "base case", xtitle=f"{D.SCENARIO_METRICS[metric]}", height=470,
                  hovermode="closest")
     fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor="#c3cad6", ticksuffix=unit)
     fig.update_yaxes(showgrid=False, zeroline=False)
@@ -683,7 +680,7 @@ def scenario_chart(group, metric="cum_return_pct"):
 
 SCENARIO_CAPTIONS = {
     "PCE forecast accuracy": "What a better or worse PCE forecast would have earned, with the market and every "
-                             "rule unchanged: Phase 5 halves each forecast error (optimistic) or makes it 50% "
+                             "rule unchanged: each forecast error is halved (optimistic) or makes it 50% "
                              "larger (pessimistic). Green triangles are the optimistic case, red the pessimistic.",
     "Trading costs": "The same trades at higher or lower costs. Fee and spread scenarios apply to the Kalshi "
                      "contracts, costs per leg to the sector tilt; a row shows only its base value where a scenario "
