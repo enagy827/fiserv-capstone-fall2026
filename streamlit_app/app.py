@@ -94,16 +94,22 @@ CUR = STEPS[ss.step] if WT else None
 # ---------------------------------------------------------------- page pieces
 
 st.markdown(f"<style>{(HERE / 'style.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+def selector(step):
+    return step.get("selector") or f'.st-key-sec-{step["target"]}'
+
+
 if WT:
-    target = CUR["target"]
     st.markdown(f"""<style>
     .stMainBlockContainer {{ max-width: none !important; padding-left: 2.2rem !important; padding-right: 440px !important; }}
-    .st-key-sec-{target} {{
+    {selector(CUR)} {{
         position: relative; z-index: 1001;
         box-shadow: 0 0 0 4px #f5b942, 0 0 0 220vmax rgba(9, 17, 31, 0.66) !important;
         border-radius: 14px;
     }}
     </style>""", unsafe_allow_html=True)
+    if CUR.get("also"):                    # a second element to light up (no dimming of its own), e.g. the new tab
+        st.markdown(f"""<style>{CUR["also"]} {{ position: relative; z-index: 1002; background: #0f1e36;
+                    border-radius: 8px; box-shadow: 0 0 0 3px #f5b942; }}</style>""", unsafe_allow_html=True)
 
 
 def md(text, cls="note"):
@@ -190,8 +196,7 @@ with st.container(key="sec-masthead"):
                     f'<p class="answer">{S.answer()}</p><p class="source">{T.SOURCE}</p>', unsafe_allow_html=True)
     with right:
         st.toggle("Walkthrough mode", key="wt", on_change=on_toggle)
-        st.markdown('<p class="wt-hint">A guided tour for presenting (about 10 minutes). Arrow keys or a clicker '
-                    'move between steps. Exploring on your own? Click the ⓘ on any section.</p>', unsafe_allow_html=True)
+        st.markdown('<p class="wt-hint">Exploring on your own? Click the ⓘ on any section.</p>', unsafe_allow_html=True)
 
 with st.container(key="sec-nav"):
     st.radio("Page", list(PAGES), format_func=PAGES.get, key="page", horizontal=True, label_visibility="collapsed",
@@ -325,7 +330,8 @@ def page_trading():
 def page_trade():
     e, r = X.example(), X.run_numbers()
     side = e["side"]
-    st.markdown('<div class="takeaway"><h2>One trade, start to finish</h2>'
+    top = st.container(key="sec-tw-top")
+    top.markdown('<div class="takeaway"><h2>One trade, start to finish</h2>'
                 "<p>This tab follows one strategy from the backtest step by step: <b>core PCE contracts on Kalshi, "
                 "traded on the 19th of each month (after CPI is out), using our forecast that includes FSBI</b>. "
                 f"First one real month, {e['month']}, then every month from {r['first']} to {r['last']}. Every "
@@ -438,7 +444,7 @@ if WT:
     st.html(f"""<script>
     (function() {{
       const step = {i};
-      const find = () => document.querySelector('.st-key-sec-{s["target"]}');
+      const find = () => document.querySelector({selector(s)!r});
       let tries = 0;
       const scroll = () => {{
         const el = find();

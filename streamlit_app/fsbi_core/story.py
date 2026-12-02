@@ -135,8 +135,7 @@ def insights():
           "**More months of live results.** Two fresh months (Aug and Sep 2026) agree with the backtest but can't "
           "separate skill from luck; each new release adds a clean out-of-sample test."]),
         ("recommend", "What we'd recommend (the team's suggestions)",
-         "These follow from the results above. They are the capstone team's suggestions, not part of Fiserv's "
-         "outline.",
+         "",
          [f"**On current data, we didn't find support for using FSBI as a monthly PCE or CPI forecasting input.** "
           f"It lowered error in {n['fsbi_helped']} of {n['fsbi_cases']} cases. When a model could choose freely "
           f"among every official and FSBI series, it picked an FSBI series in {n['lasso_cases_with_fsbi']} of "
