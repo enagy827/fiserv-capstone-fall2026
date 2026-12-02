@@ -1,0 +1,111 @@
+/* Streamlit copy of the Phase 6 theme (dashboard/assets/style.css): navy #0f1e36 header, ink #16202e, muted #5a6578,
+   hairline #e3e7ee, page #f3f5f8. Sections are keyed containers (.st-key-sec-*), which the walkthrough spotlights. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+html, body, [class*="st-"], .stMarkdown, .stApp { font-family: 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.stApp { background: #f3f5f8; color: #16202e; }
+[data-testid="stHeader"] { background: transparent; height: 0; }
+[data-testid="stToolbar"] { right: 12px; top: 6px; }
+.stMainBlockContainer { max-width: 1260px; padding-top: 1.2rem; padding-bottom: 6rem; transition: padding 0.2s; }
+
+/* every section card */
+[class*="st-key-sec-"] { background: #ffffff; border: 1px solid #e3e7ee; border-radius: 12px; padding: 20px 24px 18px;
+                         box-sizing: border-box; transition: box-shadow 0.25s; }
+[class*="st-key-sec-"] h3 { font-size: 19px; font-weight: 600; margin: 0 0 4px; padding: 0; color: #16202e; }
+.note { color: #5a6578; font-size: 14px; line-height: 1.55; max-width: 900px; margin: 0 0 6px; }
+.caption { color: #5a6578; font-size: 13px; line-height: 1.5; max-width: 900px; margin: 2px 0 0; }
+.source-note { color: #8b93a1; font-size: 12px; margin: 6px 0 0; }
+.footer { color: #5a6578; font-size: 12.5px; margin-top: 18px; max-width: 900px; }
+
+/* header band */
+.st-key-sec-masthead { background: #0f1e36 !important; border: none !important; padding: 26px 30px 20px !important; }
+.st-key-sec-masthead .project { font-size: 13px; color: #a9b7cf; margin: 0 0 8px; }
+.st-key-sec-masthead h1 { font-size: 28px; line-height: 1.2; font-weight: 600; margin: 0; color: #ffffff;
+                          letter-spacing: -0.01em; max-width: 860px; padding: 0; }
+.st-key-sec-masthead .answer { font-size: 16.5px; line-height: 1.5; color: #dbe4f2; margin: 12px 0 0; max-width: 860px; }
+.st-key-sec-masthead .source { font-size: 12.5px; color: #8fa0bd; margin: 10px 0 0; }
+.st-key-sec-masthead [data-testid="stWidgetLabel"] p,
+.st-key-sec-masthead label p { color: #ffffff !important; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.st-key-sec-masthead .stMarkdownEllipsis { overflow: visible !important; text-overflow: clip !important; }
+.st-key-sec-masthead [data-testid="stCheckbox"] { padding: 10px 2px 0; }
+
+/* tabs (a horizontal st.radio restyled as a tab row) */
+.st-key-sec-nav { padding: 4px 14px 0 !important; background: #0f1e36 !important; border: none !important; }
+.st-key-sec-nav [data-testid="stRadioGroup"] { gap: 2px; flex-wrap: wrap; }
+.st-key-sec-nav [data-testid="stRadioOption"] { margin: 0; padding: 11px 14px 9px; border-bottom: 3px solid transparent;
+                                                cursor: pointer; border-radius: 0; }
+.st-key-sec-nav [data-testid="stRadioOption"] > div > div:first-child { display: none; }
+.st-key-sec-nav [data-testid="stRadioOption"] p { color: #a9b7cf; font-size: 14.5px; font-weight: 500; }
+.st-key-sec-nav [data-testid="stRadioOption"]:hover p { color: #ffffff; }
+.st-key-sec-nav [data-testid="stRadioOption"][data-selected="true"] { border-bottom-color: #6aa8f0; }
+.st-key-sec-nav [data-testid="stRadioOption"][data-selected="true"] p { color: #ffffff; }
+
+/* "what this shows" boxes */
+.takeaway { background: #ffffff; border: 1px solid #e3e7ee; border-left: 4px solid #0f1e36; border-radius: 6px;
+            padding: 16px 22px 4px; margin: 0; }
+.st-key-sec-sum-takeaway .takeaway { border: none; border-left: 4px solid #0f1e36; padding: 0 0 0 18px; }
+.takeaway h2 { font-size: 13.5px; font-weight: 600; color: #5a6578; margin: 0 0 8px; padding: 0; }
+.takeaway p { font-size: 16px; line-height: 1.55; margin: 0 0 12px; max-width: 920px; }
+
+/* number tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 2px 0 6px; }
+.tile { background: #f7f9fc; border: 1px solid #e3e7ee; border-radius: 10px; padding: 14px 16px; height: 100%;
+        box-sizing: border-box; }
+.st-key-sec-sum-tiles .tile { background: #ffffff; }
+.st-key-sec-sum-tiles { background: transparent !important; border: none !important; padding: 0 !important; }
+.tile .value { font-size: 28px; font-weight: 600; line-height: 1.1; color: #16202e; font-variant-numeric: tabular-nums; }
+.tile .label { font-size: 14px; margin-top: 6px; color: #16202e; }
+.tile .sub { font-size: 12.5px; color: #5a6578; margin-top: 6px; line-height: 1.45; }
+.tiles--inline .tile .value { font-size: 23px; }
+
+/* insights lists */
+[class*="st-key-sec-ins-"] ul { margin: 8px 0 4px; padding-left: 20px; max-width: 920px; }
+[class*="st-key-sec-ins-"] li { margin: 0 0 12px; font-size: 15.5px; line-height: 1.55; }
+
+/* how-a-trade-works pieces */
+.big-q { font-size: 22px; font-weight: 500; color: #16202e; margin: 4px 0 0; }
+table.ticket { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 46px; font-variant-numeric: tabular-nums; }
+table.ticket td { padding: 8px 6px; border-bottom: 1px solid #e3e7ee; }
+table.ticket td:last-child { text-align: right; font-weight: 500; }
+table.ticket tr.total td { border-top: 2px solid #16202e; border-bottom: none; font-weight: 600; color: #eb6834; }
+
+/* walkthrough box, fixed on the right */
+.st-key-wt-box { position: fixed !important; right: 22px; top: 50%; transform: translateY(-50%); width: 390px !important;
+                 max-height: calc(100vh - 44px); overflow-y: auto; z-index: 100000; background: #ffffff;
+                 border-radius: 16px; padding: 20px 22px 16px; box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+                 border-top: 6px solid #f5b942; animation: wtIn 0.25s ease-out; }
+@keyframes wtIn { from { opacity: 0; transform: translate(14px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+.st-key-wt-box .wt-meta { font-size: 12.5px; color: #5a6578; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.st-key-wt-box .wt-bar { height: 4px; background: #e3e7ee; border-radius: 4px; margin: 8px 0 14px; overflow: hidden; }
+.st-key-wt-box .wt-bar span { display: block; height: 100%; background: #f5b942; }
+.st-key-wt-box h4 { font-size: 21px; line-height: 1.25; font-weight: 600; color: #0f1e36; margin: 0 0 8px; padding: 0; }
+.st-key-wt-box p, .st-key-wt-box li { font-size: 15.5px; line-height: 1.55; color: #16202e; }
+.st-key-wt-box ul, .st-key-wt-box ol { padding-left: 20px; margin-bottom: 8px; }
+.st-key-wt-box button[kind="primary"] { background: #0f1e36; border-color: #0f1e36; color: #ffffff; }
+.st-key-wt-box button[kind="primary"] p { color: #ffffff; font-weight: 600; }
+
+@media (max-width: 1000px) {
+  .stMainBlockContainer { padding-right: 1rem !important; }
+  .st-key-wt-box { top: auto; bottom: 12px; right: 12px; left: 12px; width: auto !important; transform: none;
+                   max-height: 46vh; animation: none; }
+}
+.st-key-sec-masthead .wt-hint { color: #8fa0bd; font-size: 12.5px; line-height: 1.4; margin: 8px 2px 0; }
+/* walkthrough toggle on the navy band: make the track visible when off, gold when on */
+.st-key-wt label:has(input:not(:checked)) > div:nth-of-type(1) { background: rgba(255,255,255,0.3) !important; }
+.st-key-wt label:has(input:checked) > div:nth-of-type(1) { background: #f5b942 !important; }
+.st-key-wt-box .wt-badge { display: inline-block; background: #fdf1d8; color: #8a5a00; font-size: 12.5px; font-weight: 600;
+                           border-radius: 999px; padding: 3px 10px; margin-bottom: 8px; }
+
+/* the (i) icon in each section's top-right corner */
+[class*="st-key-sec-"] { position: relative; }
+[class*="st-key-info-"] { position: absolute !important; top: 12px; right: 12px; width: auto !important; z-index: 20; }
+[class*="st-key-info-"] button { border: none !important; background: transparent !important; color: #8b93a1 !important;
+                                 min-height: 0 !important; padding: 4px !important; border-radius: 999px !important; }
+[class*="st-key-info-"] button:hover { color: #2a78d6 !important; background: #eef4fc !important; }
+[class*="st-key-info-"] button [data-testid="stIconMaterial"] { font-size: 22px; }
+[class*="st-key-info-"] button > div > div:last-child:not(:first-child) { display: none; }  /* hide the dropdown chevron */
+.st-key-sec-sum-tiles [class*="st-key-info-"] { top: -6px; right: -6px; }
+.st-key-sec-sum-tiles [class*="st-key-info-"] button { background: #ffffff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+[data-testid="stPopoverBody"] { max-width: 420px; font-size: 14.5px; line-height: 1.5; }
+/* keep Streamlit's icon font on icons (the page-wide font rule above would otherwise turn them into words) */
+[data-testid="stIconMaterial"], .material-symbols-rounded { font-family: "Material Symbols Rounded" !important; }

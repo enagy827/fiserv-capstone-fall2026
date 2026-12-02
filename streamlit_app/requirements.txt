@@ -1,0 +1,7 @@
+# Streamlit Community Cloud installs this file (it looks next to app.py first, so the heavy root requirements.txt
+# with prophet and xgboost isn't needed for the app).
+streamlit>=1.50
+plotly>=5.20
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
