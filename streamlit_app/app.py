@@ -144,6 +144,13 @@ def info_icon(key):
 
 
 def chart(fig):
+    """Draw a figure. A legend sitting along the top would collide with a long title on narrower screens, so it goes
+    on its own line under the title."""
+    lg = fig.layout.legend
+    if fig.layout.title.text and lg.orientation == "h" and (lg.y is None or lg.y >= 0.99):
+        fig.update_layout(title=dict(yref="container", y=1, yanchor="top", pad=dict(t=12)),
+                          legend=dict(x=0, xanchor="left", y=1.02, yanchor="bottom"),
+                          margin=dict(t=max(fig.layout.margin.t or 0, 90)))
     st.plotly_chart(fig, config=CHART, width="stretch")
 
 

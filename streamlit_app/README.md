@@ -32,14 +32,16 @@ Add `?tour=1` to the address to open with the walkthrough already on.
 | `tour.py` | **All the explanation text.** `steps()` is the walkthrough; `info()` is the text behind each ⓘ icon (the same tutorial wording, plus `EXTRA_INFO` for sections the walkthrough doesn't visit). Each step names its tab, the section it spotlights and any menu choices it sets |
 | `trade_example.py` | The "How a trade works" numbers and charts (change `EXAMPLE_MONTH` to follow a different month) |
 | `fsbi_core/` | Copies of `dashboard/data.py`, `figures.py`, `story.py` and the text from `dashboard/app.py` |
+| `fsbi_data/monthly_national.csv` | Copy of Phase 1's monthly national table for the online app |
 | `style.css` | The look (same colours as the Dash app) |
 | `requirements.txt` | What Streamlit Community Cloud installs (it reads this file before the root one) |
 | `../.streamlit/config.toml` | Theme |
 
 ## Data
 
-Like the Dash app it reads `reports/tables/` only. The FSBI time-series chart and the scatter on the FSBI tab need
-`data/interim/monthly_national.csv`, which isn't in git. Without it those two charts show a note.
+Like the Dash app it reads `reports/tables/`. The FSBI time-series chart and the scatter on the FSBI tab read
+`data/interim/monthly_national.csv` when it's there, and otherwise `streamlit_app/fsbi_data/monthly_national.csv`, a
+copy committed so the online app can draw them (Emma, Dec 2: the data is public and the repo and app are public).
 
 ## Putting it online (Streamlit Community Cloud, free)
 

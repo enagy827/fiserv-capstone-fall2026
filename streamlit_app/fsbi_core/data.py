@@ -19,6 +19,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]   # repo root (this file is streamlit_app/fsbi_core/data.py)
 TABLES = ROOT / "reports" / "tables"
 NATIONAL = ROOT / "data" / "interim" / "monthly_national.csv"
+if not NATIONAL.exists():          # the online copy keeps the file next to the app (data/ is gitignored)
+    NATIONAL = ROOT / "streamlit_app" / "fsbi_data" / "monthly_national.csv"
 
 # target code in the prediction tables -> label used in every report
 TARGETS = {
