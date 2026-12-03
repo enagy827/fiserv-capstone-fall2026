@@ -17,7 +17,7 @@ TEXT = {
                "date; orange adds FSBI; the grey tick is simply using the average. If FSBI helped, orange would sit "
                "to the left of blue. It doesn't in any of the eight cases."),
     "sum_q2": ("Can a strategy built on these forecasts beat its benchmark?",
-               "Every simulated strategy, grouped the way Fiserv asked for them: before CPI is published and after. "
+               "Every simulated strategy, grouped by when it trades: before CPI is published and after. "
                "Orange uses FSBI, blue doesn't, and the grey tick is the simple benchmark it has to beat (such as "
                "always holding the same pair). Some beat their benchmark, but none by more than luck alone would "
                "explain once the number of tests is allowed for."),

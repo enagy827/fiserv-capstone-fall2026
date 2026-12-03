@@ -448,11 +448,11 @@ def takeaway_numbers():
 # Fiserv asked on Oct 13 for two sets of strategies: one that uses FSBI in the window BEFORE CPI is published (FSBI
 # comes out on the 1st, CPI around the 10th to 13th), and one AFTER CPI. Tracks B and C come from the Oct 28 reset
 # and fit neither window, so they are a third group.
-SETS = ["Before CPI: FSBI's early window", "After CPI is published", "Other ideas tested (Oct 28 reset)"]
+SETS = ["Before CPI: FSBI's early window", "After CPI is published", "Other ideas tested"]
 SET_NOTES = {
     SETS[0]: "Trades placed in the days after FSBI comes out (the 1st) and before CPI (around the 10th to 13th).",
     SETS[1]: "Trades placed after CPI is out, when the market already knows it.",
-    SETS[2]: "Two further ideas from the Oct 28 strategy reset that don't depend on the CPI window.",
+    SETS[2]: "Two further ideas we tested that don't depend on the CPI window.",
 }
 
 

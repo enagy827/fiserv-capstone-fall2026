@@ -27,7 +27,7 @@ def _tutorial():
     return {
         "welcome": dict(
             page="summary", target="masthead", title="Welcome to the FSBI dashboard",
-            body="This dashboard shows our capstone work with Fiserv on its **Small Business Index (FSBI)**.\n\n"
+            body="This dashboard shows our capstone work on the **Small Business Index (FSBI)**.\n\n"
                  "At the top you'll find the project's main question and a short answer. The switch on the right "
                  "turns this walkthrough on and off."),
         "welcome_short": dict(
@@ -149,7 +149,7 @@ def _tutorial():
         "ins_change": dict(
             page="insights", target="ins-change", title="What could change the answer",
             body="This section lists what could change our conclusions, in order of how much each would add. Most "
-                 "of it depends on data only Fiserv can provide."),
+                 "of it depends on data that isn't public yet."),
         "ins_recommend": dict(
             page="insights", target="ins-recommend", title="Recommendations",
             body="Here you'll find the team's recommendations, labelled as our suggestions."),
