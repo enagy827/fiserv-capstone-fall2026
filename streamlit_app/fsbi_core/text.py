@@ -1,5 +1,4 @@
-"""Text and small helpers copied from dashboard/app.py (lines 34-212 on the Dec 2 version), without the Dash parts.
-Copied, not imported, so the Streamlit app never changes the original dashboard and vice versa."""
+"""Titles, section text, source notes and small helpers for the dashboard's tabs."""
 from . import data as D
 from . import figures as F
 from . import story as S

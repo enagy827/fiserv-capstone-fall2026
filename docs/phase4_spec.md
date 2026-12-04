@@ -123,7 +123,7 @@ A strategy **counts as having an edge** only if all of these hold on the headlin
 
 **Failure is a valid result.** If no arm passes, the deliverable says so plainly, as Team 3 did, and the skill dial shows how much better the forecast would need to be.
 
-## 9. Rules carried over from CLAUDE.md
+## 9. Rules every phase follows
 
 - No look-ahead. Every price, nowcast and error used for event t must be dated on or before the trade date.
 - The oracle toggle is off by default.

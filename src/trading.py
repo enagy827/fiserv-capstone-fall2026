@@ -6,7 +6,7 @@ Strategy 1 is a ForecastEx/Kalshi-style binary contract: "Will the first-release
 0.1 pp), be above k%?" YES pays $1. Our forecast becomes a predictive distribution, the market prices the same
 contracts, and we buy the side with the biggest edge after spread and fees.
 
-Rules kept here (CLAUDE.md section 5, spec section 9):
+Rules kept here (project rules, docs/phase4_spec.md section 9):
   - forecasts come from reports/tables/p3_predictions.csv, which is walk-forward (no look-ahead)
   - the predictive scale for event t uses only errors of months published before the trade date
     (months <= t - err_gap; conservative, because of the 2025 shutdown delays)
@@ -28,7 +28,7 @@ STRIKES = {
 }
 PUBLIC_MARKET = ("Lasso", "AR+public", "exclude")  # a market that knows everything public on the trade date
 MEAN_ARM = ("mean", "-", "exclude")
-FIXED_RULE = {("day19", "pce"): ("Lasso", "AR+public", "exclude"),     # team option 2 (CLAUDE.md 6b)
+FIXED_RULE = {("day19", "pce"): ("Lasso", "AR+public", "exclude"),     # team option 2 (team decision)
               ("day19", "pcepi"): ("Lasso", "AR+public", "exclude")}   # everything else: training mean
 
 

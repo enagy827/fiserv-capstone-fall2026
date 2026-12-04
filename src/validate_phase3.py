@@ -1,5 +1,5 @@
 """
-Phase 3 validation: automated checks that the modeling results obey the rules in CLAUDE.md section 5.
+Phase 3 validation: automated checks that the modeling results obey the project rules (docs/phase4_spec.md section 9).
 
     python src/validate_phase3.py                 # after python src/run_phase3.py
     python src/validate_phase3.py --root /tmp/fake_root     # against the synthetic smoke-test root

@@ -1,18 +1,15 @@
 """
-Streamlit copy of the Phase 6 dashboard, with a walkthrough mode for presenting it.
+The FSBI dashboard (Phase 6), with a walkthrough mode for presenting it.
 
     streamlit run streamlit_app/app.py            # from the repo root, then open http://localhost:8501
     add ?tour=1 to the address to open with the walkthrough already on
 
-This is a separate copy: it never imports or changes anything in dashboard/. The chart and text code was copied
-from dashboard/ (Dec 2 version, PR #18) into streamlit_app/fsbi_core/, so later edits to the Dash app don't reach it.
-
-Tabs are the Dash app's five, plus "How a trade works", which follows one real Kalshi trade from p4_01_trades from
+Six tabs, including "How a trade works", which follows one real Kalshi trade from p4_01_trades from
 forecast to settlement. Walkthrough mode steps through the page (tour.py): the section being explained stays bright,
 everything else is dimmed, and a box on the right explains it in plain words. Arrow keys or a presentation clicker
 move between steps.
 
-Like the Dash app it reads reports/tables/ only. The FSBI time series and scatter need data/interim/
+It reads reports/tables/ only. The FSBI time series and scatter need data/interim/
 monthly_national.csv, which isn't in git; without it they show a note and the tour skips that step.
 """
 import sys

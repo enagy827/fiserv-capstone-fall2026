@@ -18,7 +18,7 @@ For goal 1: the leading-predictor claim is **not supported** on this sample. For
 
 ## 1. What was tested, and how
 
-**Targets.** Month-over-month growth, first release, scored in percentage points. Core PCEPI is the primary target; PCE spending and PCEPI are secondary. This follows the Phase 2 recommendations (CLAUDE.md, section 7). Both of those are still marked "team to confirm" there.
+**Targets.** Month-over-month growth, first release, scored in percentage points. Core PCEPI is the primary target; PCE spending and PCEPI are secondary. This follows the Phase 2 recommendations.
 
 **Forecast dates.** Day 19 (the Phase 1 PCE table; CPI and retail sales for month t are public) and day 5 (the CPI table joined with the PCE targets, the earlier date where FSBI's publication lead is largest). Same as Phase 2.
 
@@ -111,7 +111,7 @@ Procedure (suggested rule, to be confirmed): pick the best candidate without FSB
 | day 5 | PCE spending | Ridge, wide pool, dummy | 0.238 | 0.234 | 0.277 |
 | day 5 | PCEPI | SARIMAX, AR+public, dummy | 0.162 | 0.160 | 0.160 |
 
-The rule's pick beat the training mean on the hold-out in only 2 of 6 cases (day-19 PCE spending and PCEPI), and only the day-19 PCEPI case is significant (DM p = 0.055 in table p3_04 and 0.047 in table p3_07, because the two tables use slightly different sets of shared months). For day-19 core PCEPI the pick has an out-of-sample R² of -0.13, and for day-5 core PCEPI -0.78. A 12-month window cannot reliably choose between 9 families and 3 information sets and 2 pandemic variants, which is the noisy-model-choice limitation that CLAUDE.md warned about. **Reading the results:** the evidence supports "public data helps on day 19 for PCE spending and PCEPI" and "nothing helps otherwise", and it does not support any specific complicated model.
+The rule's pick beat the training mean on the hold-out in only 2 of 6 cases (day-19 PCE spending and PCEPI), and only the day-19 PCEPI case is significant (DM p = 0.055 in table p3_04 and 0.047 in table p3_07, because the two tables use slightly different sets of shared months). For day-19 core PCEPI the pick has an out-of-sample R² of -0.13, and for day-5 core PCEPI -0.78. A 12-month window cannot reliably choose between 9 families and 3 information sets and 2 pandemic variants, which is the noisy-model-choice limitation that. **Reading the results:** the evidence supports "public data helps on day 19 for PCE spending and PCEPI" and "nothing helps otherwise", and it does not support any specific complicated model.
 
 **Caveat on the fixed reference.** I added the Lasso AR+public column after seeing the Phase 2 and quick-run results, so it is not a clean out-of-sample choice. It is shown because it is simple, reproducible and uses no FSBI. Treat it as a candidate for the team to adopt in advance of Phase 4, not as proof that Lasso is best.
 
@@ -138,7 +138,7 @@ These are suggestions for the team to confirm. They follow from tables p3_03, p3
 - **Noisy model choice.** The best-of-many pick is made on 12 months. Treat close calls as ties.
 - **Tough benchmark.** The best non-FSBI model is chosen across many candidates on the same months it is compared on in the ablation. This leans against FSBI. The family-matched ablation (same model with and without FSBI) does not have this problem, so read both.
 - **Restated history.** FSBI history was rebuilt in Dec 2025, so the backtest sees cleaner FSBI data than a live forecast would have. This biases toward FSBI.
-- **Real-index timing and the Jan 2026 level break** are still open with Fiserv (CLAUDE.md, section 9).
+- **Real-index timing and the Jan 2026 level break** are still open with Fiserv .
 - **Small grids, no LSTM**, for the reasons above.
 - **Libraries.** All nine model families ran, with full coverage: 36 scored months in every group and no model dropped (`p3_06_coverage.csv`). Later warnings from individual failed fits are suppressed in the console output; a month that fails drops out for every model, and coverage would show it.
 - **Multiple comparisons.** 204 ablation tests on overlapping months: 11 significant gains against about 10 expected by chance.

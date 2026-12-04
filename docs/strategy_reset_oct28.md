@@ -4,7 +4,7 @@ Vidhi, with Claude. The full write-up, with the history of every test so far, is
 
 ## Why
 
-Phases 2 to 4, the Oct 13 redo and the bonus phase tested FSBI against headline CPI and PCE in more than 20 ways; none passed (`CLAUDE.md` sections 6 to 6d). Three reasons:
+Phases 2 to 4, the Oct 13 redo and the bonus phase tested FSBI against headline CPI and PCE in more than 20 ways; none passed (see the phase reports). Three reasons:
 1. Headline FSBI is spending (price × quantity); CPI is price only.
 2. Headline CPI is the most-forecast number in finance; Kalshi is 2 to 3 times as accurate as our models.
 3. About 80 months of history, with no data before 2019, can't separate a 10% improvement from noise.

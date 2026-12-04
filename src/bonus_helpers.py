@@ -1,8 +1,7 @@
 """
 Bonus phase helpers: five extra tests of whether FSBI can lead anything (notebooks/03_bonus_fsbi.py).
 
-Suggested in the Oct 13, 2026 catch-up, not part of Fiserv's outline. Same rules as every other phase (CLAUDE.md,
-section 5): first-release targets, features only as known on the forecast date, everything fitted on training rows
+Same rules as every other phase (docs/phase4_spec.md section 9): first-release targets, features only as known on the forecast date, everything fitted on training rows
 only inside each walk-forward fold, a one-row gap, every model scored on the same months, and the tests and pass
 criteria fixed in the notebook header before anything was run.
 

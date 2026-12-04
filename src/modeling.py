@@ -4,7 +4,7 @@ Phase 3 (modeling): walk-forward forecasting for every model family in Fiserv's 
 Shared library, imported by run_phase3.py and validate_phase3.py. Builds on src/preprocess.py (data access) and
 src/eda_helpers.py (RMSE, MAE, Diebold-Mariano test, pandemic mask).
 
-Rules kept here (CLAUDE.md, section 5):
+Rules kept here (project rules, docs/phase4_spec.md section 9):
   * No look-ahead. A forecast for month t uses only rows < t - gap for labels (gap = 1, as in Phase 2) and the feature
     row of month t, which the Phase 1 tables already restrict to what was public on the forecast date.
   * Everything fitted (imputer, scaler, hyperparameters, SARIMAX orders, Prophet settings) uses training rows only,
