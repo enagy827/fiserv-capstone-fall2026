@@ -1,0 +1,19 @@
+Strategy,Forecast used,Periods,Win rate %,Return after costs %,Benchmark,Benchmark return %,Max drawdown %,Sharpe ratio,Beats benchmark by more than luck
+"Core PCE contracts on Kalshi, after CPI (day 19)",Without FSBI (= historical average),21.0,33.33,1.2386,"Same trade, historical-average forecast",1.2386,6.7048,0.1303,no
+"Core PCE contracts on Kalshi, after CPI (day 19)",With FSBI,21.0,42.11,2.032,"Same trade, historical-average forecast",1.2386,7.1175,0.2117,no
+"Core PCE contracts on Kalshi, before CPI (day 5)",Without FSBI (= historical average),21.0,35.29,-11.2651,"Same trade, historical-average forecast",-11.2651,16.8419,-0.6716,no
+"Core PCE contracts on Kalshi, before CPI (day 5)",With FSBI,21.0,44.44,-2.2634,"Same trade, historical-average forecast",-11.2651,10.7246,-0.0937,no
+"CPI contracts on Kalshi, before CPI (day 5)",Without FSBI,23.0,8.7,-10.0671,"Same trade, historical-average forecast",-12.2788,12.8083,-1.111,no
+"CPI contracts on Kalshi, before CPI (day 5)",With FSBI,23.0,8.7,-10.0671,"Same trade, historical-average forecast",-12.2788,12.8083,-1.111,no
+"Core CPI contracts on Kalshi, before CPI (day 5)",Without FSBI,23.0,40.91,6.2593,"Same trade, historical-average forecast",5.746,7.166,0.5165,no
+"Core CPI contracts on Kalshi, before CPI (day 5)",With FSBI,23.0,36.84,5.927,"Same trade, historical-average forecast",5.746,5.5528,0.4887,no
+"Sector tilt, consumer discretionary vs staples (XLY-XLP), after CPI",Without FSBI,24.0,54.17,8.9782,"Always long, same pair",2.9038,9.1397,0.4296,no
+"Sector tilt, consumer discretionary vs staples (XLY-XLP), after CPI",With FSBI,24.0,62.5,31.987,"Always long, same pair",2.9038,4.4154,1.3757,no
+"Sector tilt, retail vs staples (XRT-XLP), after CPI",Without FSBI,24.0,62.5,15.5499,"Always long, same pair",-2.5027,7.3554,0.6824,no
+"Sector tilt, retail vs staples (XRT-XLP), after CPI",With FSBI,24.0,70.83,35.2916,"Always long, same pair",-2.5027,4.6931,1.4313,no
+"Sector pair, retail vs market (XRT-SPY), before CPI",With FSBI,49.0,46.94,-8.8257,"Always long, same pair",-10.7466,12.901,-0.4461,no
+"Sector pair, discretionary vs staples (XLY-XLP), before CPI",With FSBI,49.0,48.98,5.0813,"Always long, same pair",9.0275,10.7799,0.2377,no
+"Sector pair, homebuilders vs market (XHB-SPY), before CPI",With FSBI,49.0,48.98,-5.1727,"Always long, same pair",3.256,9.8792,-0.2066,no
+"Sector pair, homebuilders vs market (ITB-SPY, robustness)",With FSBI,49.0,59.18,-1.0339,"Always long, same pair",-0.7251,10.3005,-0.0101,no
+"Selling long-shot contracts on Kalshi (rule, no forecast)",rule-based (no forecast),97.0,90.72,-1.4215,Do nothing,0.0,5.2358,-0.2478,no
+Earnings trade on FSBI sub-sector trends,With FSBI,17.0,41.18,-2.4331,"Always long vs SPY, same announcements",-5.7037,3.9124,-0.2093,no
