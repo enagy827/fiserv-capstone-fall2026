@@ -1,0 +1,11 @@
+Strategy,Forecast used,Trades,Win rate %,Our average predicted chance of winning %,Kalshi's average implied chance %,"Brier score, ours (lower is better)","Brier score, Kalshi's prices",Our forecast RMSE (pp),Kalshi implied forecast RMSE (pp),Return after fees %
+"CPI contracts on Kalshi, before CPI (day 5)",With FSBI,23,8.6957,52.1555,14.7391,0.2999,0.078,0.2436,0.0926,-10.0671
+"CPI contracts on Kalshi, before CPI (day 5)",Without FSBI,23,8.6957,52.273,14.7391,0.3025,0.078,0.2403,0.0926,-10.0671
+"CPI contracts on Kalshi, before CPI (day 5)",Historical average (benchmark),23,8.6957,53.5298,16.4783,0.3142,0.0876,0.2459,0.0926,-12.2788
+"Core CPI contracts on Kalshi, before CPI (day 5)",With FSBI,19,36.8421,43.567,25.2105,0.2283,0.198,0.1015,0.0833,5.927
+"Core CPI contracts on Kalshi, before CPI (day 5)",Without FSBI,22,40.9091,50.5048,32.0227,0.1811,0.1625,0.101,0.0833,6.2593
+"Core CPI contracts on Kalshi, before CPI (day 5)",Historical average (benchmark),19,42.1053,50.9985,32.0526,0.2,0.182,0.0997,0.0833,5.746
+"Core PCE contracts on Kalshi, after CPI (day 19)",With FSBI,19,42.1053,73.1347,34.6579,0.3112,0.1592,0.1036,0.0561,2.032
+"Core PCE contracts on Kalshi, after CPI (day 19)","Without FSBI (= historical average, the benchmark)",21,33.3333,62.7243,27.1667,0.3217,0.1852,0.0942,0.0561,1.2386
+"Core PCE contracts on Kalshi, before CPI (day 5)",With FSBI,18,44.4444,71.3011,40.1389,0.3991,0.3268,0.0987,0.0883,-2.2634
+"Core PCE contracts on Kalshi, before CPI (day 5)","Without FSBI (= historical average, the benchmark)",17,35.2941,66.4041,41.7353,0.3434,0.3103,0.0942,0.0883,-11.2651
