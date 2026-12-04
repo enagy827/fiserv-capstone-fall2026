@@ -18,8 +18,7 @@
 #
 # Phases 2 and 3 found that national FSBI adds nothing to monthly PCE or CPI forecasts once the data public on the
 # forecast date is in the model. This notebook tests five angles those phases did not cover. The test design and the
-# pass criteria below were written down **before any of the tests were run** (CLAUDE.md, section 5: fix the rules
-# first, then report failures as findings).
+# pass criteria below were written down **before any of the tests were run** (project rules, docs/phase4_spec.md section 9).
 #
 # Run it after `python run_all.py`, with the data folder in place and the regional CPI pull
 # (`python src/acquire_bonus.py`, which writes `data/fred_raw/<date>_bonus/`). Edit this `.py` file and regenerate the

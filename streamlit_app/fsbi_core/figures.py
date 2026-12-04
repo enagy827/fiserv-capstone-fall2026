@@ -1,6 +1,5 @@
 """
-Figures for the Phase 6 dashboard. Each function takes plain inputs and returns a Plotly figure, so the Dash app
-(`dashboard/app.py`) and the static export use exactly the same charts.
+Figures for the Phase 6 dashboard. Each function takes plain inputs and returns a Plotly figure.
 
 Colour rules, kept the same on every tab so a colour always means the same thing:
   blue    the main arm / the model without FSBI

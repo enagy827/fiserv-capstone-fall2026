@@ -1,6 +1,26 @@
-# Fiserv capstone: Phase 1 dataset (data collection and preprocessing)
+# Does the Fiserv Small Business Index lead PCE and CPI, and can it be traded?
 
-Integrated, cleaned and documented data for forecasting monthly PCE and CPI inflation with the Fiserv Small Business Index (FSBI) plus public macro data. Everything is rebuilt from the raw files by scripts; nothing was edited by hand.
+Georgia Tech MS QCF capstone with Fiserv, fall 2026 (Emma Nagy, Manasi Prasad, Neha Kumar, Vidhi Chaturvedi).
+
+**Short answer.** FSBI tracks consumer spending closely and is published on the 1st, about ten days before CPI. On
+the data available (about 75 usable months), adding FSBI did not reliably improve forecasts of PCE or CPI once
+official data is known, and none of the 20 trading strategy results beat its benchmark by more than luck. Its
+value, if any, is timing: days 2 to 10 of the month, before CPI comes out.
+
+## Where to start
+
+| What | Where |
+|---|---|
+| Interactive dashboard, with a guided walkthrough | `streamlit_app/` (run: `streamlit run streamlit_app/app.py`; see `streamlit_app/README.md`) |
+| Forecast and trade error tables (MAPE by method, with and without FSBI) | `reports/FSBI_forecast_and_trade_errors.xlsx` |
+| Findings, phase by phase | `reports/eda_report.md`, `modeling_report.md`, `trading_report.md`, `phase5_report.md`, `bonus_report.md` |
+| Every number behind the reports | `reports/tables/` (named by phase: `p3_*`, `p4_*`, `p5_*`, `p7_*`) |
+| Trading rules and pass criteria, written before any test ran | `docs/phase4_spec.md` |
+| Data documentation | `docs/data_dictionary.md`, `docs/quality_report.md`, `docs/scaling_note.md` |
+
+The rest of this file explains how to rebuild everything, phase by phase. The raw FSBI and market data are not in
+the repository (`data/` is git-ignored); a copy of the national monthly table the dashboard needs is in
+`streamlit_app/fsbi_data/`.
 
 ## Quick start (Windows, Anaconda)
 
@@ -68,7 +88,7 @@ The saved data is neither scaled nor imputed, on purpose: see `docs/scaling_note
 
 ## Phase 3: PCE forecasting models
 
-`src/run_phase3.py` runs the model bake-off and the FSBI ablation; `src/validate_phase3.py` checks the results against the CLAUDE.md rules. The shared code is `src/modeling.py`. Phase 3 is scripts rather than a notebook because a full run fits a few thousand models.
+`src/run_phase3.py` runs the model bake-off and the FSBI ablation; `src/validate_phase3.py` checks the results against the project rules (`docs/phase4_spec.md`, section 9). The shared code is `src/modeling.py`. Phase 3 is scripts rather than a notebook because a full run fits a few thousand models.
 
 ```
 python run_all.py                       # Phase 1 data first
@@ -152,38 +172,27 @@ Fresh-data check, after a Phase 1 and 3 rebuild on newer data in a separate copy
 
 ## Phase 6: dashboard
 
-```
-pip install dash plotly scipy
-python -m dashboard.app                                            # then open http://127.0.0.1:8050
-python -m dashboard.app --export reports/dashboard_snapshot.html   # one self-contained HTML file (no server needed)
-python -m dashboard.app --export FILE.html --without-data          # same, with no FSBI values in it
-```
-
-Five tabs: summary, forecasts vs actuals, FSBI indicators, trading results, insights and recommendations. It's written for Fiserv as the reader: plain labels instead of internal codes and statistics terms, and each chart names its source table in a small note at its foot. It reads the tables in `reports/tables/` (in git), so it runs on a fresh clone. Two panels on the FSBI tab (the time series and the scatter) also need `data/interim/monthly_national.csv`; without `data/` they show a note.
-
-What each tab has:
-- **Summary:** the answer under the title, a short "what this shows" note, four headline numbers, and the two charts that carry the argument (`00_headline`, `p5_01`). The strategy chart is grouped the way Fiserv asked on Oct 13: before CPI (FSBI's early window), after CPI, and the Oct 28 reset ideas.
-- **Forecasts vs actuals:** forecast against the published value for any target, forecast date and model family, with and without the FSBI core; the with/without comparison for every model family; and **key factors**, the columns Lasso keeps and their coefficients (`p3_09`), with FSBI columns in orange.
-- **FSBI indicators:** FSBI against a public series over time; a **scatter** of the two (same month, or FSBI 1 to 3 months earlier); **what is left once public data is known** (partial correlations, table `07`); and the lead/lag correlations (table `06`).
-- **Trading results:** the sortable, filterable comparison table (`p5_01`; eight main columns shown, the rest under Toggle columns), grouped by window; equity and drawdown curves for every strategy; the skill dial (`p5_03`); a **scenario chart** you can switch between optimistic/pessimistic PCE, trading costs and risk controls, for return, Sharpe or max drawdown (`p5_04`); the Monte Carlo (`p5_02`); the fresh-data months (`p5_05`).
-- **Insights and recommendations:** what a better forecast would be worth (with the before-CPI skill-dial chart), what would change the answer, and the team's recommendations (labelled as suggestions). It also explains that Kalshi stands in for ForecastEx.
-
-Where things live: `dashboard/app.py` (layout and callbacks), `figures.py` (one function per chart), `data.py` (loaders), `story.py` (all the words; every number in them is read from a table at run time), `export.py` (the static file), `assets/style.css` (the theme; chart colours are in `figures.py`).
-
-The static export has the same tabs, text, captions and charts, and its dropdowns work (every option is drawn in advance). Three things are fixed in it: forecasts use pandemic rows excluded and first-release actuals, the FSBI series use the sales measure from Jul 2022 on, and the comparison table is a plain table. **An export made with `data/` present contains FSBI values, so don't commit it** (`reports/dashboard_snapshot.html` is gitignored); `--without-data` writes a copy with no FSBI values.
-
-Checks (run from the repo root; exit 1 on any failure):
+A Streamlit app with six tabs (summary, forecasts vs actuals, FSBI indicators, trading results, how a trade works,
+insights) and a walkthrough mode that steps through it. It reads `reports/tables/` only.
 
 ```
-python tests/check_dashboard_equity.py     # final equity vs cum_return_pct and benchmark_cum_return_pct in p5_01 (30 rows)
-python tests/check_dashboard_drawdown.py   # lowest drawdown per arm vs max_drawdown_pct in p5_01 (18 rows)
-python tests/check_dashboard_panels.py     # key factors vs p3_09, partial correlations vs table 07, scenario chart vs p5_04,
-                                           # every number quoted in the text vs its table, the before/after-CPI grouping, plain wording, and the export (41 checks)
+pip install -r streamlit_app/requirements.txt
+streamlit run streamlit_app/app.py        # add ?tour=1 to the address to start the walkthrough
 ```
 
-All three passed on Nov 23: 30 of 30, 18 of 18 and 41 of 41. The first two need pandas, scipy and plotly; the third also needs dash.
+Details, and how to put it online with Streamlit Community Cloud: `streamlit_app/README.md`.
 
-## Bonus phase (suggestion, outside Fiserv's outline): five more FSBI tests
+## Phase 7: forecast and trade error tables
+
+```
+python src/p7_error_tables.py      # reports/tables/p7_01 to p7_04
+python src/p7_build_workbook.py    # reports/FSBI_forecast_and_trade_errors.xlsx
+```
+
+MAPE is computed on the year-over-year rate (each monthly forecast plus the eleven months already published), because
+monthly changes near zero make MAPE on the monthly change meaningless. The workbook's "Read me" sheet explains it.
+
+## Bonus phase: five more FSBI tests
 
 `notebooks/03_bonus_fsbi.ipynb` (source `03_bonus_fsbi.py`, helpers in `src/bonus_helpers.py`) tests five angles Phases 2 and 3 did not cover: FSBI services sectors vs PCE services, FSBI vs Kalshi's forecast miss, regional FSBI vs regional CPI, direction and big-month calls, and FSBI vs the advance retail sales report. Tests and pass criteria are fixed in the notebook header. It needs the regional CPI pull first:
 
@@ -227,15 +236,10 @@ src/sector_tilt.py         Phase 4: Strategy 3 (sector tilt)
 src/validate_phase4.py     Phase 4: automated checks
 src/phase5.py              Phase 5: comparison, Monte Carlo, sensitivity
 src/phase5_fresh.py        Phase 5: fresh-data paper trade
-dashboard/                 Phase 6: Plotly Dash app (app.py, figures.py, data.py, story.py, export.py, assets/)
+streamlit_app/             Phase 6: Streamlit dashboard with walkthrough mode
+src/p7_error_tables.py, src/p7_build_workbook.py   Phase 7: forecast and trade error tables
 data/market/<date>/        Phase 4 market data pulls (not in git)
 tests/make_synthetic_root.py   fake data with the real schema, for smoke tests only
 reports/                   EDA, modeling and trading reports, figures, tables
 docs/phase4_spec.md        Phase 4 rules and pass/fail criteria
 ```
-
-## Open items
-
-- Confirm with Fiserv: real-index deflator and publication timing, latest month and usual publication day, SpendTrend access, terms of use, full NAICS 6 history. FSBI's release on the 1st was confirmed Sep 25 (`FSBI_LAG_DAYS = 1`); assumed lags remain for consumer sentiment, fed funds and the 10-year yield.
-- The manual web spot check of 5 values per series (`data/processed/spot_check_sample.csv`) is still to be done by a person.
-- Deferred to Phase 2/3: feature-set size, sales-weighted state breadth, mapping FSBI sectors to PCE categories.

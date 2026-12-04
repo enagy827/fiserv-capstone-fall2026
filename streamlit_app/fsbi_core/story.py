@@ -5,7 +5,7 @@ and recommendations tab.
 Written for Fiserv as the reader: plain language, no internal strategy codes or statistics jargon, and table names
 kept out of the sentences (each chart names its source table in a small note instead). Every number is read from a
 committed table through `data.takeaway_numbers()`, so the wording can't drift from the reports. Text is plain strings
-with **bold** as the only markup; the Dash app renders it with dcc.Markdown and the static export with `to_html`.
+with **bold** as the only markup; the app renders it with `to_html`.
 
 Nothing here is a new result. The notes restate findings from reports/eda_report.md, modeling_report.md,
 trading_report.md and phase5_report.md. The recommendations are the team's suggestions and are labelled as such.

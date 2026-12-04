@@ -19,7 +19,7 @@ Needs data/processed/ (python run_all.py first). Writes, under reports/:
     figures/p3_01_ablation.png, p3_02_rmse.png, p3_03_holdout.png
     p3_results_summary.md             the tables above in markdown, for pasting into the report
 
-Design (CLAUDE.md sections 5 and 8): targets are MoM, first release; core PCEPI is primary, PCE spending and PCEPI
+Design (project rules, docs/phase4_spec.md section 9): targets are MoM, first release; core PCEPI is primary, PCE spending and PCEPI
 secondary; forecast dates day 19 and day 5; test window Jul 2023 onward; one-row gap; every fitted object is fitted on
 training rows only; every model in a comparison is scored on exactly the same months; both pandemic variants are run.
 Robustness: NSA-only FSBI columns, wide candidate pools (feature choice inside CV), latest-vintage targets.
@@ -45,7 +45,7 @@ from eda_helpers import dm_test, mae, rmse                     # noqa: E402
 from preprocess import load_table                              # noqa: E402
 
 DATES = ["day19", "day5"]
-BASES = ["pcepilfe", "pce", "pcepi"]                           # primary first (CLAUDE.md section 7)
+BASES = ["pcepilfe", "pce", "pcepi"]                           # primary first (team decision)
 VARIANTS = ["exclude", "dummy"]
 FSBI_SETS = {"AR+public+FSBI": "AR+public", "AR+public+FSBI(NSA)": "AR+public", "WIDE+FSBI": "WIDE-noFSBI"}
 HAS_FSBI = set(FSBI_SETS)

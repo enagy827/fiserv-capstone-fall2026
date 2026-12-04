@@ -11,7 +11,7 @@ KXPCECORE markets with 7,078 daily quotes, and 12 ETFs from Jan 2019, all from Y
 Kalshi: markets settled before Kalshi's historical cutoff return 404 on the live candlestick endpoint, so the script
 falls back to /historical/markets/{ticker}/candlesticks (which sends prices as dollar strings).
 ETFs: one ticker at a time from Yahoo, with Stooq as a fallback for any ticker Yahoo doesn't return.
-New pulls go into new dated folders (CLAUDE.md: never edit raw files).
+New pulls go into new dated folders (never edit raw files).
 
 Cleveland Fed nowcast: there is no stable download URL in this script. Export it (or reuse the teammate's EDA pull)
 into a CSV with these columns:
