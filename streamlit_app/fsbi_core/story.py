@@ -46,8 +46,8 @@ def takeaway(tab):
             f"model knows the official data already out on the forecast date (retail sales, CPI and the target's "
             f"own recent history), adding FSBI lowered the forecast error in {n['fsbi_helped']} of "
             f"{n['fsbi_cases']} cases, and made it significantly worse in {n['significant_worse']}.",
-            f"**No simulated strategy shows a reliable trading edge.** We tested strategies in both windows Fiserv "
-            f"asked about: before CPI is published, when FSBI is the newest data, and after. {n['rows_both']} of "
+            f"**No simulated strategy shows a reliable trading edge.** We tested strategies in two windows: "
+            f"before CPI is published, when FSBI is the newest data, and after. {n['rows_both']} of "
             f"{n['rows_scored']} results made money and beat their benchmark, but with this many tests on about "
             f"two years of data, gaps that size are what luck alone would produce.",
             "**FSBI's value is timing, and the timing edge is short.** FSBI publishes on the 1st (we can trade on "
@@ -82,9 +82,8 @@ def takeaway(tab):
         ])
     if tab == "trading":
         return ("What this tab shows", [
-            "**Strategies are grouped the way Fiserv asked for them on Oct 13:** those that use FSBI in its early "
-            "window, before CPI is published, and those that trade after CPI is out. Two further ideas from the "
-            "Oct 28 strategy reset are listed separately.",
+            "**Strategies are grouped by when they trade:** those that use FSBI in its early window, before CPI is "
+            "published, and those that trade after CPI is out. Two further ideas we tested are listed separately.",
             f"**The best-looking result isn't a forecasting result.** The FSBI sector tilt returned "
             f"{n['tilt_fsbi']:+.0f}% (consumer discretionary vs staples), but a perfect PCE forecast would have "
             f"returned {n['tilt_fsbi_perfect']:+.0f}% and a forecast with twice the error {n['tilt_fsbi_double']:+.0f}%. "
@@ -117,17 +116,17 @@ def insights():
           f"tilt without FSBI loses money in {n['mc_main_ploss_lo']:.0f}% to {n['mc_main_ploss_hi']:.0f}% of "
           "2,000 simulated runs. Sector ETFs don't move reliably with monthly PCE."]),
         ("change", "What would change the answer",
-         "In order of how much each would add. Most of these depend on data only Fiserv can provide.",
+         "In order of how much each would add. Most of these need data that isn't public yet.",
          ["**A longer FSBI history.** Monthly data back to 2005 or 2006 would roughly triple the sample and take in the "
-          "2008 recession. This is the most valuable next step, and the request is open with Fiserv.",
+          "2008 recession. This is the most valuable next step.",
           "**More granular data: daily or finer-grained FSBI, SpendTrend, and any series available before the "
           "1st.** SpendTrend access is still pending. An earlier or daily series would sit "
           "even further ahead of CPI, which is exactly where accuracy pays.",
           "**Kalshi prices by exact day.** Our history can't separate day 2 from day 7, so we can't yet measure "
           "how fast the market closes FSBI's head start.",
           "**How the inflation-adjusted index is built on the 1st.** If it uses a CPI estimate before CPI is "
-          "published, FSBI's implied price index may carry early price information. That test is waiting on "
-          "Fiserv's answer.",
+          "published, FSBI's implied price index may carry early price information. That test needs "
+          "details of how the index is built.",
           "**Services sectors against PCE services.** The closest of the extra angles we tested: forecast error "
           "fell from 0.202 to 0.184, not statistically significant. It's the natural first test on a longer "
           "history.",
